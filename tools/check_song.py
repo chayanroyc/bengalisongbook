@@ -50,7 +50,7 @@ def letters(text):
 
 
 def loose(text):
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = unicodedata.normalize("NFC", html.unescape(re.sub(r"<[^>]+>", " ", text)))
     for old, new in (("’", "'"), ("“", '"'), ("”", '"'), ("_", ""), ("--", " ")):
         text = text.replace(old, new)
     return re.sub(r"\s+", " ", text).lower()
