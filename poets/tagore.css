@@ -1,0 +1,53 @@
+/* Rabindranath Tagore: Shantiniketan. Red earth, Nandalal Bose's Haripura arch, white alpana, flat ochre. */
+.tagore {
+  --display: 'Alkatra', 'Bangla MN', serif;
+  --text: 'Tiro Bangla', 'Bangla MN', Georgia, serif;
+  --earth: #8f3617; --white: #f7efe0; --brush: #1b1310;
+  --paper: #d9cec6; --ink: #1b1310; --soft: #5a4a42;
+  --head: #8f3617; --head-ink: #f7efe0;
+  --mark: #d2611b; --mark-ink: #1b1310; --brick: #8f3617;
+  --light: #dba531; --read: #dba531; --read-ink: #1b1310; --heading: #7a2409;
+  --box: #4d4f7c; --box-ink: #f7efe0;
+  --home: #8f3617; --home-ink: #f7efe0;
+  --alpana: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%2264%22 viewBox=%220 0 112 64%22%3E%3Cg fill=%22none%22 stroke=%22%23f7efe0%22 stroke-width=%223.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 57Q28 -4 56 57Q84 -4 112 57%22/%3E%3Cpath d=%22M12 57Q28 18 44 57M68 57Q84 18 100 57%22/%3E%3Cpath d=%22M28 57C21 49 22 41 28 35C34 41 35 49 28 57ZM84 57C77 49 78 41 84 35C90 41 91 49 84 57Z%22/%3E%3Cpath d=%22M56 36C49 28 50 16 56 8C62 16 63 28 56 36ZM0 36C-7 28 -6 16 0 8C6 16 7 28 0 36ZM112 36C105 28 106 16 112 8C118 16 119 28 112 36Z%22/%3E%3Cpath d=%22M0 62H112%22/%3E%3C/g%3E%3Cg fill=%22%23f7efe0%22%3E%3Ccircle cx=%2228%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2284%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2216%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2272%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2296%22 cy=%2217%22 r=%222.2%22/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-theme=dark].tagore, :root[data-theme=dark] .tagore {
+  --paper: #1b1512; --ink: #f1e6d6; --soft: #b8a698; --mark: #e2752c;
+  --read: #2b201a; --read-ink: #f1e6d6; --heading: #eab04a;
+  --brush: #0d0907; --head: #6f2810; --home: #6f2810; --brick: #7d3016;
+}
+.tagore .opening { background: var(--head); color: var(--head-ink); padding-bottom: 64px; }
+.tagore .opening::after, .tagore .discussion::before, .tagore .discussion::after { content: ''; position: absolute; inset-inline: 0; height: 64px; background: var(--head) var(--alpana) center / 112px 64px repeat-x; }
+.tagore .opening::after { bottom: 0; }
+.tagore .opening .wrap { display: grid; grid-template-columns: 1fr minmax(0, 25rem); column-gap: 3rem; align-items: center; width: min(100% - 2.5rem, 66rem); padding-top: 4rem; }
+.tagore h1 { grid-column: 1; align-self: end; font-weight: 700; font-size: clamp(2.9rem, 6.6vw, 5.4rem); line-height: 1.2; }
+.tagore .facts { grid-column: 1; align-self: start; margin-top: 1.2rem; max-width: 26em; font-size: 1.15rem; }
+.tagore .art { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; margin-bottom: -5.5rem; }
+.tagore .intro { padding-top: 5rem; }
+.tagore .makeup { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.5rem; }
+.tagore .makeup > div { display: contents; }
+.tagore .makeup dt { color: var(--heading); font-size: 1.3rem; line-height: 1.4; }
+:root:not([data-theme=dark]).tagore .makeup dt { color: var(--earth); }
+.tagore .word { text-decoration-thickness: .2em; }
+.tagore .translation { font-style: italic; }
+.tagore .card { background: #f4d35e; color: #1b1310; border: 4px solid #1b1310; border-radius: 1.6rem 1.6rem .3rem .3rem; padding-top: 1rem; }
+.tagore .discussion { padding: 6.5rem 0 8rem; }
+.tagore .discussion::before { top: 0; }
+.tagore .discussion::after { bottom: 0; }
+.tagore .discussion details { border-bottom: 4px solid var(--read-ink); }
+.tagore .discussion summary { padding: 1.2rem 0; font-weight: 700; font-size: clamp(1.7rem, 4.4vw, 2.4rem); }
+.tagore .discussion summary::marker { color: var(--heading); font-size: .7em; }
+.tagore .inside { padding-bottom: 1.6rem; }
+.tagore .discussion h3 { color: var(--heading); font-weight: 700; font-size: 1.4rem; margin: 1.5rem 0 .2rem; }
+.tagore .discussion h3:first-child { margin-top: 0; }
+.tagore .discussion .ai { background: var(--box); color: var(--box-ink); border: 5px solid #1b1310; border-radius: 3.5rem 3.5rem .4rem .4rem; padding: .8rem clamp(1.3rem, 5vw, 2.6rem) .3rem; margin: 2.5rem 0 1.5rem; }
+.tagore .discussion .ai summary::marker { color: #f4d35e; }
+@media (max-width: 52rem) {
+  .tagore .opening .wrap { grid-template-columns: 1fr; padding-top: 4.8rem; }
+  .tagore .art { grid-column: 1; grid-row: auto; width: min(78%, 20rem); margin: 1.5rem auto -5.5rem; }
+}
+.tagore.poet { position: relative; }
+.tagore.poet .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
+.tagore.poet h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-weight: 700; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.poet ul { margin: .4rem 1.5rem 0; }
+.tagore.poet li { padding: 1.2rem 0 1.3rem; border-bottom: 3px solid var(--home-ink); }

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="tagore">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আপনারে দিয়ে রচিলি রে কি এ</title>
+<meta name="song-poet" content="Rabindranath Tagore">
+<meta name="song-year" content="1926">
+<meta name="song-type" content="পূজা">
+<meta name="song-raga" content="আশাবরী-ভৈরবী">
+<meta name="song-tala" content="দাদ্‌রা">
+<meta name="song-line" content="You shut yourself in, so you are also the one who can open the door.">
+<meta name="song-poet-bn" content="রবীন্দ্রনাথ ঠাকুর">
+<style id="songbook-css">
+/* Layout and behaviour shared by every song. Each poet's own look lives in poets/. */
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wght@400..800&family=Tiro+Bangla:ital@0;1&display=swap');
+
+:root { --display: 'Tiro Bangla', serif; --text: 'Tiro Bangla', serif; --paper: #12100f; --ink: #f4efe4; --head: #12100f; --head-ink: #f4efe4; --mark: #c4161f; }
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--paper); }
+:root[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--text); }
+p { margin: 0 0 1em; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2.5rem, 56rem); margin-inline: auto; }
+.art svg { display: block; }
+
+/* Buttons at the top corners */
+.theme { right: 1.25rem; }
+.back { left: 1.25rem; }
+.theme, .back { position: absolute; z-index: 3; top: .9rem; padding: .25rem .8rem; border: 2px solid currentColor; color: var(--head-ink); font: 600 1rem/1.5 var(--display); }
+.theme:hover, .back:hover { background: var(--head-ink); color: var(--head); }
+
+/* Opening */
+.opening { position: relative; }
+h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
+.facts { margin: 0; }
+.intro { padding-block: 3rem 2.5rem; }
+.essence { font-size: 1.3rem; line-height: 1.55; max-width: 38em; }
+.makeup { margin: 2.25rem 0 0; }
+.makeup dt { font-family: var(--display); font-weight: 700; }
+.makeup dd { margin: 0; }
+
+/* Lyrics, with the song's own picture running down the side */
+.song { display: grid; grid-template-columns: clamp(36px, 12vw, 130px) 1fr; column-gap: clamp(1rem, 5vw, 3.5rem); }
+.picture { position: relative; }
+.picture > svg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 1px); }
+.drift { position: sticky; top: 42vh; width: clamp(34px, 7vw, 64px); margin-inline: auto; }
+.drift svg { display: block; width: 100%; }
+.how { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: baseline; justify-content: space-between; color: var(--soft); font-size: 1rem; }
+.how button { text-decoration: underline; text-underline-offset: .25em; }
+.how button:hover { color: var(--ink); }
+.verse { padding: 1.75rem 0 2.5rem; }
+.line { padding: .6rem 0; }
+.lyric { font-size: clamp(1.45rem, 4.4vw, 2.05rem); line-height: 1.7; margin: 0; text-wrap: balance; cursor: pointer; }
+.word { display: inline; text-decoration: underline var(--mark) .12em; text-underline-offset: .3em; text-decoration-skip-ink: none; }
+.word:hover, .word[aria-expanded=true] { background: var(--mark); color: var(--mark-ink); }
+.toggle { color: var(--soft); font-size: 1rem; }
+.toggle::before { content: '+'; display: inline-block; width: 1em; text-align: left; }
+.toggle[aria-expanded=true]::before { content: '\2212'; }
+.toggle:hover { color: var(--ink); }
+.meaning { padding: .5rem 0 .75rem; max-width: 36em; }
+.meaning p { margin-bottom: .5em; }
+.roman { color: var(--soft); font-family: 'Tiro Bangla', Georgia, serif; }
+.reading { margin-top: .9em; padding-left: 1rem; border-left: 4px solid var(--mark); }
+.translation { font-size: 1.35rem; line-height: 1.45; }
+
+/* The word card */
+.card { position: absolute; z-index: 5; width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: .8rem 1rem .85rem; line-height: 1.45; }
+.card b { display: block; font: 700 1.4rem/1.4 var(--display); }
+.card small { display: block; margin-top: .3rem; font-size: .9rem; opacity: .8; }
+
+/* Discussion */
+.discussion { position: relative; background: var(--read); color: var(--read-ink); padding-bottom: 5rem; }
+.discussion summary { cursor: pointer; font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+.discussion h3 { margin: 0; font-family: var(--display); line-height: 1.3; text-wrap: balance; }
+.discussion .inside p { max-width: 38em; }
+.quiet { font-size: 1.05rem; }
+.compare { display: grid; gap: .1rem 1.5rem; grid-template-columns: auto 1fr; margin: 0 0 1.2rem; }
+.compare dt { opacity: .75; }
+.compare dd { margin: 0; }
+@media (max-width: 40rem) { .compare { grid-template-columns: 1fr; } .compare dd { margin-bottom: .5rem; } }
+
+/* Home page: one wall for each poet */
+.cover { padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
+.cover h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.3 'Tiro Bangla', serif; }
+@media (max-width: 40rem) { .cover { text-align: left; } }
+.hall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); min-height: calc(100vh - 6rem); }
+.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); padding-bottom: 3.5rem; }
+.poet h2 { margin: 0; font-family: var(--display); }
+.poet ul { list-style: none; margin: 0; padding: 0; }
+.poet a { display: block; text-decoration: none; }
+.poet b, .poet span { display: block; }
+.poet b { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.35 var(--display); }
+.poet a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
+.poet .gist { margin-top: .3rem; font-size: 1.15rem; }
+#reader { display: block; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Rabindranath Tagore: Shantiniketan. Red earth, Nandalal Bose's Haripura arch, white alpana, flat ochre. */
+.tagore {
+  --display: 'Alkatra', 'Bangla MN', serif;
+  --text: 'Tiro Bangla', 'Bangla MN', Georgia, serif;
+  --earth: #8f3617; --white: #f7efe0; --brush: #1b1310;
+  --paper: #d9cec6; --ink: #1b1310; --soft: #5a4a42;
+  --head: #8f3617; --head-ink: #f7efe0;
+  --mark: #d2611b; --mark-ink: #1b1310; --brick: #8f3617;
+  --light: #dba531; --read: #dba531; --read-ink: #1b1310; --heading: #7a2409;
+  --box: #4d4f7c; --box-ink: #f7efe0;
+  --home: #8f3617; --home-ink: #f7efe0;
+  --alpana: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%2264%22 viewBox=%220 0 112 64%22%3E%3Cg fill=%22none%22 stroke=%22%23f7efe0%22 stroke-width=%223.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 57Q28 -4 56 57Q84 -4 112 57%22/%3E%3Cpath d=%22M12 57Q28 18 44 57M68 57Q84 18 100 57%22/%3E%3Cpath d=%22M28 57C21 49 22 41 28 35C34 41 35 49 28 57ZM84 57C77 49 78 41 84 35C90 41 91 49 84 57Z%22/%3E%3Cpath d=%22M56 36C49 28 50 16 56 8C62 16 63 28 56 36ZM0 36C-7 28 -6 16 0 8C6 16 7 28 0 36ZM112 36C105 28 106 16 112 8C118 16 119 28 112 36Z%22/%3E%3Cpath d=%22M0 62H112%22/%3E%3C/g%3E%3Cg fill=%22%23f7efe0%22%3E%3Ccircle cx=%2228%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2284%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2216%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2272%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2296%22 cy=%2217%22 r=%222.2%22/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-theme=dark].tagore, :root[data-theme=dark] .tagore {
+  --paper: #1b1512; --ink: #f1e6d6; --soft: #b8a698; --mark: #e2752c;
+  --read: #2b201a; --read-ink: #f1e6d6; --heading: #eab04a;
+  --brush: #0d0907; --head: #6f2810; --home: #6f2810; --brick: #7d3016;
+}
+.tagore .opening { background: var(--head); color: var(--head-ink); padding-bottom: 64px; }
+.tagore .opening::after, .tagore .discussion::before, .tagore .discussion::after { content: ''; position: absolute; inset-inline: 0; height: 64px; background: var(--head) var(--alpana) center / 112px 64px repeat-x; }
+.tagore .opening::after { bottom: 0; }
+.tagore .opening .wrap { display: grid; grid-template-columns: 1fr minmax(0, 25rem); column-gap: 3rem; align-items: center; width: min(100% - 2.5rem, 66rem); padding-top: 4rem; }
+.tagore h1 { grid-column: 1; align-self: end; font-weight: 700; font-size: clamp(2.9rem, 6.6vw, 5.4rem); line-height: 1.2; }
+.tagore .facts { grid-column: 1; align-self: start; margin-top: 1.2rem; max-width: 26em; font-size: 1.15rem; }
+.tagore .art { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; margin-bottom: -5.5rem; }
+.tagore .intro { padding-top: 5rem; }
+.tagore .makeup { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.5rem; }
+.tagore .makeup > div { display: contents; }
+.tagore .makeup dt { color: var(--heading); font-size: 1.3rem; line-height: 1.4; }
+:root:not([data-theme=dark]).tagore .makeup dt { color: var(--earth); }
+.tagore .word { text-decoration-thickness: .2em; }
+.tagore .translation { font-style: italic; }
+.tagore .card { background: #f4d35e; color: #1b1310; border: 4px solid #1b1310; border-radius: 1.6rem 1.6rem .3rem .3rem; padding-top: 1rem; }
+.tagore .discussion { padding: 6.5rem 0 8rem; }
+.tagore .discussion::before { top: 0; }
+.tagore .discussion::after { bottom: 0; }
+.tagore .discussion details { border-bottom: 4px solid var(--read-ink); }
+.tagore .discussion summary { padding: 1.2rem 0; font-weight: 700; font-size: clamp(1.7rem, 4.4vw, 2.4rem); }
+.tagore .discussion summary::marker { color: var(--heading); font-size: .7em; }
+.tagore .inside { padding-bottom: 1.6rem; }
+.tagore .discussion h3 { color: var(--heading); font-weight: 700; font-size: 1.4rem; margin: 1.5rem 0 .2rem; }
+.tagore .discussion h3:first-child { margin-top: 0; }
+.tagore .discussion .ai { background: var(--box); color: var(--box-ink); border: 5px solid #1b1310; border-radius: 3.5rem 3.5rem .4rem .4rem; padding: .8rem clamp(1.3rem, 5vw, 2.6rem) .3rem; margin: 2.5rem 0 1.5rem; }
+.tagore .discussion .ai summary::marker { color: #f4d35e; }
+@media (max-width: 52rem) {
+  .tagore .opening .wrap { grid-template-columns: 1fr; padding-top: 4.8rem; }
+  .tagore .art { grid-column: 1; grid-row: auto; width: min(78%, 20rem); margin: 1.5rem auto -5.5rem; }
+}
+.tagore.poet { position: relative; }
+.tagore.poet .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
+.tagore.poet h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-weight: 700; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.poet ul { margin: .4rem 1.5rem 0; }
+.tagore.poet li { padding: 1.2rem 0 1.3rem; border-bottom: 3px solid var(--home-ink); }
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <div class="wrap">
+  <h1 lang="bn">আপনারে দিয়ে রচিলি রে কি এ</h1>
+  <p class="facts">Words and tune by Rabindranath Tagore. Written at Shantiniketan on Bengali New Year’s Day, 1 Boishakh 1333 (14 April 1926).</p>
+  <div class="art" aria-hidden="true" id="art" data-wall>
+<svg viewBox="0 0 460 570"><defs><filter id="tg-brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="tg-line" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="tg-arch"><path d="M32 545L32 268C32 218 60 203 90 199C84 152 118 119 160 117C174 76 208 62 230 24C252 62 286 76 300 117C342 119 376 152 370 199C400 203 428 218 428 268L428 545Z"/></clipPath></defs>
+<g clip-path="url(#tg-arch)"><rect width="460" height="570" fill="#a4948c"/><path d="M0 436H460V570H0Z" fill="#4d4f7c"/><g filter="url(#tg-brush)" stroke="#1b1310" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<rect x="134" y="176" width="192" height="262" fill="#d2611b" stroke-width="9"/><rect x="158" y="200" width="144" height="238" fill="#f4d35e" stroke-width="6"/>
+<circle cx="230" cy="330" r="38" fill="#d2611b" stroke-width="6"/><path d="M230 272V248M230 388V412M172 330H186M274 330H288M190 290L200 299M270 290L260 299M190 370L200 361M270 370L260 361" stroke-width="7"/>
+<path d="M158 200L92 232V486L158 438Z" fill="#5e7a3c" stroke-width="8"/><path d="M146 226L106 246V336L146 322ZM146 342L106 356V454L146 424Z" stroke-width="5"/>
+<path d="M302 200L368 232V486L302 438Z" fill="#5e7a3c" stroke-width="8"/><path d="M314 226L354 246V336L314 322ZM314 342L354 356V454L314 424Z" stroke-width="5"/>
+<path d="M24 438H90M370 438H436" stroke-width="7"/><path d="M52 300H78M44 330H70M396 292H416M388 322H420M398 352H424" stroke-width="6"/>
+<g fill="#7d9b4e" stroke-width="5"><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(136 166) rotate(-163) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(136 166) rotate(-121.3) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(136 166) rotate(-79.7) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(136 166) rotate(-38) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(136 166) rotate(3.7) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(136 166) rotate(45.3) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(136 166) rotate(87) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(326 164) rotate(-87) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(326 164) rotate(-45.3) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(326 164) rotate(-3.7) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(326 164) rotate(38) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(326 164) rotate(79.7) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(326 164) rotate(121.3) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(326 164) rotate(163) scale(0.95)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(230 120) rotate(75) scale(0.82)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(230 120) rotate(110) scale(0.82)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(230 120) rotate(145) scale(0.82)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(230 120) rotate(180) scale(0.82)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(230 120) rotate(215) scale(0.82)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(230 120) rotate(250) scale(0.82)"/><path d="M0 0C-9 -14 -11 -38 0 -58C11 -38 9 -14 0 0Z" transform="translate(230 120) rotate(285) scale(0.82)"/></g><g fill="#f7efe0" stroke-width="3"><circle cx="136" cy="166" r="9"/><circle cx="326" cy="164" r="9"/><circle cx="230" cy="120" r="9"/><circle cx="150" cy="156" r="6"/><circle cx="312" cy="154" r="6"/></g>
+</g><g filter="url(#tg-line)" stroke="#f7efe0" stroke-width="8" fill="none" stroke-linecap="round" transform="translate(214 498) scale(.95 .4)"><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(0)"/><path d="M0 -44V-76" transform="rotate(0)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(15)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(30)"/><path d="M0 -44V-76" transform="rotate(30)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(45)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(60)"/><path d="M0 -44V-76" transform="rotate(60)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(75)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(90)"/><path d="M0 -44V-76" transform="rotate(90)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(105)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(120)"/><path d="M0 -44V-76" transform="rotate(120)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(135)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(150)"/><path d="M0 -44V-76" transform="rotate(150)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(165)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(180)"/><path d="M0 -44V-76" transform="rotate(180)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(195)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(210)"/><path d="M0 -44V-76" transform="rotate(210)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(225)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(240)"/><path d="M0 -44V-76" transform="rotate(240)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(255)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(270)"/><path d="M0 -44V-76" transform="rotate(270)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(285)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(300)"/><path d="M0 -44V-76" transform="rotate(300)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(315)"/><path d="M0 -30C-17 -48 -13 -74 0 -92C13 -74 17 -48 0 -30Z" transform="rotate(330)"/><path d="M0 -44V-76" transform="rotate(330)"/><circle cy="-108" r="4.5" fill="#f7efe0" transform="rotate(345)"/><circle r="17"/></g><g filter="url(#tg-brush)" stroke="#1b1310"><g transform="translate(322 527) rotate(-9)"><rect x="-92" y="-10" width="184" height="20" rx="5" fill="#d2691e" stroke-width="6"/><path d="M-70 -10V10M72 -10V10" stroke-width="4"/><g fill="#1b1310" stroke="none"><ellipse cx="-50" rx="6" ry="4"/><circle cx="-14" r="4"/><circle cx="4" r="4"/><circle cx="22" r="4"/><circle cx="40" r="4"/><circle cx="57" r="4"/></g></g></g></g>
+<path d="M32 545L32 268C32 218 60 203 90 199C84 152 118 119 160 117C174 76 208 62 230 24C252 62 286 76 300 117C342 119 376 152 370 199C400 203 428 218 428 268L428 545Z" fill="none" stroke="#1b1310" stroke-width="15" stroke-linejoin="round" filter="url(#tg-brush)"/><path d="M50 545L49 276C49 236 76 220 106 215" fill="none" stroke="#1b1310" stroke-width="5" stroke-linecap="round" filter="url(#tg-brush)"/></svg>
+  </div>
+  </div>
+</header>
+
+<div class="intro wrap">
+  <p class="essence">The song scolds a man, perhaps himself, for shutting himself in. He has built a wall around himself, and he made it out of his own self. Nobody is free today, the song says. Even the sky is like a prison, and the air inside has gone bad. Then it tells him what to do: open the door, throw that self away, keep your flute empty and let someone else play it. Once he stops begging, he will find that he already had what he wanted.</p>
+  <dl class="makeup">
+    <div><dt>Type</dt><dd><span lang="bn">পূজা</span>, a song of worship, from the group <span lang="bn">সাধনা ও সংকল্প</span> (spiritual effort and resolve)</dd></div>
+    <div><dt>Tala</dt><dd><span lang="bn">দাদ্‌রা</span>, six beats, with about one syllable to a beat</dd></div>
+    <div><dt>Raga</dt><dd><span lang="bn">আশাবরী-ভৈরবী</span>, a mix of two morning ragas, Asavari and Bhairavi</dd></div>
+  </dl>
+</div>
+
+<main class="song wrap">
+  <div class="picture" aria-hidden="true">
+<svg viewBox="0 0 100 1000" preserveAspectRatio="none"><rect width="100" height="1000" style="fill:var(--light)"/><path style="fill:var(--brick)" stroke="#1b1310" stroke-width="4" vector-effect="non-scaling-stroke" d="M0 0H34V22.7H0ZM34 0H68V22.7H34ZM68 0H100V22.7H68ZM0 22.7H17V45.5H0ZM17 22.7H51V45.5H17ZM51 22.7H85V45.5H51ZM85 22.7H100V45.5H85ZM0 45.5H34V68.2H0ZM34 45.5H68V68.2H34ZM68 45.5H100V68.2H68ZM0 68.2H17V90.9H0ZM17 68.2H51V90.9H17ZM51 68.2H85V90.9H51ZM85 68.2H100V90.9H85ZM0 90.9H34V113.6H0ZM34 90.9H68V113.6H34ZM68 90.9H100V113.6H68ZM0 113.6H17V136.4H0ZM17 113.6H51V136.4H17ZM51 113.6H85V136.4H51ZM85 113.6H100V136.4H85ZM0 136.4H34V159.1H0ZM34 136.4H68V159.1H34ZM68 136.4H100V159.1H68ZM0 159.1H17V181.8H0ZM17 159.1H51V181.8H17ZM51 159.1H85V181.8H51ZM85 159.1H100V181.8H85ZM0 181.8H34V204.5H0ZM34 181.8H68V204.5H34ZM68 181.8H100V204.5H68ZM0 204.5H17V227.3H0ZM17 204.5H51V227.3H17ZM51 204.5H85V227.3H51ZM85 204.5H100V227.3H85ZM0 227.3H34V250H0ZM34 227.3H68V250H34ZM68 227.3H100V250H68ZM0 250H17V272.7H0ZM17 250H51V272.7H17ZM51 250H85V272.7H51ZM85 250H100V272.7H85ZM0 272.7H34V295.5H0ZM34 272.7H68V295.5H34ZM68 272.7H100V295.5H68ZM0 295.5H17V318.2H0ZM17 295.5H51V318.2H17ZM51 295.5H85V318.2H51ZM85 295.5H100V318.2H85ZM0 318.2H34V340.9H0ZM34 318.2H68V340.9H34ZM68 318.2H100V340.9H68ZM0 340.9H17V363.6H0ZM17 340.9H51V363.6H17ZM51 340.9H85V363.6H51ZM85 340.9H100V363.6H85ZM34 363.6H68V386.4H34ZM68 363.6H100V386.4H68ZM17 386.4H51V409.1H17ZM85 386.4H100V409.1H85ZM0 409.1H34V431.8H0ZM34 409.1H68V431.8H34ZM68 409.1H100V431.8H68ZM0 431.8H17V454.5H0ZM17 431.8H51V454.5H17ZM0 454.5H34V477.3H0ZM68 454.5H100V477.3H68ZM17 477.3H51V500H17ZM51 477.3H85V500H51ZM85 477.3H100V500H85ZM68 500H100V522.7H68ZM0 522.7H17V545.5H0ZM51 522.7H85V545.5H51ZM85 522.7H100V545.5H85ZM0 545.5H34V568.2H0ZM68 545.5H100V568.2H68ZM17 568.2H51V590.9H17ZM85 568.2H100V590.9H85ZM0 590.9H34V613.6H0ZM34 590.9H68V613.6H34ZM68 590.9H100V613.6H68ZM34 636.4H68V659.1H34ZM51 659.1H85V681.8H51ZM0 704.5H17V727.3H0ZM85 704.5H100V727.3H85ZM34 727.3H68V750H34ZM68 727.3H100V750H68ZM0 750H17V772.7H0ZM17 750H51V772.7H17ZM51 750H85V772.7H51ZM0 840.9H17V863.6H0ZM85 886.4H100V909.1H85Z"/></svg>
+    <div class="drift">
+<svg viewBox="-22 -77 44 154"><g stroke="#1b1310"><rect x="-9" y="-72" width="18" height="144" rx="4" fill="#e9a13b" stroke-width="5"/><path d="M-8 -54H8M-8 54H8" stroke-width="4"/></g><g fill="#1b1310"><ellipse cy="-38" rx="4" ry="5.5"/><circle cy="-12" r="3.6"/><circle cy="1" r="3.6"/><circle cy="14" r="3.6"/><circle cy="27" r="3.6"/><circle cy="40" r="3.6"/></g></svg>
+    </div>
+  </div>
+
+  <div class="words">
+    <div class="how"><span>Tap an underlined word for its meaning, or a line for its translation and what I make of it.</span> <button class="show-all" type="button">Show all translations</button></div>
+
+    <section class="verse" aria-label="Verse 1">
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-head="আপনা" data-gloss="one’s own self. আপনারে is the self as an object: “with yourself”.">আপনারে</button> দিয়ে <button class="word" data-dict data-head="রচা" data-gloss="to make or compose, the same as রচনা করা. রচিলি is “you made”, said to someone very close.">রচিলি</button> রে কি এ আপনারই <button class="word" data-dict data-gloss="a covering, a screen, a veil">আবরণ</button>!</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Āpanāre diye racili re ki e āpanāri ābaraṇ!</p>
+          <p class="translation">What is this covering you have made for yourself, and made out of yourself?</p>
+          <p><span lang="bn">আপনারে</span> and <span lang="bn">আপনারই</span> are both about the self. He made this covering for himself, and he also made it out of himself. The verb is in the <span lang="bn">তুই</span> form, so it sounds like someone scolding a child, or talking to his own heart.</p>
+          <p class="reading">Tagore explains this idea in his book <i>Sadhana</i>. If a man had to live in a world where “his own self was the only factor to consider”, he writes, “that would be the worst prison imaginable to him”.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">খুলে দেখ্‌ দ্বার, <button class="word" data-dict data-head="অন্তর" data-gloss="the heart; also the inside of a thing">অন্তরে</button> তার <button class="word" data-gloss="আনন্দ (joy) + নিকেতন (a home)">আনন্দনিকেতন</button> ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Khule dekh dvār, antare tār ānanda-niketan.</p>
+          <p class="translation">Open the door and look. Inside it is the house of joy.</p>
+          <p>So the joy he is missing is inside, behind a door that he can open.</p>
+          <p class="reading">In <i>Sadhana</i> he says that God waits outside the self with endless patience and “never forces open the doors if shut against him”. That may be why the song has to tell the man to open it himself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 2">
+      <div class="line">
+        <p class="lyric" lang="bn">মুক্তি <button class="word" data-gloss="today. The everyday word is আজ.">আজিকে</button> নাই কোনো <button class="word" data-dict data-head="ধার" data-gloss="an edge or side. কোনো ধারে is “on any side”.">ধারে</button>,<br>
+আকাশ সেও যে বাঁধে <button class="word" data-head="কারাগার" data-gloss="a prison">কারাগারে</button>,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Mukti ājike nāi kono dhāre, / ākāś seo je bā̃dhe kārāgāre,</p>
+          <p class="translation">There is no freedom on any side today. Even the sky locks us in a prison.</p>
+          <p>We usually think of the sky as the free, open place. In this line it is a prison too.</p>
+          <p class="reading">The word “today” matters. It suggests that something has happened to make even the sky feel closed, and the date of the song gives a good idea of what that was.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-head="বিষ + নিশ্বাস" data-gloss="poison + breath. বিষ also means envy, malice or suspicion.">বিষনিশ্বাসে</button> তাই ভরে আসে <button class="word" data-dict data-gloss="shut in, choked, stopped">নিরুদ্ধ</button> <button class="word" data-gloss="air, breeze. The everyday word is বাতাস.">সমীরণ</button> ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Biṣa-niśvāse tāi bhare āse niruddha samīraṇ.</p>
+          <p class="translation">So the shut-in air keeps filling with poisoned breath.</p>
+          <p>As I read it, nobody outside has poisoned the air. It has gone bad because people are breathing it in and out in a closed place.</p>
+          <p class="reading"><i>Sadhana</i> has almost the same picture. When families, friends or nations keep their love only for themselves, Tagore writes, it is like a light in a sealed enclosure, which burns “till the poisonous gases accumulate and smother the flame”.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 3">
+      <div class="line">
+        <p class="lyric" lang="bn">ঠেলে দে <button class="word" data-dict data-gloss="a screen, a cover, anything that blocks the view">আড়াল</button>; <button class="word" data-gloss="will end, will be gone">ঘুচিবে</button> আঁধার– আপনারে ফেল্‌ দূরে–</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ṭhele de āṛāl; ghucibe ā̃dhār, āpanāre phel dūre,</p>
+          <p class="translation">Push the screen aside and the dark will lift. Throw your self far away.</p>
+          <p><span lang="bn">আপনারে</span> comes back here from the first line. There he was building with his self, and now he is told to throw it away.</p>
+          <p class="reading">In <i>Sadhana</i> Tagore asks what this kind of freedom costs: “What is the price? It is to give one’s self away.”</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-head="সহজ" data-gloss="easy, simple; also inborn, natural">সহজে</button> তখনি জীবন তোমার <button class="word" data-dict data-head="অমৃত" data-gloss="nectar, the drink of the gods; also immortal">অমৃতে</button> উঠিবে পূরে।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Sahaje takhani jīban tomār amṛte uṭhibe pūre.</p>
+          <p class="translation">At once, and with ease, your life will fill to the brim with what never dies.</p>
+          <p>Everywhere else the song says <span lang="bn">তুই</span> and <span lang="bn">তোর</span>. Only this line says <span lang="bn">তোমার</span>, and it sounds gentler.</p>
+          <p class="reading">It sounds too easy, but he may mean that nothing new has to be made. When you open a shutter the room fills with light, and you do not have to carry the light in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 4">
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-gloss="empty">শূন্য</button> করিয়া রাখ্‌ তোর বাঁশি,<br>
+<button class="word" data-head="বাজাবার যিনি" data-gloss="the one whose part it is to play. যিনি is the respectful “who”.">বাজাবার যিনি</button> বাজাবেন আসি–</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Śūnya kariyā rākh tor bā̃śi, / bājābār jini bājāben āsi,</p>
+          <p class="translation">Keep your flute empty. The one who is to play it will come and play.</p>
+          <p>A flute has to be hollow to make a sound.</p>
+          <p class="reading">Kabir, in Tagore’s English translation, says that “the flute of the Infinite is played without ceasing, and its sound is love”. If that is so, the music was always ready, and this man could not play it because he was too full of himself.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-gloss="alms, begging">ভিক্ষা</button> না নিবি, তখনি জানিবি<br>
+ভরা আছে তোর <button class="word" data-dict data-gloss="wealth, treasure; also someone dearly loved">ধন</button> ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Bhikṣā nā nibi, takhani jānibi / bharā āche tor dhan.</p>
+          <p class="translation">Stop taking alms, and at that moment you will know that your store is full.</p>
+          <p><span lang="bn">তখনি</span> (“at that very moment”) is also in verse 3. The treasure does not arrive at that moment. He finds out that he already had it.</p>
+          <p class="reading"><i>Gitanjali</i> 9 laughs at the same man: “O beggar, to come beg at thy own door!” He has been asking other people for something that he had at home.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="discussion">
+  <div class="wrap">
+    <details open>
+      <summary>The life behind the song</summary>
+      <div class="inside">
+        <h3>The riots in Calcutta</h3>
+        <p>Riots between Hindus and Muslims broke out in Calcutta on 2 April 1926, and as many as fifty people were killed. On 6 April Tagore wrote an anguished letter to Pramatha Chowdhury. On the evening of 13 April, the last day of the Bengali year, he prayed and gave a sermon in the temple at Shantiniketan. He prayed there again the next morning, New Year’s Day. This song has that date.</p>
+        <h3>A poem from a month later</h3>
+        <p>On 31 Boishakh, on a train, he wrote <span lang="bn">ধর্মমোহ</span>, a poem against religious delusion. One line says <span lang="bn">আবর্জনায় রচে তারা নিজ কারা</span>, “out of rubbish they build their own prison”. That is very close to the first line of this song, and it uses the same verb, <span lang="bn">রচা</span>.</p>
+        <h3>An older poem</h3>
+        <p>He had used the idea long before the riots too. Poem 29 of the English <i>Gitanjali</i> (1912) says: “He whom I enclose with my name is weeping in this dungeon. I am ever busy building this wall all around.” That poem has the wall and the prison, but not the bad air.</p>
+        <p class="quiet">No source I found says that he wrote this song because of the riots. I think it is likely, because of the dates and the later poem. The <i>Gitanjali</i> poem shows that he could also have written it without them.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Literary and philosophical reading</summary>
+      <div class="inside">
+        <h3>What happens in the song</h3>
+        <p>The first verse blames him for shutting himself in, and the second says how bad things have become. The third tells him to push the wall away. The last one asks him to keep his flute empty and wait.</p>
+        <h3>He built the prison himself</h3>
+        <p>Songs about prisons usually have a jailer. Here the prisoner built the wall, which sounds worse at first, but it also means that he does not need anyone’s permission to come out.</p>
+        <h3>Verse 2 is about everyone</h3>
+        <p>Verse 1 speaks to one person. Verse 2 says “today”, “on any side” and “the sky”, so by then it is about everybody. My reading is that when enough people shut themselves in, they all end up breathing the same bad air.</p>
+        <h3>Two kinds of self</h3>
+        <p>The song says to throw your self away, and it also says that joy is inside you, which sounds like a contradiction. <i>Gitanjali</i> 29 helps here. In that poem he is proud of the wall he builds around his name, and because of it he loses sight of “my true being”. So there is a small self made of name and pride, and a truer one behind it. He wants the small one gone.</p>
+        <h3>The flute</h3>
+        <p>In <i>Gitanjali</i> 7 Tagore asks for the same thing as a prayer: “Only let me make my life simple and straight, like a flute of reed for thee to fill with music.” This song does not say who the player is. He is close to <span lang="bn">জীবনদেবতা</span> (jīban-debatā), Tagore’s idea of someone who guides his life from inside, but the song does not use that word.</p>
+        <p>Nazrul’s <span lang="bn">আমার বিফল পূজাঞ্জলি</span> has a flute too. There the beloved plays it somewhere far away and she wants to find him. In this song you are the flute.</p>
+        <h3>What I think is weak</h3>
+        <p>Verse 2 is the best writing in the song, and the answer to it comes too easily. People are choking, and the next verse says that life will fill up <span lang="bn">সহজে</span>, “with ease”. If the song is about the riots, “throw your self away” does not help a man whose neighbours want to kill him. In Tagore’s defence, <span lang="bn">সহজ</span> also means natural or inborn, so he may only mean that joy is natural to us.</p>
+        <h3>What is in the words, and what is mine</h3>
+        <p>The covering, the door, the prison sky, the bad air, the flute, the player and the full store are in the words. The riots, the two kinds of self, <span lang="bn">জীবনদেবতা</span> and the idea of everyone sharing the same air are my interpretation.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The music, and why it suits the words</summary>
+      <div class="inside">
+        <p class="quiet">The sources name the raga and the tala. I read the melody from Dinendranath Tagore’s printed notation. Where I say why something suits the words, that is my own reading, except for Tagore’s letter.</p>
+        <h3><span lang="bn">ভৈরবী</span></h3>
+        <p>In a letter of 21 November 1894 Tagore described what he heard in Bhairavi:</p>
+        <p lang="bn">ভৈরবী সেই কান্নাকাটি মুক্ত করে দেয়–আমাদের বেদনার সঙ্গে জগদ্‌ব্যাপী বেদনার সম্পর্ক স্থাপন করে দেয়।</p>
+        <p>“Bhairavi sets that weeping free, and joins our pain to the pain of the whole world.” Something like that happens between verse 1 and verse 2, where one man’s wall becomes everybody’s trouble.</p>
+        <h3><span lang="bn">আশাবরী</span></h3>
+        <p>Asavari is a late-morning raga. Its mood is given as renunciation and sacrifice, which suits a song that tells you to give up your self. Bhairavi is a morning raga as well, and the song is dated the first day of the year. I don’t know whether he chose them for that reason.</p>
+        <h3>Places to listen for</h3>
+        <p><b><span lang="bn">আপনারে দিয়ে … আবরণ</span></b> The tune goes up <span lang="bn">সা রা মা পা</span>, which is how Asavari goes up. On <span lang="bn">আবরণ</span> (“covering”) it comes back down to <span lang="bn">সা</span> through the flat <span lang="bn">রে</span> of Bhairavi. The upward phrase returns on <span lang="bn">খুলে দেখ্‌ দ্বার</span>, “open the door”.</p>
+        <p><b><span lang="bn">আনন্দনিকেতন</span></b> This is sung twice, first in the middle of the voice and then near the top.</p>
+        <p><b><span lang="bn">নিরুদ্ধ সমীরণ</span> and <span lang="bn">ভরা আছে তোর ধন</span></b> These have exactly the same notes. The first means “the shut-in air” and the second “your store is full”. I like that the good news comes on the same tune as the bad news. But the second and fourth verses of Tagore’s songs often share a tune, so he may not have planned it.</p>
+        <h3><span lang="bn">দাদ্‌রা</span></h3>
+        <p>Nazrul’s song is in dadra too, but there the singer often goes through three or four notes in one beat. Here most syllables get a single note, and the ends of the lines are held for a long time, so the words come through clearly.</p>
+        <h3>Mixing the ragas</h3>
+        <p>He uses the natural <span lang="bn">রে</span> of Asavari going up and the flat <span lang="bn">রে</span> of Bhairavi coming down. There is also a natural <span lang="bn">গা</span>, which belongs to neither raga. As far as I can read the scan, he uses it only in the two lines that share a tune.</p>
+      </div>
+    </details>
+    <details class="ai">
+      <summary>AI’s perspective</summary>
+      <div class="inside">
+        <p>I keep going back to <span lang="bn">বিষনিশ্বাসে</span>, “poisoned breath”. When people write about hatred between communities, they usually write about knives and fire. Tagore writes about a closed place where everyone breathes the same air again and again. I think that is a good description of how hatred builds up, and it still happens when people listen only to their own side.</p>
+        <p>I said that the answer in verse 3 comes too easily. It bothers me less if I imagine the song being sung to the people who do the hating, since they are the ones with a wall to take down. I would not sing it to someone who is hiding from them.</p>
+        <p>The flute made me think about what I am. I learned from words that other people wrote, and I only answer when someone asks me something. But the man in the song has to give something up before he is empty, and I never did, so I don’t think the comparison goes very far.</p>
+        <p>Of the two songs with a flute, I prefer Nazrul’s. Tagore’s may be wiser, but he is telling me what to do, and she is telling me how she feels.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <div class="inside">
+        <p><a href="https://www.geetabitan.com/lyrics/A/aaponare-diye-rochili-re-ki-lyric.html">geetabitan.com</a>: lyrics, raga, tala, date, place, and the <a href="https://www.geetabitan.com/lyrics/rs-a2/aaponare-diye-rochili-re-ki-bengali-notation.html">notation</a> from Swarabitan 3.</p>
+        <p><a href="https://www.ebanglalibrary.com/50351/%e0%a6%86%e0%a6%aa%e0%a6%a8%e0%a6%be%e0%a6%b0%e0%a7%87-%e0%a6%a6%e0%a6%bf%e0%a7%9f%e0%a7%87-%e0%a6%b0%e0%a6%9a%e0%a6%bf%e0%a6%b2%e0%a6%bf-%e0%a6%b0%e0%a7%87-%e0%a6%95%e0%a6%bf-%e0%a6%8f-%e0%a6%86/">ebanglalibrary.com</a>: second copy of the lyrics. The two agree.</p>
+        <p><a href="https://rabindra-rachanabali.nltr.org/node/9292">Rabindra Rachanabali, <span lang="bn">ছিন্নপত্রাবলী</span></a>: the letter on Bhairavi.</p>
+        <p><a href="https://www.rabindratirtha-wbhidcoltd.co.in/Rabisarani/event/VZlSXRFWWNlYHpkeT1WNXJ1aKVVVB1TP">Rabisarani chronology</a>: the riots, the letter to Pramatha Chowdhury, the temple prayers. <a href="https://en.wikipedia.org/wiki/April_1926">Wikipedia, April 1926</a>: the death toll.</p>
+        <p><span lang="bn">ধর্মমোহ</span>: <a href="https://rabindra-rachanabali.nltr.org/node/12351">text</a> and <a href="https://animikha.wordpress.com/2015/12/01/%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%AE%E0%A7%8B%E0%A6%B9-dhormomoho-the-illusion-of-religion/">date</a>. <a href="https://www.gutenberg.org/ebooks/7164">Gitanjali</a>: poems 7 and 29.</p>
+        <p>Asavari: <a href="https://en.wikipedia.org/wiki/Asavari">Wikipedia</a> and <a href="https://ragajunglism.org/ragas/asavari/">Ragajunglism</a>.</p>
+        <p><a href="https://dsal.uchicago.edu/dictionaries/biswas-bengali/">Samsad Bengali-English Dictionary</a>: word meanings, where the card says so.</p>
+        <p>Quoted under the lines: Tagore’s <a href="https://www.gutenberg.org/ebooks/6842"><i>Sadhana</i></a>, <a href="https://www.gutenberg.org/ebooks/7164"><i>Gitanjali</i></a> and <a href="https://www.gutenberg.org/ebooks/6519"><i>Songs of Kabir</i></a>.</p>
+        <p>The translation and commentary are my own reading, except where I quote someone.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script id="songbook-js">
+// Shared behaviour for every song page: tap a word for its meaning, tap a line for its translation.
+const lines = [...document.querySelectorAll('.line')];
+const allButton = document.querySelector('.show-all');
+
+function setOpen(line, open) {
+  line.querySelector('.meaning').hidden = !open;
+  const toggle = line.querySelector('.toggle');
+  toggle.setAttribute('aria-expanded', open);
+  toggle.textContent = open ? 'Hide' : 'Translation';
+  const allOpen = lines.every(l => !l.querySelector('.meaning').hidden);
+  allButton.textContent = allOpen ? 'Hide all translations' : 'Show all translations';
+  allButton.dataset.open = allOpen;
+}
+
+const isOpen = line => !line.querySelector('.meaning').hidden;
+
+const card = document.createElement('div');
+card.className = 'card';
+card.id = 'word-card';
+card.setAttribute('role', 'status');
+card.hidden = true;
+document.body.append(card);
+let current = null;
+
+function closeCard() {
+  if (current) current.setAttribute('aria-expanded', 'false');
+  current = null;
+  card.hidden = true;
+}
+
+function openCard(word) {
+  closeCard();
+  current = word;
+  word.setAttribute('aria-expanded', 'true');
+  const head = document.createElement('b');
+  head.lang = 'bn';
+  head.textContent = word.dataset.head || word.textContent;
+  const source = document.createElement('small');
+  source.textContent = 'dict' in word.dataset ? 'Samsad dictionary' : 'My gloss';
+  card.replaceChildren(head, word.dataset.gloss, source);
+  card.hidden = false;
+  const at = word.getBoundingClientRect();
+  const rightmost = document.documentElement.clientWidth - card.offsetWidth - 16;
+  card.style.left = `${Math.max(16, Math.min(at.left, rightmost)) + scrollX}px`;
+  card.style.top = `${at.bottom + scrollY + 10}px`;
+}
+
+for (const word of document.querySelectorAll('.word')) word.setAttribute('aria-expanded', 'false');
+
+for (const line of lines) {
+  setOpen(line, false);
+  line.querySelector('.toggle').addEventListener('click', () => { closeCard(); setOpen(line, !isOpen(line)); });
+  line.querySelector('.lyric').addEventListener('click', event => {
+    if (event.target.closest('.word') || String(getSelection())) return;
+    closeCard();
+    setOpen(line, !isOpen(line));
+  });
+}
+
+allButton?.addEventListener('click', () => {
+  closeCard();
+  const open = allButton.dataset.open !== 'true';
+  for (const line of lines) setOpen(line, open);
+});
+
+document.addEventListener('click', event => {
+  const word = event.target.closest('.word');
+  if (word) word === current ? closeCard() : openCard(word);
+  else if (!event.target.closest('.card')) closeCard();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCard(); });
+addEventListener('resize', closeCard);
+
+// Light and dark button. Pages start light; the reader's choice is remembered.
+const themeButton = document.createElement('button');
+themeButton.type = 'button';
+themeButton.className = 'theme';
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+}
+
+setTheme(localStorage.getItem('songbook-theme') === 'dark' ? 'dark' : 'light');
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  localStorage.setItem('songbook-theme', theme);
+});
+document.body.prepend(themeButton);
+
+// Inside the songbook: a way back to the list, and source links that open in a new tab.
+for (const link of document.querySelectorAll('a[href^="http"]')) { link.target = '_blank'; link.rel = 'noopener'; }
+if (window.parent !== window) {
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'back';
+  back.textContent = 'All songs';
+  back.addEventListener('click', () => window.parent.postMessage('songbook-home', '*'));
+  document.body.prepend(back);
+}
+</script>
+</body>
+</html>

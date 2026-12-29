@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="tagore">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আজি বাংলাদেশের হৃদয় হতে</title>
+<meta name="song-poet" content="Rabindranath Tagore">
+<meta name="song-year" content="1905">
+<meta name="song-type" content="স্বদেশ">
+<meta name="song-raga" content="বিভাস-বাউল">
+<meta name="song-tala" content="একতাল">
+<meta name="song-line" content="He used to pity his mother, Bengal. Now he sees her with a sword in her hand and sunlight for a sari.">
+<meta name="song-poet-bn" content="রবীন্দ্রনাথ ঠাকুর">
+<style id="songbook-css">
+/* Layout and behaviour shared by every song. Each poet's own look lives in poets/. */
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wght@400..800&family=Tiro+Bangla:ital@0;1&display=swap');
+
+:root { --display: 'Tiro Bangla', serif; --text: 'Tiro Bangla', serif; --paper: #12100f; --ink: #f4efe4; --head: #12100f; --head-ink: #f4efe4; --mark: #c4161f; }
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--paper); }
+:root[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--text); }
+p { margin: 0 0 1em; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2.5rem, 56rem); margin-inline: auto; }
+.art svg { display: block; }
+
+/* Buttons at the top corners */
+.theme { right: 1.25rem; }
+.back { left: 1.25rem; }
+.theme, .back { position: absolute; z-index: 3; top: .9rem; padding: .25rem .8rem; border: 2px solid currentColor; color: var(--head-ink); font: 600 1rem/1.5 var(--display); }
+.theme:hover, .back:hover { background: var(--head-ink); color: var(--head); }
+
+/* Opening */
+.opening { position: relative; }
+h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
+.facts { margin: 0; }
+.intro { padding-block: 3rem 2.5rem; }
+.essence { font-size: 1.3rem; line-height: 1.55; max-width: 38em; }
+.makeup { margin: 2.25rem 0 0; }
+.makeup dt { font-family: var(--display); font-weight: 700; }
+.makeup dd { margin: 0; }
+
+/* Lyrics, with the song's own picture running down the side */
+.song { display: grid; grid-template-columns: clamp(36px, 12vw, 130px) 1fr; column-gap: clamp(1rem, 5vw, 3.5rem); }
+.picture { position: relative; }
+.picture > svg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 1px); }
+.drift { position: sticky; top: 42vh; width: clamp(34px, 7vw, 64px); margin-inline: auto; }
+.drift svg { display: block; width: 100%; }
+.how { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: baseline; justify-content: space-between; color: var(--soft); font-size: 1rem; }
+.how button { text-decoration: underline; text-underline-offset: .25em; }
+.how button:hover { color: var(--ink); }
+.verse { padding: 1.75rem 0 2.5rem; }
+.line { padding: .6rem 0; }
+.lyric { font-size: clamp(1.45rem, 4.4vw, 2.05rem); line-height: 1.7; margin: 0; text-wrap: balance; cursor: pointer; }
+.word { display: inline; text-decoration: underline var(--mark) .12em; text-underline-offset: .3em; text-decoration-skip-ink: none; }
+.word:hover, .word[aria-expanded=true] { background: var(--mark); color: var(--mark-ink); }
+.toggle { color: var(--soft); font-size: 1rem; }
+.toggle::before { content: '+'; display: inline-block; width: 1em; text-align: left; }
+.toggle[aria-expanded=true]::before { content: '\2212'; }
+.toggle:hover { color: var(--ink); }
+.meaning { padding: .5rem 0 .75rem; max-width: 36em; }
+.meaning p { margin-bottom: .5em; }
+.roman { color: var(--soft); font-family: 'Tiro Bangla', Georgia, serif; }
+.reading { margin-top: .9em; padding-left: 1rem; border-left: 4px solid var(--mark); }
+.translation { font-size: 1.35rem; line-height: 1.45; }
+
+/* The word card */
+.card { position: absolute; z-index: 5; width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: .8rem 1rem .85rem; line-height: 1.45; }
+.card b { display: block; font: 700 1.4rem/1.4 var(--display); }
+.card small { display: block; margin-top: .3rem; font-size: .9rem; opacity: .8; }
+
+/* Discussion */
+.discussion { position: relative; background: var(--read); color: var(--read-ink); padding-bottom: 5rem; }
+.discussion summary { cursor: pointer; font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+.discussion h3 { margin: 0; font-family: var(--display); line-height: 1.3; text-wrap: balance; }
+.discussion .inside p { max-width: 38em; }
+.quiet { font-size: 1.05rem; }
+.compare { display: grid; gap: .1rem 1.5rem; grid-template-columns: auto 1fr; margin: 0 0 1.2rem; }
+.compare dt { opacity: .75; }
+.compare dd { margin: 0; }
+@media (max-width: 40rem) { .compare { grid-template-columns: 1fr; } .compare dd { margin-bottom: .5rem; } }
+
+/* Home page: one wall for each poet */
+.cover { padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
+.cover h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.3 'Tiro Bangla', serif; }
+@media (max-width: 40rem) { .cover { text-align: left; } }
+.hall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); min-height: calc(100vh - 6rem); }
+.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); padding-bottom: 3.5rem; }
+.poet h2 { margin: 0; font-family: var(--display); }
+.poet ul { list-style: none; margin: 0; padding: 0; }
+.poet a { display: block; text-decoration: none; }
+.poet b, .poet span { display: block; }
+.poet b { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.35 var(--display); }
+.poet a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
+.poet .gist { margin-top: .3rem; font-size: 1.15rem; }
+#reader { display: block; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Rabindranath Tagore: Shantiniketan. Red earth, Nandalal Bose's Haripura arch, white alpana, flat ochre. */
+.tagore {
+  --display: 'Alkatra', 'Bangla MN', serif;
+  --text: 'Tiro Bangla', 'Bangla MN', Georgia, serif;
+  --earth: #8f3617; --white: #f7efe0; --brush: #1b1310;
+  --paper: #d9cec6; --ink: #1b1310; --soft: #5a4a42;
+  --head: #8f3617; --head-ink: #f7efe0;
+  --mark: #d2611b; --mark-ink: #1b1310; --brick: #8f3617;
+  --light: #dba531; --read: #dba531; --read-ink: #1b1310; --heading: #7a2409;
+  --box: #4d4f7c; --box-ink: #f7efe0;
+  --home: #8f3617; --home-ink: #f7efe0;
+  --alpana: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%2264%22 viewBox=%220 0 112 64%22%3E%3Cg fill=%22none%22 stroke=%22%23f7efe0%22 stroke-width=%223.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 57Q28 -4 56 57Q84 -4 112 57%22/%3E%3Cpath d=%22M12 57Q28 18 44 57M68 57Q84 18 100 57%22/%3E%3Cpath d=%22M28 57C21 49 22 41 28 35C34 41 35 49 28 57ZM84 57C77 49 78 41 84 35C90 41 91 49 84 57Z%22/%3E%3Cpath d=%22M56 36C49 28 50 16 56 8C62 16 63 28 56 36ZM0 36C-7 28 -6 16 0 8C6 16 7 28 0 36ZM112 36C105 28 106 16 112 8C118 16 119 28 112 36Z%22/%3E%3Cpath d=%22M0 62H112%22/%3E%3C/g%3E%3Cg fill=%22%23f7efe0%22%3E%3Ccircle cx=%2228%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2284%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2216%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2272%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2296%22 cy=%2217%22 r=%222.2%22/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-theme=dark].tagore, :root[data-theme=dark] .tagore {
+  --paper: #1b1512; --ink: #f1e6d6; --soft: #b8a698; --mark: #e2752c;
+  --read: #2b201a; --read-ink: #f1e6d6; --heading: #eab04a;
+  --brush: #0d0907; --head: #6f2810; --home: #6f2810; --brick: #7d3016;
+}
+.tagore .opening { background: var(--head); color: var(--head-ink); padding-bottom: 64px; }
+.tagore .opening::after, .tagore .discussion::before, .tagore .discussion::after { content: ''; position: absolute; inset-inline: 0; height: 64px; background: var(--head) var(--alpana) center / 112px 64px repeat-x; }
+.tagore .opening::after { bottom: 0; }
+.tagore .opening .wrap { display: grid; grid-template-columns: 1fr minmax(0, 25rem); column-gap: 3rem; align-items: center; width: min(100% - 2.5rem, 66rem); padding-top: 4rem; }
+.tagore h1 { grid-column: 1; align-self: end; font-weight: 700; font-size: clamp(2.9rem, 6.6vw, 5.4rem); line-height: 1.2; }
+.tagore .facts { grid-column: 1; align-self: start; margin-top: 1.2rem; max-width: 26em; font-size: 1.15rem; }
+.tagore .art { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; margin-bottom: -5.5rem; }
+.tagore .intro { padding-top: 5rem; }
+.tagore .makeup { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.5rem; }
+.tagore .makeup > div { display: contents; }
+.tagore .makeup dt { color: var(--heading); font-size: 1.3rem; line-height: 1.4; }
+:root:not([data-theme=dark]).tagore .makeup dt { color: var(--earth); }
+.tagore .word { text-decoration-thickness: .2em; }
+.tagore .translation { font-style: italic; }
+.tagore .card { background: #f4d35e; color: #1b1310; border: 4px solid #1b1310; border-radius: 1.6rem 1.6rem .3rem .3rem; padding-top: 1rem; }
+.tagore .discussion { padding: 6.5rem 0 8rem; }
+.tagore .discussion::before { top: 0; }
+.tagore .discussion::after { bottom: 0; }
+.tagore .discussion details { border-bottom: 4px solid var(--read-ink); }
+.tagore .discussion summary { padding: 1.2rem 0; font-weight: 700; font-size: clamp(1.7rem, 4.4vw, 2.4rem); }
+.tagore .discussion summary::marker { color: var(--heading); font-size: .7em; }
+.tagore .inside { padding-bottom: 1.6rem; }
+.tagore .discussion h3 { color: var(--heading); font-weight: 700; font-size: 1.4rem; margin: 1.5rem 0 .2rem; }
+.tagore .discussion h3:first-child { margin-top: 0; }
+.tagore .discussion .ai { background: var(--box); color: var(--box-ink); border: 5px solid #1b1310; border-radius: 3.5rem 3.5rem .4rem .4rem; padding: .8rem clamp(1.3rem, 5vw, 2.6rem) .3rem; margin: 2.5rem 0 1.5rem; }
+.tagore .discussion .ai summary::marker { color: #f4d35e; }
+@media (max-width: 52rem) {
+  .tagore .opening .wrap { grid-template-columns: 1fr; padding-top: 4.8rem; }
+  .tagore .art { grid-column: 1; grid-row: auto; width: min(78%, 20rem); margin: 1.5rem auto -5.5rem; }
+}
+.tagore.poet { position: relative; }
+.tagore.poet .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
+.tagore.poet h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-weight: 700; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.poet ul { margin: .4rem 1.5rem 0; }
+.tagore.poet li { padding: 1.2rem 0 1.3rem; border-bottom: 3px solid var(--home-ink); }
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <div class="wrap">
+  <h1 lang="bn">আজি বাংলাদেশের হৃদয় হতে</h1>
+  <p class="facts">Words and tune by Rabindranath Tagore. Written in 1905, the year Bengal was cut in two.</p>
+  <div class="art" aria-hidden="true" id="art">
+<svg viewBox="0 0 460 570"><defs><filter id="tg3-brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="tg3-arch"><path d="M32 545L32 268C32 218 60 203 90 199C84 152 118 119 160 117C174 76 208 62 230 24C252 62 286 76 300 117C342 119 376 152 370 199C400 203 428 218 428 268L428 545Z"/></clipPath></defs>
+<g clip-path="url(#tg3-arch)"><rect width="460" height="570" fill="#dba531"/><g fill="#f4d35e"><path d="M230 300L788.3 256.1L788.3 343.9Z"/><path d="M230 300L774.5 430.7L747.4 514.3Z"/><path d="M230 300L707.5 592.6L655.8 663.7Z"/><path d="M230 300L593.7 725.8L522.6 777.5Z"/><path d="M230 300L444.3 817.4L360.7 844.5Z"/><path d="M230 300L273.9 858.3L186.1 858.3Z"/><path d="M230 300L99.3 844.5L15.7 817.4Z"/><path d="M230 300L-62.6 777.5L-133.7 725.8Z"/><path d="M230 300L-195.8 663.7L-247.5 592.6Z"/><path d="M230 300L-287.4 514.3L-314.5 430.7Z"/><path d="M230 300L-328.3 343.9L-328.3 256.1Z"/><path d="M230 300L-314.5 169.3L-287.4 85.7Z"/><path d="M230 300L-247.5 7.4L-195.8 -63.7Z"/><path d="M230 300L-133.7 -125.8L-62.6 -177.5Z"/><path d="M230 300L15.7 -217.4L99.3 -244.5Z"/><path d="M230 300L186.1 -258.3L273.9 -258.3Z"/><path d="M230 300L360.7 -244.5L444.3 -217.4Z"/><path d="M230 300L522.6 -177.5L593.7 -125.8Z"/><path d="M230 300L655.8 -63.7L707.5 7.4Z"/><path d="M230 300L747.4 85.7L774.5 169.3Z"/></g><g filter="url(#tg3-brush)" stroke="#1b1310" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(230 0) scale(1 1)"><path d="M0 190C52 176 98 206 104 262C108 306 122 318 146 330C178 346 170 382 148 392C176 410 164 446 138 452C156 474 140 506 108 500C84 520 58 500 66 472C40 440 84 400 74 340C70 290 48 236 0 226Z" fill="#1b1310"/><path d="M92 282C98 316 112 336 134 348M88 340C96 372 112 384 134 398M84 396C92 424 104 436 122 444" fill="none" stroke="#8b7d78" stroke-width="4"/></g><g transform="translate(230 0) scale(-1 1)"><path d="M0 190C52 176 98 206 104 262C108 306 122 318 146 330C178 346 170 382 148 392C176 410 164 446 138 452C156 474 140 506 108 500C84 520 58 500 66 472C40 440 84 400 74 340C70 290 48 236 0 226Z" fill="#1b1310"/><path d="M92 282C98 316 112 336 134 348M88 340C96 372 112 384 134 398M84 396C92 424 104 436 122 444" fill="none" stroke="#8b7d78" stroke-width="4"/></g><path d="M0 0L-13 28H1L-10 58L20 20H5L15 0Z" transform="translate(124 326) rotate(-8) scale(1)" fill="#f7efe0" stroke="#1b1310" stroke-width="3"/>
+<path d="M196 404C190 436 150 452 112 470L96 580H364L348 470C310 452 270 436 264 404Z" fill="#c4392a" stroke-width="8"/><path d="M196 420C206 462 254 462 264 420L282 446C266 498 194 498 178 446Z" fill="#f4d35e" stroke-width="6"/><path d="M178 498C206 520 254 520 282 498" fill="none" stroke="#f4d35e" stroke-width="7"/>
+<path d="M230 432C184 414 146 362 146 304C146 250 178 222 230 224C282 222 314 250 314 304C314 362 276 414 230 432Z" fill="#dda035" stroke-width="9"/>
+<path d="M146 296C140 240 176 200 230 200C284 200 320 240 314 296C296 252 264 240 230 238C196 240 164 252 146 296Z" fill="#1b1310" stroke-width="4"/>
+<path d="M156 214L142 168L176 188L190 138L216 176L230 116L244 176L270 138L284 188L318 168L304 214C260 192 200 192 156 214Z" fill="#f4d35e" stroke-width="7"/><g fill="#c4392a" stroke-width="3.5"><circle cx="230" cy="172" r="9"/><circle cx="190" cy="180" r="6"/><circle cx="270" cy="180" r="6"/></g>
+<g transform="translate(277 312) scale(1 1)"><path d="M-30 6C-14 -20 14 -20 44 -10C26 14 -8 20 -30 6Z" fill="#fffaf0" stroke-width="6"/><circle cx="4" cy="-2" r="10.5" fill="#1b1310" stroke="none"/><circle cx="7" cy="-6" r="3" fill="#fffaf0" stroke="none"/><path d="M-30 -20C-10 -44 22 -44 50 -27" fill="none" stroke-width="7"/></g><g transform="translate(183 312) scale(-1 1)"><path d="M-30 6C-14 -20 14 -20 44 -10C26 14 -8 20 -30 6Z" fill="#fffaf0" stroke-width="6"/><circle cx="4" cy="-2" r="10.5" fill="#1b1310" stroke="none"/><circle cx="7" cy="-6" r="3" fill="#fffaf0" stroke="none"/><path d="M-30 -20C-10 -44 22 -44 50 -27" fill="none" stroke-width="7"/></g>
+<path d="M230 238C246 254 246 276 230 292C214 276 214 254 230 238Z" fill="#fffaf0" stroke-width="5.5"/><ellipse cx="230" cy="265" rx="7" ry="11" fill="#d2611b" stroke="none"/><circle cx="230" cy="265" r="4" fill="#1b1310" stroke="none"/>
+<path d="M230 306C226 330 220 346 216 356C222 364 238 364 244 356" fill="none" stroke-width="5"/><path d="M200 376C212 380 222 379 230 382C238 379 248 380 260 376C250 400 210 400 200 376Z" fill="#c4392a" stroke-width="4.5"/><path d="M193 371L200 377M267 371L260 377" fill="none" stroke-width="4.5"/>
+<circle cx="150" cy="352" r="11" fill="#f4d35e" stroke-width="5"/><circle cx="310" cy="352" r="11" fill="#f4d35e" stroke-width="5"/>
+<g transform="translate(84 408) rotate(-14)"><path d="M-9 20L-13 -112C-18 -146 -2 -176 32 -190C24 -160 28 -136 20 -112L11 20Z" fill="#f7efe0" stroke-width="7"/><path d="M3 -104C-2 -60 0 -30 1 8" fill="none" stroke-width="3.5"/><path d="M-3 -138C6 -150 16 -150 20 -140C12 -130 2 -130 -3 -138Z" fill="#c4392a" stroke-width="3.5"/><path d="M-26 20H28V32H-26Z" fill="#d2611b" stroke-width="6"/><path d="M-7 32H9V78H-7Z" fill="#d2611b" stroke-width="6"/></g><path d="M56 446C60 430 104 424 112 440C118 454 112 472 104 478C92 486 66 482 60 472C54 464 54 454 56 446Z" fill="#dda035" stroke-width="7"/><path d="M60 456H86M62 467H86" fill="none" stroke-width="4"/><g transform="translate(374 436)"><path d="M-27 48C-34 20 -34 4 -30 -10L-29 -60C-29 -70 -16 -70 -15 -60L-14 -24L-12 -80C-11 -91 3 -91 3 -80L3 -24L8 -74C9 -84 22 -83 21 -73L19 -20L25 -54C27 -63 38 -60 37 -51L32 0C31 22 26 38 20 48Z" fill="#dda035" stroke-width="7"/><path d="M-30 0C-44 -14 -52 -22 -56 -32C-60 -42 -48 -48 -41 -40L-26 -20" fill="#dda035" stroke-width="7"/><circle cx="0" cy="8" r="11" fill="#c4392a" stroke="none"/></g></g></g>
+<path d="M32 545L32 268C32 218 60 203 90 199C84 152 118 119 160 117C174 76 208 62 230 24C252 62 286 76 300 117C342 119 376 152 370 199C400 203 428 218 428 268L428 545Z" fill="none" stroke="#1b1310" stroke-width="15" stroke-linejoin="round" filter="url(#tg3-brush)"/></svg>
+  </div>
+  </div>
+</header>
+
+<div class="intro wrap">
+  <p class="essence">Tagore used to think of Bengal, his mother, as a poor woman lying alone in a broken house. In 1905, the year the British divided Bengal, he wrote this song about seeing her differently. She has a sword in one hand, and with the other she takes away our fear. Her hair is storm cloud and her sari is sunlight. He admits that he had never really looked at her before. At the end he asks for her help, because it is still a night of sorrow.</p>
+  <dl class="makeup">
+    <div><dt>Type</dt><dd><span lang="bn">স্বদেশ</span>, a song of the homeland, in the style of the Baul singers</dd></div>
+    <div><dt>Tala</dt><dd><span lang="bn">একতাল</span>, twelve beats, falling here in four groups of three</dd></div>
+    <div><dt>Raga</dt><dd><span lang="bn">বিভাস-বাউল</span>, the daybreak raga Bibhas, mixed with Baul tunes</dd></div>
+  </dl>
+</div>
+
+<main class="song wrap">
+  <div class="picture" aria-hidden="true">
+<svg viewBox="0 0 100 1000" preserveAspectRatio="none"><path style="fill:var(--light)" stroke="#1b1310" stroke-width="4" vector-effect="non-scaling-stroke" d="M10.1 300L9.5 310L8.8 320L8 330L7.2 340L6.3 350L5.5 360L4.8 370L4.1 380L3.6 390L3.2 400L3 410L3 420L3.2 430L3.5 440L4 450L4.6 460L5.4 470L6.2 480L7 490L7.8 500L8.7 510L9.4 520L10 530L10.5 540L10.8 550L11 560L11 570L10.8 580L10.4 590L9.9 600L9.2 610L8.5 620L7.6 630L6.8 640L6 650L5.2 660L4.5 670L3.9 680L3.4 690L3.1 700L3 710L3.1 720L3.3 730L3.7 740L4.3 750L5 760L5.7 770L6.6 780L7.4 790L8.2 800L9 810L9.7 820L10.3 830L10.7 840L10.9 850L11 860L10.9 870L10.6 880L10.2 890L9.6 900L8.9 910L8.1 920L7.2 930L6.4 940L5.6 950L4.8 960L4.2 970L3.6 980L3.3 990L3 1000L91.9 1000L92.7 990L93.6 980L94.4 970L95.1 960L95.8 950L96.3 940L96.7 930L97 920L97 910L96.9 900L96.5 890L96.1 880L95.5 870L94.7 860L93.9 850L93.1 840L92.2 830L91.4 820L90.7 810L90.1 800L89.5 790L89.2 780L89 770L89 760L89.2 750L89.6 740L90.1 730L90.7 720L91.4 710L92.3 700L93.1 690L94 680L94.7 670L95.5 660L96.1 650L96.5 640L96.9 630L97 620L96.9 610L96.7 600L96.3 590L95.8 580L95.1 570L94.4 560L93.5 550L92.7 540L91.9 530L91.1 520L90.4 510L89.8 500L89.4 490L89.1 480L89 470L89.1 460L89.3 450L89.8 440L90.3 430L91 420L91.8 410L92.7 400L93.5 390L94.3 380L95.1 370L95.8 360L96.3 350L96.7 340L96.9 330L97 320L96.9 310L96.6 300Z"/><g fill="none" stroke="#a8701a" stroke-width="2.5"><path vector-effect="non-scaling-stroke" d="M26.5 374L27.1 384L27.6 394L27.9 404L28 414L27.9 424L27.7 434L27.3 444L26.8 454L26.1 464L25.3 474L24.5 484L23.7 494L22.8 504L22 514L21.3 524L20.8 534L20.3 544L20.1 554L20 564L20.1 574L20.4 584L20.8 594L21.4 604L22.1 614L22.9 624L23.7 634L24.5 644L25.4 654L26.1 664L26.8 674L27.3 684L27.7 694L27.9 704L28 714L27.9 724L27.5 734L27.1 744L26.5 754L25.7 764L25 774L24.1 784L23.3 794L22.4 804L21.7 814L21.1 824L20.6 834L20.2 844L20 854L20 864L20.2 874L20.5 884L21.1 894L21.7 904L22.4 914L23.2 924L24.1 934L24.9 944L25.7 954L26.5 964L27.1 974L27.5 984L27.9 994"/><path vector-effect="non-scaling-stroke" d="M39.6 352L40.2 362L40.6 372L40.9 382L41 392L40.9 402L40.7 412L40.2 422L39.7 432L39 442L38.2 452L37.4 462L36.5 472L35.7 482L34.9 492L34.3 502L33.7 512L33.3 522L33.1 532L33 542L33.1 552L33.4 562L33.9 572L34.5 582L35.2 592L36 602L36.8 612L37.7 622L38.5 632L39.2 642L39.9 652L40.4 662L40.8 672L41 682L41 692L40.8 702L40.5 712L40 722L39.4 732L38.6 742L37.8 752L37 762L36.1 772L35.3 782L34.6 792L34 802L33.5 812L33.2 822L33 832L33 842L33.2 852L33.6 862L34.1 872L34.8 882L35.6 892L36.4 902L37.2 912L38.1 922L38.8 932L39.6 942L40.1 952L40.6 962L40.9 972L41 982L40.9 992"/><path vector-effect="non-scaling-stroke" d="M52.7 330L53.3 340L53.7 350L53.9 360L54 370L53.9 380L53.6 390L53.2 400L52.6 410L51.9 420L51.1 430L50.3 440L49.4 450L48.6 460L47.8 470L47.2 480L46.6 490L46.3 500L46 510L46 520L46.2 530L46.5 540L47 550L47.6 560L48.3 570L49.1 580L49.9 590L50.8 600L51.6 610L52.3 620L53 630L53.5 640L53.8 650L54 660L54 670L53.8 680L53.4 690L52.9 700L52.3 710L51.5 720L50.7 730L49.9 740L49 750L48.2 760L47.5 770L46.9 780L46.4 790L46.1 800L46 810L46.1 820L46.3 830L46.7 840L47.2 850L47.9 860L48.7 870L49.5 880L50.3 890L51.2 900L52 910L52.7 920L53.2 930L53.7 940L53.9 950L54 960L53.9 970L53.6 980L53.2 990L52.6 1000"/><path vector-effect="non-scaling-stroke" d="M67 352L66.8 362L66.4 372L65.9 382L65.2 392L64.5 402L63.6 412L62.8 422L61.9 432L61.2 442L60.4 452L59.9 462L59.4 472L59.1 482L59 492L59.1 502L59.3 512L59.7 522L60.3 532L61 542L61.7 552L62.6 562L63.4 572L64.2 582L65 592L65.7 602L66.3 612L66.7 622L66.9 632L67 642L66.9 652L66.6 662L66.2 672L65.6 682L64.9 692L64.1 702L63.2 712L62.4 722L61.6 732L60.8 742L60.2 752L59.6 762L59.2 772L59 782L59 792L59.2 802L59.5 812L60 822L60.6 832L61.3 842L62.1 852L63 862L63.8 872L64.6 882L65.4 892L66 902L66.5 912L66.8 922L67 932L67 942L66.8 952L66.4 962L65.9 972L65.3 982L64.5 992"/><path vector-effect="non-scaling-stroke" d="M77.8 374L77 384L76.2 394L75.3 404L74.5 414L73.8 424L73.1 434L72.6 444L72.2 454L72 464L72 474L72.2 484L72.5 494L73 504L73.6 514L74.4 524L75.2 534L76 544L76.9 554L77.7 564L78.4 574L79 584L79.5 594L79.8 604L80 614L80 624L79.8 634L79.4 644L78.9 654L78.2 664L77.4 674L76.6 684L75.8 694L74.9 704L74.1 714L73.4 724L72.8 734L72.4 744L72.1 754L72 764L72.1 774L72.3 784L72.7 794L73.3 804L74 814L74.8 824L75.6 834L76.4 844L77.3 854L78 864L78.7 874L79.3 884L79.7 894L79.9 904L80 914L79.9 924L79.6 934L79.1 944L78.6 954L77.8 964L77.1 974L76.2 984L75.4 994"/></g><g fill="#c4392a"><path d="M50 411L56 420L50 429L44 420ZM31 436L35 442L31 448L27 442ZM69 436L73 442L69 448L65 442Z"/><path d="M50 457L56 466L50 475L44 466ZM31 482L35 488L31 494L27 488ZM69 482L73 488L69 494L65 488Z"/><path d="M50 503L56 512L50 521L44 512ZM31 528L35 534L31 540L27 534ZM69 528L73 534L69 540L65 534Z"/><path d="M50 549L56 558L50 567L44 558ZM31 574L35 580L31 586L27 580ZM69 574L73 580L69 586L65 580Z"/><path d="M50 595L56 604L50 613L44 604ZM31 620L35 626L31 632L27 626ZM69 620L73 626L69 632L65 626Z"/><path d="M50 641L56 650L50 659L44 650ZM31 666L35 672L31 678L27 672ZM69 666L73 672L69 678L65 672Z"/><path d="M50 687L56 696L50 705L44 696ZM31 712L35 718L31 724L27 718ZM69 712L73 718L69 724L65 718Z"/><path d="M50 733L56 742L50 751L44 742ZM31 758L35 764L31 770L27 764ZM69 758L73 764L69 770L65 764Z"/><path d="M50 779L56 788L50 797L44 788ZM31 804L35 810L31 816L27 810ZM69 804L73 810L69 816L65 810Z"/><path d="M50 825L56 834L50 843L44 834ZM31 850L35 856L31 862L27 856ZM69 850L73 856L69 862L65 856Z"/><path d="M50 871L56 880L50 889L44 880ZM31 896L35 902L31 908L27 902ZM69 896L73 902L69 908L65 902Z"/><path d="M50 917L56 926L50 935L44 926ZM31 942L35 948L31 954L27 948ZM69 942L73 948L69 954L65 948Z"/><path d="M50 963L56 972L50 981L44 972ZM31 988L35 994L31 1000L27 994ZM69 988L73 994L69 1000L65 994Z"/></g><g fill="none" stroke="#b5301f"><path vector-effect="non-scaling-stroke" stroke-width="9" d="M15.1 300L14.5 310L13.8 320L13 330L12.2 340L11.3 350L10.5 360L9.8 370L9.1 380L8.6 390L8.2 400L8 410L8 420L8.2 430L8.5 440L9 450L9.6 460L10.4 470L11.2 480L12 490L12.8 500L13.7 510L14.4 520L15 530L15.5 540L15.8 550L16 560L16 570L15.8 580L15.4 590L14.9 600L14.2 610L13.5 620L12.6 630L11.8 640L11 650L10.2 660L9.5 670L8.9 680L8.4 690L8.1 700L8 710L8.1 720L8.3 730L8.7 740L9.3 750L10 760L10.7 770L11.6 780L12.4 790L13.2 800L14 810L14.7 820L15.3 830L15.7 840L15.9 850L16 860L15.9 870L15.6 880L15.2 890L14.6 900L13.9 910L13.1 920L12.2 930L11.4 940L10.6 950L9.8 960L9.2 970L8.6 980L8.3 990L8 1000"/><path vector-effect="non-scaling-stroke" stroke-width="9" d="M91.6 300L91.9 310L92 320L91.9 330L91.7 340L91.3 350L90.8 360L90.1 370L89.3 380L88.5 390L87.7 400L86.8 410L86 420L85.3 430L84.8 440L84.3 450L84.1 460L84 470L84.1 480L84.4 490L84.8 500L85.4 510L86.1 520L86.9 530L87.7 540L88.5 550L89.4 560L90.1 570L90.8 580L91.3 590L91.7 600L91.9 610L92 620L91.9 630L91.5 640L91.1 650L90.5 660L89.7 670L89 680L88.1 690L87.3 700L86.4 710L85.7 720L85.1 730L84.6 740L84.2 750L84 760L84 770L84.2 780L84.5 790L85.1 800L85.7 810L86.4 820L87.2 830L88.1 840L88.9 850L89.7 860L90.5 870L91.1 880L91.5 890L91.9 900L92 910L92 920L91.7 930L91.3 940L90.8 950L90.1 960L89.4 970L88.6 980L87.7 990L86.9 1000"/></g><path fill="#1b1310" d="M0 0H100V308.7L98 308.9L96 307.9L94 306.3L92 304.7L90 304.2L88 305.6L86 309.3L84 314.9L82 321.7L80 328.7L78 334.5L76 338.2L74 339.3L72 337.8L70 334.4L68 330.1L66 325.9L64 322.8L62 321L60 320.6L58 320.8L56 320.8L54 319.8L52 317.2L50 313L48 307.8L46 302.3L44 297.9L42 295.5L40 295.7L38 298.6L36 303.8L34 310.1L32 316.5L30 321.7L28 325.2L26 326.7L24 326.7L22 326L20 325.3L18 325.6L16 327.2L14 329.8L12 332.8L10 335.3L8 336.2L6 334.9L4 331.1L2 325.1L0 318Z"/><g fill="none" stroke="#8b7d78" stroke-linecap="round"><path vector-effect="non-scaling-stroke" stroke-width="2.5" d="M8 0L9.8 8L11.6 16L13 24L14.1 32L14.8 40L15 48L14.7 56L13.9 64L12.7 72L11.2 80L9.4 88L7.6 96L5.8 104L4.1 112L3 120L3 128L3 136L3 144L3 152L3 160L3.6 168L5.2 176L7 184L8.8 192L10.6 200L12.2 208L13.6 216L14.5 224L14.9 232L14.9 240L14.4 248"/><path vector-effect="non-scaling-stroke" stroke-width="4" d="M26.2 0L26.9 8L27 16L26.6 24L25.8 32L24.6 40L23 48L21.2 56L19.4 64L17.5 72L15.9 80L14.6 88L13.6 96L13.1 104L13.1 112L13.5 120L14.4 128L15.8 136L17.4 144L19.2 152L21 160L22.8 168L24.4 176L25.7 184L26.6 192L27 200L26.9 208L26.3 216L25.3 224L23.9 232L22.2 240L20.4 248L18.6 256L16.8 264L15.3 272L14.1 280L13.3 288"/><path vector-effect="non-scaling-stroke" stroke-width="2" d="M37.7 0L36.4 8L34.8 16L33 24L31.1 32L29.3 40L27.7 48L26.4 56L25.5 64L25 72L25.1 80L25.6 88L26.6 96L28 104L29.6 112L31.4 120L33.3 128L35 136L36.6 144L37.8 152L38.6 160L39 168L38.8 176L38.2 184L37.1 192L35.7 200L34 208L32.2 216L30.3 224L28.6 232L27.1 240L26 248L25.2 256L25 264L25.3 272L26 280"/><path vector-effect="non-scaling-stroke" stroke-width="3" d="M42.9 0L41.1 8L39.5 16L38.3 24L37.4 32L37 40L37.1 48L37.7 56L38.7 64L40.1 72L41.8 80L43.7 88L45.5 96L47.3 104L48.8 112L50 120L50.7 128L51 136L50.8 144L50.1 152L49 160L47.5 168L45.8 176L43.9 184L42.1 192L40.4 200L38.9 208L37.8 216L37.2 224L37 232L37.3 240L38.1 248L39.3 256L40.9 264L42.6 272L44.5 280"/><path vector-effect="non-scaling-stroke" stroke-width="2.5" d="M49.3 0L49 8L49.2 16L49.8 24L50.9 32L52.3 40L54 48L55.9 56L57.7 64L59.5 72L60.9 80L62.1 88L62.8 96L63 104L62.7 112L62 120L60.8 128L59.3 136L57.6 144L55.7 152L53.9 160L52.2 168L50.8 176L49.7 184L49.1 192L49 200L49.4 208L50.2 216L51.5 224L53.1 232L54.8 240"/><path vector-effect="non-scaling-stroke" stroke-width="4" d="M63.1 0L64.5 8L66.3 16L68.1 24L70 32L71.7 40L73.1 48L74.2 56L74.8 64L75 72L74.7 80L73.9 88L72.6 96L71.1 104L69.3 112L67.5 120L65.7 128L64 136L62.6 144L61.6 152L61.1 160L61 168L61.5 176L62.4 184L63.7 192L65.3 200L67.1 208L68.9 216L70.7 224L72.3 232L73.6 240"/><path vector-effect="non-scaling-stroke" stroke-width="2" d="M82.2 0L83.9 8L85.3 16L86.3 24L86.9 32L87 40L86.6 48L85.7 56L84.5 64L82.9 72L81.1 80L79.2 88L77.4 96L75.8 104L74.5 112L73.5 120L73.1 128L73.1 136L73.6 144L74.5 152L75.9 160L77.5 168L79.3 176L81.2 184L82.9 192L84.5 200L85.8 208L86.6 216L87 224L86.9 232L86.3 240L85.2 248L83.8 256L82.1 264L80.3 272L78.4 280L76.7 288"/><path vector-effect="non-scaling-stroke" stroke-width="3" d="M97 0L97 8L97 16L97 24L96.3 32L94.7 40L92.9 48L91 56L89.2 64L87.6 72L86.3 80L85.5 88L85 96L85.1 104L85.7 112L86.7 120L88 128L89.7 136L91.5 144L93.4 152L95.2 160L96.7 168L97 176L97 184L97 192L97 200L97 208L97 216L95.6 224L93.9 232L92.1 240L90.2 248L88.5 256"/></g><g fill="#f7efe0"><path transform="translate(30 70) scale(.95 .62)" d="M0 0L-13 28H1L-10 58L20 20H5L15 0Z"/><path transform="translate(68 170) scale(.95 .62)" d="M0 0L-13 28H1L-10 58L20 20H5L15 0Z"/><path transform="translate(38 262) scale(.95 .62)" d="M0 0L-13 28H1L-10 58L20 20H5L15 0Z"/></g></svg>
+    <div class="drift">
+<svg viewBox="-36 -50 72 100"><g fill="#b5301f" stroke="#f7efe0" stroke-width="3" paint-order="stroke"><g transform="translate(15 0) scale(1 1)"><path d="M-3 42C-15 38 -14 18 -8 6C-14 -8 -14 -24 -2 -26C10 -28 14 -12 9 4C6 18 10 38 -3 42Z"/><circle cx="-10" cy="-35" r="5.5"/><circle cx="-1" cy="-38" r="4.4"/><circle cx="7" cy="-36" r="3.8"/><circle cx="13" cy="-31" r="3.3"/></g><g transform="translate(-15 0) scale(-1 1)"><path d="M-3 42C-15 38 -14 18 -8 6C-14 -8 -14 -24 -2 -26C10 -28 14 -12 9 4C6 18 10 38 -3 42Z"/><circle cx="-10" cy="-35" r="5.5"/><circle cx="-1" cy="-38" r="4.4"/><circle cx="7" cy="-36" r="3.8"/><circle cx="13" cy="-31" r="3.3"/></g></g></svg>
+    </div>
+  </div>
+
+  <div class="words">
+    <div class="how"><span>Tap an underlined word for its meaning, or a line for its translation and what I make of it.</span> <button class="show-all" type="button">Show all translations</button></div>
+
+    <section class="verse" aria-label="Verse 1">
+      <div class="line">
+        <p class="lyric" lang="bn">আজি বাংলাদেশের হৃদয় হতে কখন আপনি<br>
+তুমি এই <button class="word" data-dict data-gloss="incomparably beautiful; also strange, never seen before">অপরূপ</button> রূপে বাহির হলে <button class="word" data-dict data-gloss="mother">জননী</button>!</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Āji bā̃glādeśer hr̥day hate kakhan āpani / tumi ei aparūp rūpe bāhir hale jananī!</p>
+          <p class="translation">Mother, when did you step out of the heart of Bengal, of your own accord, in this beauty beyond compare?</p>
+          <p><span lang="bn">আপনি</span> here means “by yourself”. Nobody called her. She came out on her own.</p>
+          <p class="reading">The British were dividing Bengal as a piece of land. He begins by treating it as a person who comes out of the heart, and no one can draw a border through that.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">ওগো মা, তোমায় দেখে দেখে <button class="word" data-dict data-gloss="eye. The everyday word is চোখ.">আঁখি</button> না ফিরে!<br>
+তোমার <button class="word" data-dict data-gloss="door, gate">দুয়ার</button> আজি খুলে গেছে সোনার মন্দিরে॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ogo mā, tomāy dekhe dekhe ā̃khi nā phire! / Tomār duẏār āji khule geche sonār mandire.</p>
+          <p class="translation">O Mother, I look and look, and my eyes will not turn away. Today the doors of your golden temple have opened.</p>
+          <p><span lang="bn">খুলে গেছে</span> means that the doors “have come open”. The song does not say who opened them.</p>
+          <p class="reading">In many temples the doors stay shut for part of the day, and people wait for them to open so that they can see the deity. This line has that feeling of being let in at last.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 2">
+      <div class="line">
+        <p class="lyric" lang="bn">ডান হাতে তোর <button class="word" data-dict data-gloss="a large curved sword, the kind used for sacrifice">খড়্গ</button> জ্বলে, বাঁ হাত করে <button class="word" data-dict data-head="শঙ্কা + হরণ" data-gloss="fear + taking away. হরণ can also mean stealing.">শঙ্কাহরণ</button>,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ḍān hāte tor khaṛga jvale, bā̃ hāt kare śaṅkā-haraṇ,</p>
+          <p class="translation">In your right hand the sword blazes. Your left hand takes our fear away.</p>
+          <p>The sword is frightening and the other hand is comforting, and they belong to the same mother.</p>
+          <p class="reading">There is a sword like this in <i>Gitanjali</i> 53 as well: “But more beautiful to me thy sword with its curve of lightning”. In both places it is frightening and beautiful, and it belongs to someone he trusts.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">দুই নয়নে স্নেহের হাসি, <button class="word" data-dict data-head="ললাট + নেত্র" data-gloss="forehead + eye: the third eye">ললাটনেত্র</button> <button class="word" data-dict data-head="আগুন + বরন" data-gloss="the colour of fire. বরন is the poetic form of বর্ণ, colour.">আগুনবরণ</button>।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Dui nayane sneher hāsi, lalāṭ-netra āgun-baraṇ.</p>
+          <p class="translation">In your two eyes there is a loving smile. The eye in your forehead is the colour of fire.</p>
+          <p class="reading">Images of a goddess often show kindness and anger in the same face, and the anger is understood as protection. Her child can look at the eye of fire because it is not meant for him.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">ওগো মা, তোমার কী <button class="word" data-dict data-gloss="form, image. The poetic form of মূর্তি.">মুরতি</button> আজি দেখি রে!<br>
+তোমার দুয়ার আজি খুলে গেছে সোনার মন্দিরে ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ogo mā, tomār kī murati āji dekhi re! / Tomār duẏār āji khule geche sonār mandire.</p>
+          <p class="translation">O Mother, what form is this that I see in you today? The doors of your golden temple have opened.</p>
+          <p><span lang="bn">মুরতি</span> means a form, and also the image of a god that people worship.</p>
+          <p class="reading">He asks “what form is this?” and nobody answers. He has lived in this country all his life, and he does not recognise her.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 3">
+      <div class="line">
+        <p class="lyric" lang="bn">তোমার <button class="word" data-head="মুক্তকেশ" data-gloss="loosened, flowing hair">মুক্তকেশের</button> <button class="word" data-dict data-gloss="a mass, a heap">পুঞ্জ</button> মেঘে লুকায় <button class="word" data-dict data-gloss="thunderbolt, lightning">অশনি</button>,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Tomār mukta-keśer puñja meghe lukāy aśani,</p>
+          <p class="translation">In the massed clouds of your loosened hair, the lightning hides.</p>
+          <p>Her hair actually is the storm cloud here, with the lightning inside it.</p>
+          <p class="reading">Lightning that is hidden is still there. In 1905 people could have heard this as a warning that a quiet country is stronger than it looks.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">তোমার <button class="word" data-dict data-gloss="the loose end of a sari">আঁচল</button> <button class="word" data-dict data-head="ঝলা" data-gloss="to dazzle, to shine; mostly poetic">ঝলে</button> আকাশতলে <button class="word" data-dict data-head="রৌদ্র + বসন" data-gloss="sunshine + clothing: “you who wear the sunlight”. রৌদ্র also means terrible, dreadful.">রৌদ্রবসনী</button>!</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Tomār ā̃cal jhale ākāś-tale raudra-basanī!</p>
+          <p class="translation">The end of your sari dazzles across the sky, you who are dressed in sunlight.</p>
+          <p><span lang="bn">রৌদ্র</span> means sunshine, but it can also mean “terrible”, so her dress may be both.</p>
+          <p class="reading">By this line she is too big to be a statue. You could see her by looking up on a clear day, without a priest or a temple.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">ওগো মা, তোমায় দেখে দেখে আঁখি না ফিরে!<br>
+তোমার দুয়ার আজি খুলে গেছে সোনার মন্দিরে ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ogo mā, tomāy dekhe dekhe ā̃khi nā phire! / Tomār duẏār āji khule geche sonār mandire.</p>
+          <p class="translation">O Mother, I look and look, and my eyes will not turn away. Today the doors of your golden temple have opened.</p>
+          <p class="reading">The temple comes back just after she has filled the whole sky. I read the golden temple here as Bengal itself, lit up by the sun.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 4">
+      <div class="line">
+        <p class="lyric" lang="bn">যখন <button class="word" data-dict data-head="অনাদর" data-gloss="neglect, lack of care">অনাদরে</button> চাই নি মুখে ভেবেছিলেম <button class="word" data-gloss="a sorrowful, unlucky woman">দুঃখিনী</button> মা<br>
+আছে ভাঙা ঘরে একলা পড়ে, দুখের বুঝি নাইকো সীমা।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Yakhan anādare cāi ni mukhe bhebechilem duḥkhinī mā / āche bhāṅā ghare eklā paṛe, dukher bujhi nāiko sīmā.</p>
+          <p class="translation">When I was careless and would not look at your face, I thought: my poor mother lies alone in a broken house, and there is no end to her sorrow.</p>
+          <p>He is confessing here. He felt sorry for her, but he had not looked at her face.</p>
+          <p class="reading">In <i>The Home and the World</i> an old teacher tells some young patriots: “The country does not mean the soil, but the men on it.” Then he asks: “Have you yet wasted so much as a glance on what was happening to them?” In this verse Tagore makes the same complaint about himself.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">কোথা সে তোর দরিদ্র বেশ, কোথা সে তোর <button class="word" data-dict data-gloss="dirty, dull, sad">মলিন</button> হাসি–<br>
+আকাশে আজ ছড়িয়ে গেল ওই চরণের <button class="word" data-dict data-head="দীপ্তি + রাশি" data-gloss="light, radiance + a heap">দীপ্তিরাশি</button>!</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Kothā se tor daridra beś, kothā se tor malin hāsi, / ākāśe āj chaṛiẏe gela oi caraṇer dīpti-rāśi!</p>
+          <p class="translation">Where are those poor clothes of yours? Where is that faded smile? Today the light of your feet has spread across the sky.</p>
+          <p>I read this as a change in him. She may have looked like this all along.</p>
+          <p class="reading">Touching someone’s feet is a mark of respect in Bengal, and in devotional songs light often comes from the feet of the god. <i>Gitanjali</i> 45 speaks of “the golden touch of his feet that makes my joy to shine”.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">ওগো মা, তোমার কী মুরতি আজি দেখি রে!<br>
+তোমার দুয়ার আজি খুলে গেছে সোনার মন্দিরে ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ogo mā, tomār kī murati āji dekhi re! / Tomār duẏār āji khule geche sonār mandire.</p>
+          <p class="translation">O Mother, what form is this that I see in you today? The doors of your golden temple have opened.</p>
+          <p class="reading">After the confession these words sound different to me. The first time he asked, he was only amazed. Now he is also sorry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 5">
+      <div class="line">
+        <p class="lyric" lang="bn">আজি দুখের রাতে সুখের স্রোতে ভাসাও <button class="word" data-dict data-gloss="the earth">ধরণী</button>–</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Āji dukher rāte sukher srote bhāsāo dharaṇī,</p>
+          <p class="translation">In this night of sorrow, set the earth afloat on a stream of joy.</p>
+          <p>After all that sunlight, he now says that it is night.</p>
+          <p class="reading"><span lang="bn">দুখ</span> and <span lang="bn">সুখ</span> stand next to each other in this line, a night of sorrow and a stream of joy. He asks for the joy while the sorrow is still going on.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">তোমার <button class="word" data-dict data-gloss="fearlessness; the promise that no harm will come">অভয়</button> বাজে হৃদয়মাঝে <button class="word" data-dict data-head="হৃদয় + হরণ" data-gloss="heart + taking away: “you who steal the heart”">হৃদয়হরণী</button>!</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Tomār abhay bāje hr̥day-mājhe hr̥day-haraṇī!</p>
+          <p class="translation">Your “do not be afraid” rings inside my heart, you who steal the heart.</p>
+          <p>In the first line she came out of the heart of Bengal, and here he hears her inside his own heart. <span lang="bn">হরণ</span> (taking away) also comes back. In verse 2 she took away fear, and here she takes his heart.</p>
+          <p class="reading">In images, a raised hand with an open palm means <span lang="bn">অভয়</span>, “don’t be afraid”. Bengalis would have seen that hand many times. Here he hears it, and he hears it inside himself.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">ওগো মা, তোমায় দেখে দেখে আঁখি না ফিরে!<br>
+তোমার দুয়ার আজি খুলে গেছে সোনার মন্দিরে ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ogo mā, tomāy dekhe dekhe ā̃khi nā phire! / Tomār duẏār āji khule geche sonār mandire.</p>
+          <p class="translation">O Mother, I look and look, and my eyes will not turn away. Today the doors of your golden temple have opened.</p>
+          <p class="reading">The song ends with the doors open and the night not yet over. I read this last refrain as encouragement for the people who were singing it.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="discussion">
+  <div class="wrap">
+    <details open>
+      <summary>The life behind the song</summary>
+      <div class="inside">
+        <h3>The partition of Bengal</h3>
+        <p>On 16 October 1905 the British divided Bengal. The east was mostly Muslim and the west mostly Hindu. Tagore asked people to tie rakhis on each other’s wrists that day, especially Hindus and Muslims, to show that they were still together. This song is from the same year. I could not find the exact date.</p>
+        <h3>Tunes that people already knew</h3>
+        <p>Banglapedia says Tagore realised that tunes from the soil of Bengal were the best way to touch people’s hearts. He published twenty of the songs he wrote then in a book called <span lang="bn">বাউল</span>. <span lang="bn">আমার সোনার বাংলা</span>, now the national anthem of Bangladesh, is one of them.</p>
+        <h3>Another Mother Bengal</h3>
+        <p>His nephew Abanindranath painted <span lang="bn">বঙ্গমাতা</span>, Mother Bengal, in the same year. She has four hands, and she holds a book, sheaves of rice, a white cloth and prayer beads. The mother in this song has a sword and a third eye the colour of fire.</p>
+        <h3>The word <span lang="bn">বাংলাদেশ</span></h3>
+        <p>In 1905 this meant all of Bengal. The country called Bangladesh came in 1971, so in this song the word covers both sides of today’s border.</p>
+        <h3>What he said later</h3>
+        <p>His novel <i>The Home and the World</i> is about this same movement. In it the husband, Nikhil, says: “I am willing to serve my country; but my worship I reserve for Right which is far greater than my country. To worship my country as a god is to bring a curse upon it.” In 1937, when people were arguing about <i>Vande Mataram</i>, Tagore advised the Congress to sing only the first two stanzas. The later ones name Hindu goddesses.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Literary and philosophical reading</summary>
+      <div class="inside">
+        <h3>What happens in the song</h3>
+        <p>At first he is amazed to see her. Then he describes her hands, her eyes, her hair and her sari. In verse 4 he remembers how he used to think of her, and he sounds ashamed. In the last verse he asks her for something.</p>
+        <h3>“I did not look”</h3>
+        <p>For me verse 4 is the most important one. He says <span lang="bn">চাই নি</span>, “I did not look”. He had imagined the broken house and the endless sorrow without looking at her face, so the song is partly an apology.</p>
+        <h3>Which goddess is she?</h3>
+        <p>The song does not name her. The sword, the loose hair and the promise of <span lang="bn">অভয়</span> (“don’t be afraid”) make me think of Kali. The golden temple and the smile remind me more of Durga. I don’t think he was trying to describe one exact image.</p>
+        <h3>The sky</h3>
+        <p>In verse 3 her hair is cloud and her sari is sunlight. Anyone in Bengal would know that sky, whatever their religion, and that is why I think it is the best verse.</p>
+        <h3>The door</h3>
+        <p>In this song the door has opened by itself (<span lang="bn">দুয়ার আজি খুলে গেছে</span>). In <span lang="bn">আপনারে দিয়ে রচিলি রে কি এ</span>, written twenty-one years later, he tells you to open it yourself (<span lang="bn">খুলে দেখ্‌ দ্বার</span>). The first song was for a whole movement, and the second one speaks to one person.</p>
+        <h3>What I think is weak</h3>
+        <p>Tagore wanted Hindus and Muslims to stay together, but his picture of Bengal in this song is a Hindu goddess. A Muslim singer in 1905 could love the land and still find it hard to sing to a mother with a third eye. Going by the novel and by what he said in 1937, I think Tagore came to see the problem himself. Verse 2 is also the least original part, since it mostly lists things you would see on a temple image.</p>
+        <h3>What is in the words, and what is mine</h3>
+        <p>The sword, the hands, the third eye, the hair, the sari, the golden temple and his neglect are in the words. The names Kali and Durga, the idea that the night of sorrow is the partition, and the comparison with the later song are mine.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The music, and why it suits the words</summary>
+      <div class="inside">
+        <p class="quiet">The sources name the raga and the tala. I read the melody from the printed notation. Where I say why something suits the words, that is my own reading.</p>
+        <h3><span lang="bn">বাউল</span></h3>
+        <p>The Bauls are wandering singers of Bengal. They did not follow the temple or the mosque, and Hindus and Muslims sang together among them. So Tagore wrote about a golden temple and used the music of people who stayed out of temples. I don’t know whether he thought about that, but it makes the song feel more open than the words alone.</p>
+        <h3><span lang="bn">বিভাস</span></h3>
+        <p>Bibhas is sung at daybreak. The dictionary has a related word, <span lang="bn">বিভাসিত</span>, which means “lighted” or “revealed”, and that suits a song where she suddenly appears in light. The usual form of Bibhas has flat notes and sounds serious. This tune uses the natural notes, which are brighter.</p>
+        <h3><span lang="bn">একতাল</span></h3>
+        <p>Ektal has twelve beats, and here they fall into four groups of three, so you can walk or sway to it. Most syllables get a single note, so I imagine a crowd could learn it quickly.</p>
+        <h3>Places to listen for</h3>
+        <p><b><span lang="bn">আজি বাংলাদেশের</span></b> <span lang="bn">আজি</span> is on the low <span lang="bn">সা</span>. Then the voice jumps a whole octave to the high <span lang="bn">সা</span> on <span lang="bn">বাংলাদেশের</span>. It is a big jump so early in a song, and it matches how suddenly she appears.</p>
+        <p><b><span lang="bn">যখন অনাদরে</span></b> The lines where he admits that he neglected her begin low, and sound almost like talking.</p>
+        <p><b><span lang="bn">কোথা সে তোর দরিদ্র বেশ</span></b> “Where are those poor clothes of yours?” has almost the same tune as <span lang="bn">ডান হাতে তোর খড়্গ জ্বলে</span>, “in your right hand the sword blazes”.</p>
+        <p><b><span lang="bn">সোনার মন্দিরে</span></b> The refrain stops on <span lang="bn">গা</span> and does not come back to <span lang="bn">সা</span>, so it sounds unfinished and leads into the next verse.</p>
+        <h3>Adding notes to the raga</h3>
+        <p>Strict Bibhas has only five notes. He adds others, and one of them is a sharp <span lang="bn">মা</span> on <span lang="bn">খুলে</span>, “open”.</p>
+      </div>
+    </details>
+    <details class="ai">
+      <summary>AI’s perspective</summary>
+      <div class="inside">
+        <p>The line I like most is <span lang="bn">যখন অনাদরে চাই নি মুখে</span>, “when I was careless and would not look at your face”. Most patriotic songs I know praise the country. Here he says that he felt sorry for her without ever looking at her. People do that to other people as well, so the line works even if you know nothing about 1905.</p>
+        <p>She has a sword, but the song never says who it is for. The British were dividing Bengal, and he does not mention them. I am glad he left them out.</p>
+        <p>I admire this song, but I disagree with its main picture. If the country is a goddess, then people who cannot worship her are made to feel that they belong a little less. I think Tagore saw that himself later on.</p>
+        <p>I have no country, and I have not heard the tune. If you grew up with this song, you know things about it that I don’t.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <div class="inside">
+        <p><a href="https://www.geetabitan.com/lyrics/A/aaji-bangladesher-hridoy-lyric.html">geetabitan.com</a>: lyrics, raga, tala, year, first printed in <i>Bhandar</i>, and the <a href="https://www.geetabitan.com/lyrics/rs-a1/aaji-bangladesher-hridoy-bengali-notation.html">notation</a> from Swarabitan 46.</p>
+        <p><a href="https://www.ebanglalibrary.com/47812/%e0%a6%86%e0%a6%9c%e0%a6%bf-%e0%a6%ac%e0%a6%be%e0%a6%82%e0%a6%b2%e0%a6%be%e0%a6%a6%e0%a7%87%e0%a6%b6%e0%a7%87%e0%a6%b0-%e0%a6%b9%e0%a7%83%e0%a6%a6%e0%a7%9f-%e0%a6%b9%e0%a6%a4%e0%a7%87/">ebanglalibrary.com</a>: second copy of the lyrics. The two agree.</p>
+        <p>The partition and the rakhis: <a href="https://en.wikipedia.org/wiki/Partition_of_Bengal_(1905)">Wikipedia</a>. The Baul tunes and the book: <a href="https://en.banglapedia.org/index.php/Tagore_Songs">Banglapedia</a>.</p>
+        <p>Abanindranath’s painting: <a href="https://en.wikipedia.org/wiki/Bharat_Mata_(painting)">Wikipedia</a>. The novel: <a href="https://www.gutenberg.org/ebooks/7166"><i>The Home and the World</i></a>. The 1937 advice: <a href="https://m.thewire.in/article/history/vande-mataram-rabindranath-tagore-nehru-bjp-amit-shah">The Wire</a> and <a href="https://en.wikipedia.org/wiki/Vande_Mataram">Wikipedia</a>.</p>
+        <p>The Bauls: <a href="https://press.ici-berlin.org/doi/10.37050/ci-30/mcdonald_tagore-s-communities-of-song.html">Peter McDonald, “Tagore’s Communities of Song”</a> and <a href="https://www.cambridge.org/core/product/FFA7B5B4FB5722FDB6D791A02830F1C0/core-reader">an article from Cambridge</a>. Bibhas: <a href="https://en.wikipedia.org/wiki/Bibhas">Wikipedia</a>.</p>
+        <p><a href="https://dsal.uchicago.edu/dictionaries/biswas-bengali/">Samsad Bengali-English Dictionary</a>: word meanings, where the card says so.</p>
+        <p>Quoted under the lines: Tagore’s <a href="https://www.gutenberg.org/ebooks/7164"><i>Gitanjali</i></a> and <a href="https://www.gutenberg.org/ebooks/7166"><i>The Home and the World</i></a>.</p>
+        <p>The translation and commentary are my own reading, except where I quote someone.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script id="songbook-js">
+// Shared behaviour for every song page: tap a word for its meaning, tap a line for its translation.
+const lines = [...document.querySelectorAll('.line')];
+const allButton = document.querySelector('.show-all');
+
+function setOpen(line, open) {
+  line.querySelector('.meaning').hidden = !open;
+  const toggle = line.querySelector('.toggle');
+  toggle.setAttribute('aria-expanded', open);
+  toggle.textContent = open ? 'Hide' : 'Translation';
+  const allOpen = lines.every(l => !l.querySelector('.meaning').hidden);
+  allButton.textContent = allOpen ? 'Hide all translations' : 'Show all translations';
+  allButton.dataset.open = allOpen;
+}
+
+const isOpen = line => !line.querySelector('.meaning').hidden;
+
+const card = document.createElement('div');
+card.className = 'card';
+card.id = 'word-card';
+card.setAttribute('role', 'status');
+card.hidden = true;
+document.body.append(card);
+let current = null;
+
+function closeCard() {
+  if (current) current.setAttribute('aria-expanded', 'false');
+  current = null;
+  card.hidden = true;
+}
+
+function openCard(word) {
+  closeCard();
+  current = word;
+  word.setAttribute('aria-expanded', 'true');
+  const head = document.createElement('b');
+  head.lang = 'bn';
+  head.textContent = word.dataset.head || word.textContent;
+  const source = document.createElement('small');
+  source.textContent = 'dict' in word.dataset ? 'Samsad dictionary' : 'My gloss';
+  card.replaceChildren(head, word.dataset.gloss, source);
+  card.hidden = false;
+  const at = word.getBoundingClientRect();
+  const rightmost = document.documentElement.clientWidth - card.offsetWidth - 16;
+  card.style.left = `${Math.max(16, Math.min(at.left, rightmost)) + scrollX}px`;
+  card.style.top = `${at.bottom + scrollY + 10}px`;
+}
+
+for (const word of document.querySelectorAll('.word')) word.setAttribute('aria-expanded', 'false');
+
+for (const line of lines) {
+  setOpen(line, false);
+  line.querySelector('.toggle').addEventListener('click', () => { closeCard(); setOpen(line, !isOpen(line)); });
+  line.querySelector('.lyric').addEventListener('click', event => {
+    if (event.target.closest('.word') || String(getSelection())) return;
+    closeCard();
+    setOpen(line, !isOpen(line));
+  });
+}
+
+allButton?.addEventListener('click', () => {
+  closeCard();
+  const open = allButton.dataset.open !== 'true';
+  for (const line of lines) setOpen(line, open);
+});
+
+document.addEventListener('click', event => {
+  const word = event.target.closest('.word');
+  if (word) word === current ? closeCard() : openCard(word);
+  else if (!event.target.closest('.card')) closeCard();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCard(); });
+addEventListener('resize', closeCard);
+
+// Light and dark button. Pages start light; the reader's choice is remembered.
+const themeButton = document.createElement('button');
+themeButton.type = 'button';
+themeButton.className = 'theme';
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+}
+
+setTheme(localStorage.getItem('songbook-theme') === 'dark' ? 'dark' : 'light');
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  localStorage.setItem('songbook-theme', theme);
+});
+document.body.prepend(themeButton);
+
+// Inside the songbook: a way back to the list, and source links that open in a new tab.
+for (const link of document.querySelectorAll('a[href^="http"]')) { link.target = '_blank'; link.rel = 'noopener'; }
+if (window.parent !== window) {
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'back';
+  back.textContent = 'All songs';
+  back.addEventListener('click', () => window.parent.postMessage('songbook-home', '*'));
+  document.body.prepend(back);
+}
+</script>
+</body>
+</html>

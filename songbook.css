@@ -1,0 +1,86 @@
+/* Layout and behaviour shared by every song. Each poet's own look lives in poets/. */
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wght@400..800&family=Tiro+Bangla:ital@0;1&display=swap');
+
+:root { --display: 'Tiro Bangla', serif; --text: 'Tiro Bangla', serif; --paper: #12100f; --ink: #f4efe4; --head: #12100f; --head-ink: #f4efe4; --mark: #c4161f; }
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--paper); }
+:root[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--text); }
+p { margin: 0 0 1em; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2.5rem, 56rem); margin-inline: auto; }
+.art svg { display: block; }
+
+/* Buttons at the top corners */
+.theme { right: 1.25rem; }
+.back { left: 1.25rem; }
+.theme, .back { position: absolute; z-index: 3; top: .9rem; padding: .25rem .8rem; border: 2px solid currentColor; color: var(--head-ink); font: 600 1rem/1.5 var(--display); }
+.theme:hover, .back:hover { background: var(--head-ink); color: var(--head); }
+
+/* Opening */
+.opening { position: relative; }
+h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
+.facts { margin: 0; }
+.intro { padding-block: 3rem 2.5rem; }
+.essence { font-size: 1.3rem; line-height: 1.55; max-width: 38em; }
+.makeup { margin: 2.25rem 0 0; }
+.makeup dt { font-family: var(--display); font-weight: 700; }
+.makeup dd { margin: 0; }
+
+/* Lyrics, with the song's own picture running down the side */
+.song { display: grid; grid-template-columns: clamp(36px, 12vw, 130px) 1fr; column-gap: clamp(1rem, 5vw, 3.5rem); }
+.picture { position: relative; }
+.picture > svg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 1px); }
+.drift { position: sticky; top: 42vh; width: clamp(34px, 7vw, 64px); margin-inline: auto; }
+.drift svg { display: block; width: 100%; }
+.how { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: baseline; justify-content: space-between; color: var(--soft); font-size: 1rem; }
+.how button { text-decoration: underline; text-underline-offset: .25em; }
+.how button:hover { color: var(--ink); }
+.verse { padding: 1.75rem 0 2.5rem; }
+.line { padding: .6rem 0; }
+.lyric { font-size: clamp(1.45rem, 4.4vw, 2.05rem); line-height: 1.7; margin: 0; text-wrap: balance; cursor: pointer; }
+.word { display: inline; text-decoration: underline var(--mark) .12em; text-underline-offset: .3em; text-decoration-skip-ink: none; }
+.word:hover, .word[aria-expanded=true] { background: var(--mark); color: var(--mark-ink); }
+.toggle { color: var(--soft); font-size: 1rem; }
+.toggle::before { content: '+'; display: inline-block; width: 1em; text-align: left; }
+.toggle[aria-expanded=true]::before { content: '\2212'; }
+.toggle:hover { color: var(--ink); }
+.meaning { padding: .5rem 0 .75rem; max-width: 36em; }
+.meaning p { margin-bottom: .5em; }
+.roman { color: var(--soft); font-family: 'Tiro Bangla', Georgia, serif; }
+.reading { margin-top: .9em; padding-left: 1rem; border-left: 4px solid var(--mark); }
+.translation { font-size: 1.35rem; line-height: 1.45; }
+
+/* The word card */
+.card { position: absolute; z-index: 5; width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: .8rem 1rem .85rem; line-height: 1.45; }
+.card b { display: block; font: 700 1.4rem/1.4 var(--display); }
+.card small { display: block; margin-top: .3rem; font-size: .9rem; opacity: .8; }
+
+/* Discussion */
+.discussion { position: relative; background: var(--read); color: var(--read-ink); padding-bottom: 5rem; }
+.discussion summary { cursor: pointer; font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+.discussion h3 { margin: 0; font-family: var(--display); line-height: 1.3; text-wrap: balance; }
+.discussion .inside p { max-width: 38em; }
+.quiet { font-size: 1.05rem; }
+.compare { display: grid; gap: .1rem 1.5rem; grid-template-columns: auto 1fr; margin: 0 0 1.2rem; }
+.compare dt { opacity: .75; }
+.compare dd { margin: 0; }
+@media (max-width: 40rem) { .compare { grid-template-columns: 1fr; } .compare dd { margin-bottom: .5rem; } }
+
+/* Home page: one wall for each poet */
+.cover { padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
+.cover h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.3 'Tiro Bangla', serif; }
+@media (max-width: 40rem) { .cover { text-align: left; } }
+.hall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); min-height: calc(100vh - 6rem); }
+.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); padding-bottom: 3.5rem; }
+.poet h2 { margin: 0; font-family: var(--display); }
+.poet ul { list-style: none; margin: 0; padding: 0; }
+.poet a { display: block; text-decoration: none; }
+.poet b, .poet span { display: block; }
+.poet b { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.35 var(--display); }
+.poet a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
+.poet .gist { margin-top: .3rem; font-size: 1.15rem; }
+#reader { display: block; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
