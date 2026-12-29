@@ -22,13 +22,13 @@ HOME = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>গানের খাতা</title>
+<title>চয়নের গানের খাতা</title>
 <style>
 {css}</style>
 </head>
 <body>
 <div id="home">
-  <header class="cover"><h1 lang="bn">গানের খাতা</h1></header>
+  <header class="cover"><h1 lang="bn">চয়নের গানের খাতা</h1></header>
   <main class="hall">
 {walls}
   </main>
