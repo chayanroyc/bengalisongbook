@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" class="ramprasad">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কালী কালী বল রসনা</title>
+<meta name="song-poet" content="Ramprasad Sen">
+<meta name="song-year" content="">
+<meta name="song-type" content="শ্যামাসঙ্গীত">
+<meta name="song-raga" content="বসন্ত-বাহার">
+<meta name="song-tala" content="একতালা">
+<meta name="song-line" content="He tells his tongue to keep saying Kali’s name, because nobody else can go with him when death comes to tie him up.">
+<meta name="song-poet-bn" content="রামপ্রসাদ সেন">
+<style id="songbook-css">
+/* Layout and behaviour shared by every song. Each poet's own look lives in poets/. */
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Galada&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wdth,wght@62.5..100,400..900&family=Tiro+Bangla:ital@0;1&display=swap');
+
+:root { --display: 'Tiro Bangla', serif; --text: 'Tiro Bangla', serif; --paper: #12100f; --ink: #f4efe4; --head: #12100f; --head-ink: #f4efe4; --mark: #c4161f; }
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--paper); }
+:root[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--text); }
+p { margin: 0 0 1em; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2.5rem, 56rem); margin-inline: auto; }
+.art svg { display: block; }
+
+/* Buttons at the top corners */
+.theme { right: 1.25rem; }
+.back { left: 1.25rem; }
+.theme, .back { position: absolute; z-index: 3; top: .9rem; padding: .25rem .8rem; border: 2px solid currentColor; color: var(--head-ink); font: 600 1rem/1.5 var(--display); }
+.theme:hover, .back:hover { background: var(--head-ink); color: var(--head); }
+
+/* Opening */
+.opening { position: relative; }
+h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
+.facts { margin: 0; }
+.intro { padding-block: 3rem 2.5rem; }
+.essence { font-size: 1.3rem; line-height: 1.55; max-width: 38em; }
+.makeup { margin: 2.25rem 0 0; }
+.makeup dt { font-family: var(--display); font-weight: 700; }
+.makeup dd { margin: 0; }
+
+/* Lyrics, with the song's own picture running down the side */
+.song { display: grid; grid-template-columns: clamp(36px, 12vw, 130px) 1fr; column-gap: clamp(1rem, 5vw, 3.5rem); }
+.picture { position: relative; }
+.picture > svg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 1px); }
+.drift { position: sticky; top: 42vh; width: clamp(34px, 7vw, 64px); margin-inline: auto; }
+.drift svg { display: block; width: 100%; }
+.how { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: baseline; justify-content: space-between; color: var(--soft); font-size: 1rem; }
+.how button { text-decoration: underline; text-underline-offset: .25em; }
+.how button:hover { color: var(--ink); }
+.verse { padding: 1.75rem 0 2.5rem; }
+.line { padding: .6rem 0; }
+.lyric { font-size: clamp(1.45rem, 4.4vw, 2.05rem); line-height: 1.7; margin: 0; text-wrap: balance; cursor: pointer; }
+.word { display: inline; text-decoration: underline var(--mark) .12em; text-underline-offset: .3em; text-decoration-skip-ink: none; }
+.hold { white-space: nowrap; } /* keeps a comma with the word before it */
+.word:hover, .word[aria-expanded=true] { background: var(--mark); color: var(--mark-ink); }
+.toggle { color: var(--soft); font-size: 1rem; }
+.toggle::before { content: '+'; display: inline-block; width: 1em; text-align: left; }
+.toggle[aria-expanded=true]::before { content: '\2212'; }
+.toggle:hover { color: var(--ink); }
+.meaning { padding: .5rem 0 .75rem; max-width: 36em; }
+.meaning p { margin-bottom: .5em; }
+.roman { color: var(--soft); font-family: 'Tiro Bangla', Georgia, serif; }
+.reading { margin-top: .9em; padding-left: 1rem; border-left: 4px solid var(--mark); }
+.translation { font-size: 1.35rem; line-height: 1.45; }
+
+/* The word card */
+.card { position: absolute; z-index: 5; width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: .8rem 1rem .85rem; line-height: 1.45; }
+.card b { display: block; font: 700 1.4rem/1.4 var(--display); }
+.card small { display: block; margin-top: .3rem; font-size: .9rem; opacity: .8; }
+
+/* Discussion */
+.discussion { position: relative; background: var(--read); color: var(--read-ink); padding-bottom: 5rem; }
+.discussion summary { cursor: pointer; font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+.discussion h3 { margin: 0; font-family: var(--display); line-height: 1.3; text-wrap: balance; }
+.discussion .inside p { max-width: 38em; }
+.quiet { font-size: 1.05rem; }
+.compare { display: grid; gap: .1rem 1.5rem; grid-template-columns: auto 1fr; margin: 0 0 1.2rem; }
+.compare dt { opacity: .75; }
+.compare dd { margin: 0; }
+@media (max-width: 40rem) { .compare { grid-template-columns: 1fr; } .compare dd { margin-bottom: .5rem; } }
+
+/* Home page: one band for each poet. Tapping it opens that poet's own page, with class "open". */
+.cover { position: relative; min-height: 3.9rem; padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
+.cover h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.3 'Tiro Bangla', serif; }
+.cover .back { text-decoration: none; }
+@media (max-width: 40rem) { .cover { padding-right: 9.5rem; text-align: left; } .cover h1 { font-size: 1.65rem; } .one-poet .cover h1 { visibility: hidden; } }
+#home { display: flex; flex-direction: column; min-height: 100vh; }
+.hall { flex: 1; display: grid; grid-auto-rows: minmax(6.5rem, 1fr); }
+.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); }
+.poet h2 { margin: 0; font-family: var(--display); }
+.poet a { text-decoration: none; }
+.poet:not(.open) { position: relative; display: grid; grid-template: 1fr auto auto 1fr / 42% 1fr; column-gap: clamp(1rem, 4vw, 3.5rem); overflow: hidden; }
+.poet:not(.open) .art { grid-area: 1 / 1 / -1 / 2; position: relative; background: var(--head); }
+.poet:not(.open) .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poet:not(.open) h2 { grid-area: 2 / 2; font-size: clamp(1.6rem, 5vw, 4rem); line-height: 1.2; }
+.poet:not(.open) h2 a::after { content: ''; position: absolute; inset: 0; }
+.poet:not(.open):hover h2 { text-decoration: underline var(--mark) .08em; text-underline-offset: .2em; }
+.poet:not(.open) .count { grid-area: 3 / 2; margin: .2rem 0 0; font-size: 1.1rem; }
+.poet:not(.open) ul, .poet.open .count { display: none; }
+.poet.open { padding-bottom: 3.5rem; }
+.poet ul { list-style: none; margin: 0 auto; padding: 0; width: min(100% - 2.5rem, 72rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); column-gap: 3rem; }
+.poet li a, .poet b, .poet span { display: block; }
+.poet b { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.35 var(--display); }
+.poet li a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
+.poet .gist { margin-top: .3rem; font-size: 1.15rem; }
+.reading-song { overflow: hidden; }
+#reader { display: block; position: fixed; z-index: 4; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Ramprasad Sen: the clerk's account book he is said to have written his songs in. Cotton paper, lampblack, vermilion, a wooden board. */
+.ramprasad {
+  --display: 'Galada', 'Bangla MN', serif;
+  --text: 'Noto Serif Bengali', 'Bangla MN', Georgia, serif;
+  --board: #4a3123; --vermilion: #d4421e;
+  --paper: #e4d7b9; --ink: #1e1916; --soft: #5b4d3f; --rule: rgba(30, 25, 22, .25);
+  --head: #4a3123; --head-ink: #efe4c8;
+  --mark: #c63a17; --mark-ink: #fff8ea;
+  --read: #d9caa6; --read-ink: #1e1916; --heading: #a8300f;
+  --box: #4a3123; --box-ink: #efe4c8;
+  --home: #4a3123; --home-ink: #efe4c8;
+  --tally: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2240%22%3E%3Cg fill=%22none%22 stroke=%22%23d4421e%22 stroke-width=%225%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M30 8L28 32M42 8L41 32M54 8L53 32M66 8L66 32M20 27L76 12%22/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-theme=dark].ramprasad, :root[data-theme=dark] .ramprasad {
+  --paper: #1b1612; --ink: #eadfc6; --soft: #b5a78f; --rule: rgba(234, 223, 198, .22);
+  --read: #241d17; --read-ink: #eadfc6; --heading: #ef6a45; --mark: #ef6a45; --mark-ink: #1b1612;
+  --head: #2a1c14; --home: #2a1c14; --box: #2a1c14;
+}
+.ramprasad .opening { background: var(--head); color: var(--head-ink); }
+.ramprasad .opening .wrap { display: contents; }
+.ramprasad h1 { padding: 4.2rem 1.25rem .3rem; text-align: center; font-weight: 400; font-size: clamp(2.8rem, 10vw, 8rem); line-height: 1.3; }
+.ramprasad .facts { width: min(100% - 2.5rem, 42rem); margin: 0 auto; padding-bottom: 1.2rem; text-align: center; font-size: 1.1rem; }
+.ramprasad .art svg { width: 100%; height: clamp(230px, 35vw, 560px); }
+/* The tally in the head margin of the ledger is written once, stroke by stroke. */
+.ramprasad .opening .tick, .ramprasad.open .tick { transform-box: fill-box; transform-origin: 50% 100%; animation: tick .3s calc(.5s + var(--i) * .18s) ease-out backwards; }
+@keyframes tick { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .ramprasad .tick { animation: none !important; } }
+.ramprasad .intro { padding-block: 3rem 2.6rem; }
+/* Type, tala and raga are entered like an account and closed with a double red line. */
+.ramprasad .makeup { border-bottom: 6px double var(--mark); }
+.ramprasad .makeup > div { display: grid; grid-template-columns: 6rem 1fr; column-gap: 1.2rem; padding: .6rem 0; border-top: 1px solid var(--rule); }
+.ramprasad .makeup dt { color: var(--heading); font-weight: 400; font-size: 1.45rem; line-height: 1.35; }
+@media (max-width: 30rem) { .ramprasad .makeup > div { grid-template-columns: 1fr; } }
+.ramprasad .lyric { font-weight: 500; }
+.ramprasad .card { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding-left: 1.7rem; box-shadow: inset 7px 0 0 var(--paper), inset 10px 0 0 var(--mark), inset 13px 0 0 var(--paper), inset 16px 0 0 var(--mark); }
+.ramprasad .discussion { padding-top: 2.6rem; }
+.ramprasad .discussion::before { content: ''; display: block; height: 40px; margin-bottom: 1.8rem; background: var(--tally) center / 120px 40px repeat-x; }
+.ramprasad .discussion details { border-bottom: 1px solid var(--read-ink); }
+.ramprasad .discussion summary { padding: 1rem 0; font-weight: 400; font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.ramprasad .discussion summary::marker { color: var(--mark); font-size: .6em; }
+.ramprasad .inside { padding-bottom: 1.6rem; }
+.ramprasad .discussion h3 { color: var(--heading); font-weight: 400; font-size: 1.55rem; margin: 1.5rem 0 .2rem; }
+.ramprasad .discussion h3:first-child { margin-top: 0; }
+.ramprasad .discussion .ai { background: var(--box); color: var(--box-ink); border: 0; border-bottom: 6px double var(--vermilion); margin: 2.6rem 0 1.8rem; padding: .6rem clamp(1.2rem, 5vw, 2.6rem) .3rem; }
+.ramprasad .discussion .ai summary::marker { color: var(--vermilion); }
+.ramprasad.poet h2 { font-weight: 400; }
+.ramprasad.open .art { background: var(--head); }
+.ramprasad.open h2 { padding: 1.3rem 1.5rem .6rem; text-align: center; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.3; }
+.ramprasad.open ul { margin-top: .5rem; }
+.ramprasad.poet li { padding: 1.1rem 0 1.2rem; border-top: 1px solid var(--home-ink); }
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <div class="wrap">
+  <h1 lang="bn">কালী কালী বল রসনা</h1>
+  <p class="facts">Words by Ramprasad Sen, an eighteenth-century poet of Kumarhatta in Bengal. Nobody knows when he wrote it. The old collections print it with the raga Basanta-Bahar and the tala ektala.</p>
+  <div class="art" aria-hidden="true" id="art" data-wall>
+<svg viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice"><defs><filter id="rp1-cut" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rp1-edge" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect width="1600" height="560" style="fill:var(--head, #4a3123)"/><g stroke="#5c3f2d" stroke-linecap="round"><path d="M142.8 176.6h211" stroke-width="2.9"/><path d="M562.2 125h169.3" stroke-width="3"/><path d="M107.7 439.6h194" stroke-width="4.6"/><path d="M163.1 511.9h406" stroke-width="2.5"/><path d="M252.4 478.3h153.3" stroke-width="4.1"/><path d="M73.5 15.7h408.4" stroke-width="4.3"/><path d="M396.1 149.2h237.3" stroke-width="2.4"/><path d="M117.5 109.3h264.3" stroke-width="4.7"/><path d="M399.2 279.9h134.5" stroke-width="3.6"/><path d="M598.2 250.9h123.3" stroke-width="4.6"/><path d="M1454.4 130.9h290.7" stroke-width="3.9"/><path d="M924.6 507.8h399.9" stroke-width="3.6"/><path d="M281.7 201.3h326.1" stroke-width="4.1"/><path d="M641.2 220h472.1" stroke-width="2.1"/><path d="M1056 542.2h166.3" stroke-width="3.9"/><path d="M1557.5 373.2h303.1" stroke-width="3.6"/><path d="M1240.3 478.1h437.9" stroke-width="3.7"/><path d="M1355.7 450.2h186.9" stroke-width="3.4"/><path d="M598 67.1h434.6" stroke-width="5"/><path d="M956.1 237.1h217.5" stroke-width="4.6"/><path d="M1159.3 423.9h155" stroke-width="4.7"/><path d="M93 235.7h310.2" stroke-width="2.6"/><path d="M690.9 442h289.7" stroke-width="3.1"/><path d="M283.7 372.9h205.3" stroke-width="3.4"/><path d="M564.5 294.1h359.4" stroke-width="4.9"/><path d="M633.1 536.8h379.6" stroke-width="3.4"/><path d="M1452.6 388.6h498.9" stroke-width="4.6"/><path d="M735.1 158.1h322.3" stroke-width="3.7"/><path d="M1579.5 217h381.3" stroke-width="3.6"/><path d="M1340.1 182.2h461.7" stroke-width="4.7"/><path d="M47.3 133.9h328.9" stroke-width="2.2"/><path d="M538.2 57.2h423.8" stroke-width="3"/><path d="M1174.2 117.5h408.7" stroke-width="2.7"/><path d="M1010.8 501.8h308.7" stroke-width="3.3"/><path d="M1174.6 119.4h434.4" stroke-width="2.3"/><path d="M1284.1 480.6h145.4" stroke-width="2.2"/><path d="M1318.5 513.2h122" stroke-width="4.2"/><path d="M724.9 322.2h472.2" stroke-width="3.6"/><path d="M1501.8 466.1h353" stroke-width="4.6"/><path d="M164.3 357.3h170.7" stroke-width="4"/><path d="M1455 165.1h263.8" stroke-width="2.4"/><path d="M153.8 36.1h120.4" stroke-width="4.4"/><path d="M59.2 227.9h329.7" stroke-width="2.2"/><path d="M1045.3 387h180.6" stroke-width="2.1"/><path d="M1446.4 372.4h216.7" stroke-width="2.6"/><path d="M546.6 483.8h200.7" stroke-width="4.9"/></g><g filter="url(#rp1-edge)"><path d="M84 52H1540V534H84Z" fill="#c9b994"/><path d="M70 40H1530V520H70Z" fill="#e4d7b9"/></g><path d="M160 136H1450M160 166H1450M160 196H1450M160 226H1450M160 256H1450M160 286H1450M160 316H1450M160 346H1450M160 376H1450M160 406H1450M160 436H1450M160 466H1450M160 496H1450M330 104V508M1236 104V508M1342 104V508" fill="none" stroke="#1e1916" stroke-opacity=".2" stroke-width="1.6"/><path d="M146 46V514M156 46V514M1450 46V514M1460 46V514M146 96H1460M146 104H1460" fill="none" stroke="#d4421e" stroke-width="3"/><g filter="url(#rp1-cut)"><path d="M176 188h71.8M178.4 188v5.8M184.3 190a3.2 3.2 0 1 0 0.1 0M191.7 190.2a3.2 3.2 0 1 0 0.1 0M199.7 190.7a3.2 3.2 0 1 0 0.1 0M208.5 188c-4 5 4 9.9 4.8 3M216.6 188c-4 4.7 4 9.3 4.8 2.8M222.3 191.1a3.2 3.2 0 1 0 0.1 0M227.8 188c-4 3.7 4 7.4 4.8 2.2M235.7 190a3.2 3.2 0 1 0 0.1 0M258.7 188h16.6M261.3 188c-4 4.6 4 9.1 4.8 2.7M267.1 191a3.2 3.2 0 1 0 0.1 0" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 248h62.2M179 248c-4 5.1 4 10.3 4.8 3.1M184.1 250.4a3.2 3.2 0 1 0 0.1 0M191.9 248c-4 3.9 4 7.8 4.8 2.3M198.2 248c-4 3 4 6 4.8 1.8M205.1 248v10.2M212.4 248c-4 4.6 4 9.2 4.8 2.8M219.7 248c-4 3.8 4 7.6 4.8 2.3M225.7 248v9.3M248.4 248h59.6M251.4 248v6.2M260.1 248c-4 3.7 4 7.4 4.8 2.2M266.6 248c-4 4.3 4 8.6 4.8 2.6M274.5 248v5.9M281.9 248c-4 4.3 4 8.5 4.8 2.6M290 248v5.8M297.3 248v6.1" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 278h51.8M179.5 278v10.3M186.9 278c-4 4.9 4 9.9 4.8 3M195.7 279.8a3.2 3.2 0 1 0 0.1 0M201.1 278v7.8M206.1 278v8.1M212.4 278c-4 3.5 4 7 4.8 2.1M217.5 278c-4 4.2 4 8.3 4.8 2.5M237.5 278h40.6M241.5 280.7a3.2 3.2 0 1 0 0.1 0M247.1 278v7.5M255.1 278v9.9M263.4 278v8.1M271.1 278v7.9" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 308h36.9M181.2 308v7M186.7 308v7.9M194.5 308c-4 4.5 4 9 4.8 2.7M201.8 311a3.2 3.2 0 1 0 0.1 0M207.1 310.1a3.2 3.2 0 1 0 0.1 0M224.7 308h43.8M230.5 308c-4 2.8 4 5.7 4.8 1.7M237.5 308c-4 5.2 4 10.3 4.8 3.1M244.4 308c-4 4.7 4 9.3 4.8 2.8M250 308v7.4M258.5 310.8a3.2 3.2 0 1 0 0.1 0M276.9 308h35.9M282.3 308v7.4M290.6 308v6.1M298.3 308v7.3M305.3 310.9a3.2 3.2 0 1 0 0.1 0" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 338h56.4M180.9 340.7a3.2 3.2 0 1 0 0.1 0M185.9 338c-4 3 4 6 4.8 1.8M192.9 338c-4 4.3 4 8.7 4.8 2.6M201.5 340.4a3.2 3.2 0 1 0 0.1 0M206.4 340.8a3.2 3.2 0 1 0 0.1 0M213.1 338c-4 4.6 4 9.2 4.8 2.8M220.2 338c-4 2.9 4 5.8 4.8 1.7M244.8 338h51.2M251 338c-4 3.5 4 7 4.8 2.1M258.6 338v8.1M265.5 338c-4 4.1 4 8.3 4.8 2.5M271 338v8.3M277.8 339.8a3.2 3.2 0 1 0 0.1 0M285.7 338v9M290.6 338v6" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 368h40.6M178.7 371a3.2 3.2 0 1 0 0.1 0M186.3 368c-4 3.3 4 6.5 4.8 2M194.1 368c-4 3.7 4 7.4 4.8 2.2M201.6 368v7.6M207.1 368c-4 3.5 4 7 4.8 2.1M229 368h43M235.1 368v8.3M243.5 368v6.6M251.7 368v7.1M259.1 370.7a3.2 3.2 0 1 0 0.1 0M264.5 368c-4 4.8 4 9.6 4.8 2.9M280.4 368h30M284.6 368c-4 4.5 4 9.1 4.8 2.7M290.1 370.7a3.2 3.2 0 1 0 0.1 0M297.6 370.1a3.2 3.2 0 1 0 0.1 0M302.7 368c-4 5.2 4 10.3 4.8 3.1" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 398h61.2M180.6 400.3a3.2 3.2 0 1 0 0.1 0M188.7 398v6.8M194.5 398c-4 4.2 4 8.3 4.8 2.5M202.3 398c-4 4.5 4 9.1 4.8 2.7M207.3 398c-4 5.2 4 10.3 4.8 3.1M214.8 398c-4 3.8 4 7.6 4.8 2.3M220.6 398c-4 4.1 4 8.2 4.8 2.5M226.9 400.6a3.2 3.2 0 1 0 0.1 0M231.9 398v8M246.8 398h43.2M250.2 398v10.1M258.1 398c-4 3.6 4 7.3 4.8 2.2M264.4 399.7a3.2 3.2 0 1 0 0.1 0M269.9 398c-4 5 4 10 4.8 3M277.8 398v7.1M282.9 398c-4 4.4 4 8.8 4.8 2.6" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 428h44.3M180.8 428c-4 3 4 6 4.8 1.8M186.7 428v10.2M195.2 428v8.2M202.5 428c-4 3.3 4 6.5 4.8 2M208.4 428c-4 4.2 4 8.4 4.8 2.5M229.2 428h50.2M232.7 428v7.9M240.7 428v5.8M246.7 430.7a3.2 3.2 0 1 0 0.1 0M251.6 430.2a3.2 3.2 0 1 0 0.1 0M257.2 428c-4 3.5 4 7 4.8 2.1M263 428v8.1M268.5 428v5.9" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M176 458h64.2M179.4 458c-4 4.5 4 9.1 4.8 2.7M185 460.6a3.2 3.2 0 1 0 0.1 0M191.4 458c-4 5.2 4 10.3 4.8 3.1M198.1 458v8.9M206.8 458c-4 4.1 4 8.1 4.8 2.4M214.8 460.4a3.2 3.2 0 1 0 0.1 0M220.3 458v5.8M226 461a3.2 3.2 0 1 0 0.1 0M232.2 458c-4 3.3 4 6.6 4.8 2M249.3 458h37.1M251.8 458v6.1M257.9 458c-4 4.7 4 9.5 4.8 2.8M266 458v6.2M273.8 458v7.7" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 128h54.3M1250.5 128c-4 4.4 4 8.9 4.8 2.7M1258.9 128v7M1266.4 128v8M1271.8 128c-4 3.1 4 6.2 4.8 1.8M1279.4 128v8.9M1285.1 128v9.8M1292.5 128v9.3" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 158h42.5M1252 158v5.7M1257.3 158c-4 2.9 4 5.8 4.8 1.7M1265.5 158c-4 5 4 10 4.8 3M1273.4 158v10.3M1279.5 158c-4 3.1 4 6.1 4.8 1.8" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 188h32.1M1249.8 189.7a3.2 3.2 0 1 0 0.1 0M1256.5 188v9.8M1261.9 188c-4 4.1 4 8.1 4.8 2.4M1267.9 188c-4 3.7 4 7.3 4.8 2.2" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 218h42.1M1250.2 218c-4 4.8 4 9.6 4.8 2.9M1255.7 221a3.2 3.2 0 1 0 0.1 0M1263.8 218v9.5M1269.9 218v6.7M1275.9 218v8.8M1280.8 218v7.4" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 248h66.5M1252.1 248v9.4M1259.2 248v6.1M1267.2 249.8a3.2 3.2 0 1 0 0.1 0M1272.4 248v9.8M1280.7 250.1a3.2 3.2 0 1 0 0.1 0M1287.8 250.9a3.2 3.2 0 1 0 0.1 0M1292.9 248v6.1M1300.4 248c-4 3.6 4 7.1 4.8 2.1" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 308h58.6M1252.1 308v8M1259.6 309.7a3.2 3.2 0 1 0 0.1 0M1265.7 308c-4 4.6 4 9.2 4.8 2.8M1270.6 311.1a3.2 3.2 0 1 0 0.1 0M1279.1 308c-4 4.4 4 8.8 4.8 2.6M1287.9 310.7a3.2 3.2 0 1 0 0.1 0M1295.5 310.2a3.2 3.2 0 1 0 0.1 0" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 368h72.8M1249.7 368c-4 4.4 4 8.9 4.8 2.7M1256.6 368c-4 3.2 4 6.3 4.8 1.9M1261.9 368c-4 3.8 4 7.7 4.8 2.3M1270.5 368v9.9M1278.3 368v8.6M1283.5 368c-4 3.8 4 7.6 4.8 2.3M1292.2 368v8.4M1300.5 368c-4 3.6 4 7.3 4.8 2.2M1308.7 368v6.1" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 398h50.1M1249.4 400a3.2 3.2 0 1 0 0.1 0M1254.3 400.6a3.2 3.2 0 1 0 0.1 0M1262.4 400.1a3.2 3.2 0 1 0 0.1 0M1268.3 398c-4 4.5 4 9 4.8 2.7M1275.6 398c-4 4.4 4 8.8 4.8 2.6M1283.9 398v6.1M1291 398c-4 3.1 4 6.2 4.8 1.9" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1246 428h38.9M1251.8 428c-4 4 4 8 4.8 2.4M1257.6 428v8.4M1266.1 428c-4 4.3 4 8.6 4.8 2.6M1272.7 428v6.8M1297.4 428h32.2M1301.8 428c-4 4.5 4 8.9 4.8 2.7M1307 430.2a3.2 3.2 0 1 0 0.1 0M1314.2 428v7.4M1321.9 428c-4 4.6 4 9.2 4.8 2.8" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 128h63.6M1356.9 128v7M1362.1 128c-4 3.7 4 7.4 4.8 2.2M1368.4 130.4a3.2 3.2 0 1 0 0.1 0M1373.3 128v9.2M1379.4 128c-4 2.9 4 5.7 4.8 1.7M1384.2 130.3a3.2 3.2 0 1 0 0.1 0M1392.7 129.8a3.2 3.2 0 1 0 0.1 0M1401 128v9.9M1408 130.5a3.2 3.2 0 1 0 0.1 0" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 158h47.1M1355.2 158c-4 4.5 4 8.9 4.8 2.7M1362.2 158c-4 3.8 4 7.7 4.8 2.3M1370.3 160.9a3.2 3.2 0 1 0 0.1 0M1377.2 158v5.9M1384.4 158c-4 3.8 4 7.6 4.8 2.3M1391.6 160.3a3.2 3.2 0 1 0 0.1 0" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 188h50.5M1356.6 188c-4 5 4 10 4.8 3M1364 188v10.3M1370.8 190.9a3.2 3.2 0 1 0 0.1 0M1379 188v8.7M1386.3 188c-4 3.8 4 7.5 4.8 2.3M1394.4 188v9.5" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 248h47.5M1356.1 248c-4 5.1 4 10.1 4.8 3M1363.5 250.6a3.2 3.2 0 1 0 0.1 0M1370.9 248c-4 3 4 5.9 4.8 1.8M1378.3 248c-4 3.7 4 7.4 4.8 2.2M1386.2 250a3.2 3.2 0 1 0 0.1 0M1393.3 248v6.8" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 278h57.2M1357.7 278c-4 4.8 4 9.5 4.8 2.9M1362.8 278v6.5M1371 278v5.9M1376.5 280.3a3.2 3.2 0 1 0 0.1 0M1383.9 278v7.2M1391.6 278v6.1M1397.5 280.4a3.2 3.2 0 1 0 0.1 0" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 308h35.8M1356.7 310.8a3.2 3.2 0 1 0 0.1 0M1364.8 308c-4 3.7 4 7.4 4.8 2.2M1369.8 308c-4 5 4 10 4.8 3M1378.6 308c-4 5 4 10.1 4.8 3" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 338h47.3M1357.7 340.6a3.2 3.2 0 1 0 0.1 0M1363.8 340.6a3.2 3.2 0 1 0 0.1 0M1370.3 338v6.1M1378.3 338c-4 3 4 6.1 4.8 1.8M1385.5 340.2a3.2 3.2 0 1 0 0.1 0M1391.7 338v8.5" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 368h32.7M1357.5 368v9.9M1364.7 368v7.5M1371.1 368v8.5M1379 368c-4 4.8 4 9.7 4.8 2.9M1396.5 368h24.9M1402.2 368v6.7M1410.1 368c-4 4.8 4 9.6 4.8 2.9M1416.5 368v6" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M1352 428h52.1M1358.1 429.9a3.2 3.2 0 1 0 0.1 0M1364.8 430.5a3.2 3.2 0 1 0 0.1 0M1371.3 430.7a3.2 3.2 0 1 0 0.1 0M1377.5 428v7M1385.8 428c-4 3.3 4 6.6 4.8 2M1393.9 430.7a3.2 3.2 0 1 0 0.1 0" fill="none" stroke="#1e1916" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/><path d="M184 66h84.9M188.4 68.3a4.2 4.2 0 1 0 0.1 0M198.1 66v9.1M209.5 68.8a4.2 4.2 0 1 0 0.1 0M220.8 66v10.9M227.7 66c-5.2 4.3 5.2 8.6 6.3 2.6M235 66c-5.2 5.7 5.2 11.3 6.3 3.4M245.5 66c-5.2 3.8 5.2 7.5 6.3 2.3M252.4 66v9.3M260.4 66v8.7M281.1 66h46.8M289 66v11M296.7 69.3a4.2 4.2 0 1 0 0.1 0M303.4 66v7.5M311 69.7a4.2 4.2 0 1 0 0.1 0M319.9 68.3a4.2 4.2 0 1 0 0.1 0M341.9 66h49.1M347.7 66c-5.2 6.4 5.2 12.9 6.3 3.9M355.8 66c-5.2 4.2 5.2 8.4 6.3 2.5M366 69.8a4.2 4.2 0 1 0 0.1 0M377.1 66c-5.2 6.5 5.2 13 6.3 3.9M407.1 66h26.9M411.1 66v9.9M421.9 66c-5.2 6.7 5.2 13.5 6.3 4" fill="none" stroke="#1e1916" stroke-opacity="0.7" stroke-width="2.3" stroke-linecap="round"/><path d="M1110 66h59.6M1113.9 66c-5.2 5.7 5.2 11.5 6.3 3.4M1120.4 66v13.1M1130.2 69a4.2 4.2 0 1 0 0.1 0M1138.1 66c-5.2 4.2 5.2 8.4 6.3 2.5M1146.7 66v9.5M1156.2 66c-5.2 4.1 5.2 8.2 6.3 2.5M1182.3 66h89.7M1189.2 66c-5.2 4.4 5.2 8.8 6.3 2.7M1199.9 66v8.8M1207.1 66v8.1M1218 66v10.8M1226 66c-5.2 3.7 5.2 7.4 6.3 2.2M1232.8 66c-5.2 5.5 5.2 10.9 6.3 3.3M1240.6 70a4.2 4.2 0 1 0 0.1 0M1251.7 66c-5.2 4.2 5.2 8.3 6.3 2.5M1261 66c-5.2 6.4 5.2 12.9 6.3 3.9M1284.1 66h52.4M1290.4 66v12.5M1296.8 66v9.9M1305.1 66c-5.2 4 5.2 7.9 6.3 2.4M1314.9 69.8a4.2 4.2 0 1 0 0.1 0M1325.3 66c-5.2 5.9 5.2 11.9 6.3 3.6M1346.9 66h53.1M1354 66c-5.2 5.8 5.2 11.7 6.3 3.5M1364.1 66v12.8M1372.4 66v9.3M1380.5 69.8a4.2 4.2 0 1 0 0.1 0M1391.7 66v8.8" fill="none" stroke="#1e1916" stroke-opacity="0.7" stroke-width="2.3" stroke-linecap="round"/></g><g filter="url(#rp1-cut)"><circle cx="110" cy="280" r="11" style="fill:var(--head, #4a3123)"/><path d="M110 280C70 300 50 250 30 290S14 360 0 340" fill="none" stroke="#efe6cf" stroke-width="7" stroke-linecap="round"/></g><g filter="url(#rp1-cut)" fill="none" stroke="#d4421e" stroke-linecap="round"><path class="tick" style="--i:0" d="M560 86L556.5 54" stroke-width="7"/><path class="tick" style="--i:1" d="M582 86L583.7 54" stroke-width="7"/><path class="tick" style="--i:2" d="M604 86L604.9 54" stroke-width="7"/><path class="tick" style="--i:3" d="M568 84L632 56" stroke-width="6"/><path class="tick" style="--i:4" d="M680 86L679.8 54" stroke-width="7"/><path class="tick" style="--i:5" d="M702 86L698.9 54" stroke-width="7"/><path class="tick" style="--i:6" d="M724 86L725.6 54" stroke-width="7"/><path class="tick" style="--i:7" d="M688 84L752 56" stroke-width="6"/><path class="tick" style="--i:8" d="M800 86L800.5 54" stroke-width="7"/><path class="tick" style="--i:9" d="M822 86L819.9 54" stroke-width="7"/><path class="tick" style="--i:10" d="M844 86L844.6 54" stroke-width="7"/><path class="tick" style="--i:11" d="M808 84L872 56" stroke-width="6"/><path class="tick" style="--i:12" d="M920 86L921.4 54" stroke-width="7"/><path class="tick" style="--i:13" d="M942 86L943.9 54" stroke-width="7"/><path class="tick" style="--i:14" d="M964 86L964.3 54" stroke-width="7"/><path class="tick" style="--i:15" d="M928 84L992 56" stroke-width="6"/></g><g filter="url(#rp1-cut)"><path d="M340 414H820" stroke="#1e1916" stroke-width="4"/><g stroke="#1e1916" stroke-opacity=".7" stroke-linecap="round"><path d="M577.8 438.3h42.5" stroke-width="3.4"/><path d="M449.8 456.6h58.4" stroke-width="4"/><path d="M628.1 447.7h53.7" stroke-width="3.7"/><path d="M340.6 445.3h64.5" stroke-width="2.2"/><path d="M715.6 441.9h46.7" stroke-width="2.6"/><path d="M398.4 473.6h47.1" stroke-width="3.3"/><path d="M725.5 474.1h59.9" stroke-width="3.2"/><path d="M767.3 488.5h31.2" stroke-width="3.8"/><path d="M444 501.3h67.8" stroke-width="3.2"/><path d="M422.7 492.5h35.6" stroke-width="2.6"/><path d="M374.5 443.3h18.1" stroke-width="2.2"/><path d="M357.2 500.9h35.4" stroke-width="3.4"/><path d="M615.9 501.6h55.6" stroke-width="2.1"/><path d="M743.3 465.9h39.1" stroke-width="3.7"/><path d="M647.5 497.1h20.3" stroke-width="4"/><path d="M600 488.4h61.7" stroke-width="2.3"/><path d="M388.5 493.5h64.7" stroke-width="3.5"/><path d="M445.5 441.8h26.2" stroke-width="3.2"/><path d="M715.2 431h59.7" stroke-width="2.7"/><path d="M782.2 437.2h68" stroke-width="3.4"/><path d="M668.6 431.6h33.2" stroke-width="3.8"/><path d="M696.5 495.3h35.6" stroke-width="2.4"/><path d="M370.5 503.3h54.4" stroke-width="2.4"/><path d="M469.5 487.5h55.5" stroke-width="2.4"/><path d="M722 433.8h28.7" stroke-width="2.9"/><path d="M751.6 464.6h45.5" stroke-width="2"/><path d="M578.3 471.6h33.4" stroke-width="2.7"/><path d="M409.2 428.8h64.2" stroke-width="3.7"/><path d="M405 439.7h24.2" stroke-width="2.4"/><path d="M409.2 471.3h58" stroke-width="2.6"/><path d="M610.7 455.5h30" stroke-width="2.9"/><path d="M727.7 479.8h42.5" stroke-width="2.9"/><path d="M669.5 496.2h45.7" stroke-width="2.2"/><path d="M458.8 462.4h41.9" stroke-width="2.4"/></g><path d="M814 414C830 454 780 494 750 520H1530V414Z" fill="#1e1916"/><path d="M824.6 436q12 -7 24 0t24 0M930.7 436q19.4 -7 38.9 0t38.9 0M1072.9 436q8.9 -7 17.9 0t17.9 0M1148.7 436q10.4 -7 20.9 0t20.9 0M1239.6 436q16.3 -7 32.6 0t32.6 0M1356.3 436q21.7 -7 43.5 0t43.5 0M1497.5 436q11.2 -7 22.5 0t22.5 0M807.8 460q18.7 -7 37.4 0t37.4 0M928.7 460q16.9 -7 33.8 0t33.8 0M1046.3 460q15.2 -7 30.5 0t30.5 0M1133.3 460q17.6 -7 35.1 0t35.1 0M1260.5 460q18.9 -7 37.8 0t37.8 0M1363.5 460q19.8 -7 39.6 0t39.6 0M1472.4 460q16.1 -7 32.2 0t32.2 0M791 484q10.3 -7 20.6 0t20.6 0M875.8 484q15.4 -7 30.8 0t30.8 0M994.1 484q17.1 -7 34.1 0t34.1 0M1091.9 484q18.1 -7 36.1 0t36.1 0M1200.2 484q12.9 -7 25.8 0t25.8 0M1303.6 484q13.7 -7 27.4 0t27.4 0M1388.6 484q19.3 -7 38.6 0t38.6 0M1495.1 484q20.3 -7 40.6 0t40.6 0M774.2 508q17.3 -7 34.5 0t34.5 0M900.2 508q11.4 -7 22.7 0t22.7 0M992.8 508q12.5 -7 25 0t25 0M1082.1 508q15.8 -7 31.6 0t31.6 0M1181.8 508q20.2 -7 40.4 0t40.4 0M1325.8 508q22.2 -7 44.5 0t44.5 0M1473 508q12.1 -7 24.2 0t24.2 0" fill="none" stroke="#e4d7b9" stroke-width="3.5" stroke-linecap="round"/><g transform="translate(1120 464) rotate(18)"><g fill="#d4421e" stroke="#1e1916" stroke-width="1.6" stroke-linejoin="round"><path transform="rotate(0)" d="M0 0C-14.3 -6.5 -18.2 -24.7 -3.9 -26C0 -22.4 2.6 -26.5 5.2 -26C18.7 -23.9 14.3 -6.5 0 0Z"/><path transform="rotate(72)" d="M0 0C-14.3 -6.5 -18.2 -24.7 -3.9 -26C0 -22.4 2.6 -26.5 5.2 -26C18.7 -23.9 14.3 -6.5 0 0Z"/><path transform="rotate(144)" d="M0 0C-14.3 -6.5 -18.2 -24.7 -3.9 -26C0 -22.4 2.6 -26.5 5.2 -26C18.7 -23.9 14.3 -6.5 0 0Z"/><path transform="rotate(216)" d="M0 0C-14.3 -6.5 -18.2 -24.7 -3.9 -26C0 -22.4 2.6 -26.5 5.2 -26C18.7 -23.9 14.3 -6.5 0 0Z"/><path transform="rotate(288)" d="M0 0C-14.3 -6.5 -18.2 -24.7 -3.9 -26C0 -22.4 2.6 -26.5 5.2 -26C18.7 -23.9 14.3 -6.5 0 0Z"/></g><g fill="none" stroke="#1e1916" stroke-opacity=".45" stroke-width="0.8"><path transform="rotate(0)" d="M0 -5.2V-19.5"/><path transform="rotate(72)" d="M0 -5.2V-19.5"/><path transform="rotate(144)" d="M0 -5.2V-19.5"/><path transform="rotate(216)" d="M0 -5.2V-19.5"/><path transform="rotate(288)" d="M0 -5.2V-19.5"/></g><g stroke="#1e1916" fill="none" stroke-linecap="round"><path d="M0 0L14.3 -23.4" stroke-width="2.3"/><circle cx="12.5" cy="-21.3" r="1.6" fill="#1e1916"/><circle cx="13.8" cy="-22.9" r="1.6" fill="#1e1916"/><circle cx="15.1" cy="-24.4" r="1.6" fill="#1e1916"/></g></g></g><g filter="url(#rp1-cut)"><g transform="translate(452 416) scale(-1.2 1.2)"><path d="M-2 -150C-20 -150 -24 -128 -22 -110C-26 -80 -30 -40 -30 0H26C24 -40 20 -86 16 -112C18 -132 12 -150 -2 -150ZM-1 -142a11 11 0 1 0 .1 0ZM-20 -116C-10 -108 12 -108 18 -114" fill="#e4d7b9" stroke="#1e1916" stroke-width="2.9" stroke-linejoin="round"/></g><g transform="translate(522 416) scale(-1.3 1.3)"><path d="M3 -150a13 13 0 1 0 .1 0ZM-15 -121C-18 -98 -19 -80 -17 -62H16C19 -82 17 -104 12 -121Q0 -126 -15 -121ZM-18 -64H18L21 -22L9 -20L8 0H-3L-7 -20L-21 -22Z" fill="#e4d7b9" stroke="#1e1916" stroke-width="2.8" stroke-linejoin="round"/></g><g transform="translate(578 416) scale(-0.8 0.8)"><path d="M3 -150a13 13 0 1 0 .1 0ZM-15 -121C-18 -98 -19 -80 -17 -62H16C19 -82 17 -104 12 -121Q0 -126 -15 -121ZM-18 -64H18L21 -22L9 -20L8 0H-3L-7 -20L-21 -22Z" fill="#e4d7b9" stroke="#1e1916" stroke-width="4.5" stroke-linejoin="round"/></g><g transform="translate(650 416) scale(-1.2 1.2)"><path d="M3 -150a13 13 0 1 0 .1 0ZM-15 -121C-18 -98 -19 -80 -17 -62H16C19 -82 17 -104 12 -121Q0 -126 -15 -121ZM-18 -64H18L21 -22L9 -20L8 0H-3L-7 -20L-21 -22Z" fill="#e4d7b9" stroke="#1e1916" stroke-width="3" stroke-linejoin="round"/><path d="M22 -96L36 0" fill="none" stroke="#1e1916" stroke-width="4.3" stroke-linecap="round"/></g><g transform="translate(786 416) scale(1.3)"><path d="M30 -92L-70 -150" fill="none" stroke="#1e1916" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 0) scale(1 1)"><path d="M3 -150a13 13 0 1 0 .1 0ZM-15 -121C-18 -98 -19 -80 -17 -62H16C19 -82 17 -104 12 -121Q0 -126 -15 -121ZM-18 -64H18L21 -22L9 -20L8 0H-3L-7 -20L-21 -22Z" fill="#1e1916" stroke="#1e1916" stroke-width="3.5" stroke-linejoin="round"/></g><path d="M10 -117L28 -96" fill="none" stroke="#1e1916" stroke-width="10" stroke-linecap="round"/><path d="M-62 -146C-86 -136 -92 -100 -72 -88C-58 -80 -38 -86 -36 -104C-34 -122 -44 -138 -62 -146Z" fill="#d4421e" stroke="#1e1916" stroke-width="3.5" stroke-linejoin="round"/><path d="M-62 -146C-72 -156 -60 -162 -58 -152C-52 -160 -46 -150 -56 -144" fill="#d4421e" stroke="#1e1916" stroke-width="3" stroke-linejoin="round"/></g></g><g filter="url(#rp1-cut)" fill="none" stroke="#1e1916" stroke-linecap="round"><path d="M1200 104C1196 150 1130 170 1060 184C1018 192 994 196 982 200M982 200C918 196 866 222 876 248C886 274 962 278 1002 258C1032 242 1020 208 982 200" stroke-width="9"/></g></svg>
+  </div>
+  </div>
+</header>
+
+<div class="intro wrap">
+  <p class="essence">A man talks to his own tongue. He tells it to keep saying Kali, to think of her feet and drink the nectar of her name, if it wants to be saved. Brothers, friends, sons, wife: not one of them can go with him when death comes to tie him up, and nothing will be his then except her feet. So say Durga’s name, he tells it, because that name is all he is taking for the journey. The world doesn’t last and has no far shore. Time is running out, the end is close, and Ramprasad tells his tongue one last time: say Kali, and the torment of death will go.</p>
+  <dl class="makeup">
+    <div><dt>Type</dt><dd><span lang="bn">শ্যামাসঙ্গীত</span>, a song to Kali as a mother</dd></div>
+    <div><dt>Tala</dt><dd><span lang="bn">একতালা</span>, twelve beats</dd></div>
+    <div><dt>Raga</dt><dd><span lang="bn">বসন্ত-বাহার</span>, a mix of two spring ragas, Basant and Bahar. The name comes from the old printed collections, not from Ramprasad.</dd></div>
+  </dl>
+</div>
+
+<main class="song wrap">
+  <div class="picture" aria-hidden="true">
+<svg viewBox="0 0 100 1000" preserveAspectRatio="none"><rect width="100" height="1000" fill="#e4d7b9"/><path d="M24 20H100M24 45H100M24 70H100M24 95H100M24 120H100M24 145H100M24 170H100M24 195H100M24 220H100M24 245H100M24 270H100M24 295H100M24 320H100M24 345H100M24 370H100M24 395H100M24 420H100M24 445H100M24 470H100M24 495H100M24 520H100M24 545H100M24 570H100M24 595H100M24 620H100M24 645H100M24 670H100M24 695H100M24 720H100M24 745H100M24 770H100M24 795H100M24 820H100M24 845H100M24 870H100M24 895H100M24 920H100M24 945H100M24 970H100M24 995H100" stroke="#1e1916" stroke-opacity=".18" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M12 0V1000M18 0V1000" stroke="#d4421e" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M44.1 14l0.3 10M55.6 23l-0.9 10M68.2 32.8l1.2 10M71.4 43.5l-0.6 10M46.9 55.2l-0 10M84.3 67.9l0.8 10M65 81.7l0.7 10M32.1 96.8l0.9 10M51.5 113.3l-0.5 10M31.8 131.2l0.6 10M63.7 150.7l-0.3 10M70.2 172l-1.2 10M46.8 195.3l0.7 10M69.1 220.6l0.5 10M77.2 248.2l0.4 10M83.9 278.2l1.5 10M82.1 311l-1.2 10M51.8 346.8l-0 10M78 385.7l-0.3 10M62.5 428.2l0.4 10M62.8 474.4l1.5 10M71.2 524.9l-1 10" stroke="#d4421e" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M70 380C68 470 40 520 36 600C32 660 52 700 60 740" fill="none" stroke="#1e1916" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M60 740C40 742 30 770 44 786C58 800 82 786 78 764C76 750 70 742 60 740" fill="none" stroke="#1e1916" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M24 820C40 812 70 828 100 816V1000H24Z" fill="#1e1916"/><path d="M30.7 850h14.5M62.2 872h23.7M26.7 894h11.7M44.8 916h22.8M37 938h16.2M66.2 960h16.1M66.9 982h10" stroke="#e4d7b9" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <div class="drift">
+<svg viewBox="-34 -34 68 68"><g transform="translate(0 4) rotate(10)"><g fill="#d4421e" stroke="#1e1916" stroke-width="1.7" stroke-linejoin="round"><path transform="rotate(0)" d="M0 0C-15.4 -7 -19.6 -26.6 -4.2 -28C0 -24.1 2.8 -28.6 5.6 -28C20.2 -25.8 15.4 -7 0 0Z"/><path transform="rotate(72)" d="M0 0C-15.4 -7 -19.6 -26.6 -4.2 -28C0 -24.1 2.8 -28.6 5.6 -28C20.2 -25.8 15.4 -7 0 0Z"/><path transform="rotate(144)" d="M0 0C-15.4 -7 -19.6 -26.6 -4.2 -28C0 -24.1 2.8 -28.6 5.6 -28C20.2 -25.8 15.4 -7 0 0Z"/><path transform="rotate(216)" d="M0 0C-15.4 -7 -19.6 -26.6 -4.2 -28C0 -24.1 2.8 -28.6 5.6 -28C20.2 -25.8 15.4 -7 0 0Z"/><path transform="rotate(288)" d="M0 0C-15.4 -7 -19.6 -26.6 -4.2 -28C0 -24.1 2.8 -28.6 5.6 -28C20.2 -25.8 15.4 -7 0 0Z"/></g><g fill="none" stroke="#1e1916" stroke-opacity=".45" stroke-width="0.8"><path transform="rotate(0)" d="M0 -5.6V-21"/><path transform="rotate(72)" d="M0 -5.6V-21"/><path transform="rotate(144)" d="M0 -5.6V-21"/><path transform="rotate(216)" d="M0 -5.6V-21"/><path transform="rotate(288)" d="M0 -5.6V-21"/></g><g stroke="#1e1916" fill="none" stroke-linecap="round"><path d="M0 0L15.4 -25.2" stroke-width="2.5"/><circle cx="13.4" cy="-23" r="1.7" fill="#1e1916"/><circle cx="14.8" cy="-24.6" r="1.7" fill="#1e1916"/><circle cx="16.2" cy="-26.3" r="1.7" fill="#1e1916"/></g></g></svg>
+    </div>
+  </div>
+
+  <div class="words">
+    <div class="how"><span>Tap an underlined word for its meaning, or a line for its translation and what I make of it.</span> <button class="show-all" type="button">Show all translations</button></div>
+
+    <section class="verse" aria-label="Verse 1">
+      <div class="line">
+        <p class="lyric" lang="bn">কালী কালী বল <button class="word" data-dict data-gloss="the tongue. The same word also means a girdle worn round the waist.">রসনা</button>।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Kālī kālī bala rasanā.</p>
+          <p class="translation">Say Kali, Kali, my tongue.</p>
+          <p>He is talking to his own tongue, the way Ramprasad often talks to his own mind, <span lang="bn">মন</span>.</p>
+          <p class="reading">Ramakrishna, who often sang Ramprasad’s songs, gave the same advice: “Purify your tongue by singing God's holy name.” He meant it as a practice, done again and again, and so does this line, which says the name twice.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">কর <button class="word" data-gloss="meditation on the feet: পদ, the foot, and ধ্যান, meditation">পদধ্যান</button>, <button class="word" data-gloss="the nectar of the name: নাম and অমৃত">নামামৃত</button>-পান,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Kara padadhyān, nāmāmṛta-pān,</p>
+          <p class="translation">Think on her feet, drink the nectar of her name,</p>
+          <p>The short pieces rhyme: <span lang="bn">ধ্যান</span>, <span lang="bn">পান</span>, and <span lang="bn">ত্রাণ</span> in the next line.</p>
+          <p class="reading">Kabir says the same in Tagore’s translation: “Empty the Cup! O be drunken! Drink the divine nectar of His Name!” Both poets treat the name as something you can taste.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">যদি হতে <button class="word" data-dict data-gloss="rescue, deliverance, being saved">ত্রাণ</button>, থাকে <button class="word" data-dict data-gloss="a wish, a longing">বাসনা</button>॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Jadi hate trāṇ, thāke bāsanā.</p>
+          <p class="translation">if you have any wish to be saved.</p>
+          <p>The word order is old: “if to be saved there is a wish”.</p>
+          <p class="reading">One of Kali’s hands is raised to say “do not be afraid”. The Mahanirvana Tantra, in Arthur Avalon’s translation, says why: “her hands are lifted up to dispel fear and grant blessings”. <span lang="bn">ত্রাণ</span> is what that hand offers.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 2">
+      <div class="line">
+        <p class="lyric" lang="bn">ভাই বন্ধু <button class="word" data-dict data-gloss="a son">সুত</button> <button class="word" data-dict data-gloss="a wife">দারা</button> <button class="word" data-dict data-gloss="the people of your household, your family">পরিজন</button>,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Bhāi bandhu suta dārā parijan,</p>
+          <p class="translation">Brothers, friends, sons, wife, all your family,</p>
+          <p><span lang="bn">সুত</span> and <span lang="bn">দারা</span> are Sanskrit words, much grander than <span lang="bn">ছেলে</span> and <span lang="bn">বউ</span>. They make the list sound like scripture.</p>
+          <p class="reading">In another of his songs, which Edward Thompson translated as “Kali the only refuge”, Ramprasad tells his mind to “worship her who saves on the other side of the Ocean of the World”, because hope in men or money is vain. Here he names the men: the ones in his own house.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">সঙ্গের <button class="word" data-dict data-gloss="a companion, someone who goes along with you">দোসর</button> <button class="word" data-dict data-head="নহা" data-gloss="is not. An old form of নয়.">নহে</button> কোন জন।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Saṅger dosar nahe kona jan.</p>
+          <p class="translation">not one of them can go with you.</p>
+          <p><span lang="bn">সঙ্গের দোসর</span> is someone who keeps you company on the way.</p>
+          <p class="reading">He does not say that they don’t love you. He says that they can’t come where you are going, which is a different and sadder thing.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-gloss="fierce, terrible, impossible to hold back">দুরন্ত</button> <button class="word" data-dict data-gloss="Yama, the god of death; death">শমন</button> বাঁধবে যখন,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Duranta śaman bā̃dhbe jakhan,</p>
+          <p class="translation">When cruel death comes to tie you up,</p>
+          <p>Yama carries a rope, and the dead are led away tied with it.</p>
+          <p class="reading">Kabir uses the same picture in Tagore’s translation: “You are going to the doors of death, bound hand and foot!” Kabir says it to a yogi who has the robes and the beard and no love. Ramprasad says it to his own tongue.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-gloss="without, except. A poets’ form of বিনা.">বিনে</button> ঐ চরণ কেহ কার না॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Bine oi caraṇ keha kār nā.</p>
+          <p class="translation">nobody belongs to anybody then, and only her feet are yours.</p>
+          <p>Word for word: “except those feet, nobody is anybody’s”.</p>
+          <p class="reading">The story of his own death has him meet <span lang="bn">শমন</span> singing. After his Kali puja he walked into the Ganges with the image and began a song that calls death by the same name, “<span lang="bn">তিলেক দাঁড়াও ওরে শমন</span>”, wait a moment, death. No source connects that day with this song.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 3">
+      <div class="line">
+        <p class="lyric" lang="bn">দুর্গানাম মুখে বল একবার,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Durgānām mukhe bala ekbār,</p>
+          <p class="translation">Say Durga’s name aloud, just once,</p>
+          <p>The song moves from Kali to Durga here and back to Kali at the end. For Shaktas they are one goddess, and the Samsad dictionary calls Kali “an awe-inspiring manifestation of Goddess Durga”.</p>
+          <p class="reading">In another song Ramprasad makes a trade of it: “<span lang="bn">আমি দেহ বেচে ভবের হাটে, দুর্গানাম কিনে এনেছি</span>”, I sold my body in the market of the world and bought Durga’s name with it. Here it costs nothing. Once is enough.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">সঙ্গের <button class="word" data-dict data-gloss="money and food for a journey; what you have to live on">সম্বল</button> দুর্গানাম আমার,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Saṅger sambal durgānām āmār,</p>
+          <p class="translation">Durga’s name is all I’m taking with me for the journey,</p>
+          <p><span lang="bn">সঙ্গের</span> came two lines earlier, too. Nobody will go with you, but this will.</p>
+          <p class="reading">The song Thompson called “Kali the only refuge” ends: “The name of Durga is my promised Land of Salvation, fields flowing with nectar.” There the name is where he is going. Here it is what he carries on the way.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-gloss="not lasting, passing">অনিত্য</button>সংসার নাহি <button class="word" data-dict data-gloss="the two banks of a river, and the crossing from one to the other">পারাপার</button>,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Anityasaṃsār nāhi pārāpār,</p>
+          <p class="translation">This world doesn’t last, and there is no crossing it,</p>
+          <p><span lang="bn">নাহি</span> is the old form of <span lang="bn">নেই</span>.</p>
+          <p class="reading">The world is a river with no far bank. In “Kali the only refuge” she “saves on the other side” of the ocean. In this one he cannot see another side at all, and the name is all he has.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">সকলি <button class="word" data-dict data-gloss="hollow, worthless, without substance">অসার</button> ভেবে দেখ না॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Sakali asār bhebe dekh nā.</p>
+          <p class="translation">it’s all hollow. Just think about it.</p>
+          <p><span lang="bn">দেখ না</span> is coaxing here, “just look”. It does not mean “don’t look”.</p>
+          <p class="reading">Ramakrishna did not ask people to despise the world. He asked them to “Pray to God that your attachment to such transitory things as wealth, name, and creature comforts may become less and less every day.” Ramprasad is less patient.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 4">
+      <div class="line">
+        <p class="lyric" lang="bn">গেল গেল <button class="word" data-dict data-gloss="time, a lifetime. It also means death, and Yama, the god of death.">কাল</button> <button class="word" data-dict data-head="বিফল" data-gloss="in vain, for nothing">বিফলে</button> গেল,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Gela gela kāl biphale gela,</p>
+          <p class="translation">Time is going, going, and going for nothing,</p>
+          <p><span lang="bn">কাল</span> is time, and it is also death. The last four lines play on both against the name <span lang="bn">কালী</span>.</p>
+          <p class="reading">“Kali the only refuge” has the same warning: “The day is nearly done”. Here he says <span lang="bn">গেল</span> three times, as if he could hear it going.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">দেখ না <button class="word" data-gloss="the end of time: কাল and অন্ত, the end. The dictionary has কালান্তক, the one who ends time, a name of Yama.">কালান্ত</button> নিকটে এল।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Dekh nā kālānta nikaṭe ela.</p>
+          <p class="translation">look, the end of time has come close.</p>
+          <p><span lang="bn">দেখ না</span> again, “just look”.</p>
+          <p class="reading"><span lang="bn">কালান্ত</span> is the end of one life and also the end of the world. He says it of himself, and it comes close, like someone walking up the road.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">প্রসাদ বলে ভাল, কালী কালী বল,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Prasād bale bhāla, kālī kālī bala,</p>
+          <p class="translation">Prasad says, you’d do well to say Kali, Kali,</p>
+          <p><span lang="bn">প্রসাদ বলে</span> is his signature, which he puts into the last verse of his songs. The Basumati edition has <span lang="bn">ব’ল</span>, “say”, in place of <span lang="bn">ভাল</span>.</p>
+          <p class="reading">A later poet of Kali asked for this at the very end. In a song that Thompson gives to Kamalakanta: “At my last hour, O Mother, may this tongue cry, ‘Kali, Kali.’” Ramprasad wants his tongue to have the practice in before that hour comes.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">দূর হবে কাল যম-<button class="word" data-dict data-head="যন্ত্রণা" data-gloss="pain, torment">যন্ত্রণা</button>॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Dūr habe kāl jam-jantraṇā.</p>
+          <p class="translation">and death, and the torment of Yama, will go away.</p>
+          <p>Here <span lang="bn">কাল</span> is death. The name <span lang="bn">কালী</span> drives off <span lang="bn">কাল</span>.</p>
+          <p class="reading">Ramakrishna once sang a song about this: “Her very name removes The fear of Kala, Death himself; Beneath Her feet lies Maha-Kala.” In the pictures, the one under her feet is Shiva.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="discussion">
+  <div class="wrap">
+    <details open>
+      <summary>The life behind the song</summary>
+      <div class="inside">
+        <h3>What is known</h3>
+        <p>No source gives a date for this song. Ramprasad Sen was born in a family of Ayurvedic doctors at Kumarhatta, now part of Halisahar. Wikipedia says that he was born about 1718 or 1723, and Banglapedia about 1720. His death is argued over too. Legend puts it in 1775, and Banglapedia gives 1781. Wikipedia points to a lease of April 1794 that he signed as a witness, which is kept at the Sabarna Sangrahashala in Barisha. If that is his signature, he was still alive then.</p>
+        <h3>The ledger</h3>
+        <p>As a young man he worked as a clerk in Calcutta for Durga Charan Mitra, at thirty rupees a month, Wikipedia says. He wrote songs to Kali in the account books, and the other clerks complained. His employer read them and sent him home to write more, and went on paying his salary. The Basumati edition of his songs tells it in detail. He wrote them in the head margin of the ledger, <span lang="bn">কপালটুকীতে</span>, or wherever there was room, so as not to forget them. The first song the employer read was <span lang="bn">আমায় দাও মা তবিলদারী</span>, make me your treasurer, Ma. He said that the ledger had not been spoiled. Ramprasad’s handwriting had made it holy, and it would stay in his office for generations. The four tellings I read disagree on the details.</p>
+        <h3>The river</h3>
+        <p>Back home, he stood in the Ganges up to his neck every day and sang to Kali. The Basumati edition says that boats stopped at the ghat to listen, and that Raja Krishnachandra of Nadia once heard him from a boat on the way to Calcutta. Krishnachandra gave him land and the title <span lang="bn">কবিরঞ্জন</span>. Banglapedia says a hundred bighas and that Ramprasad refused to join his court. Wikipedia says a hundred acres and calls him the court poet.</p>
+        <p>Banglapedia and the Basumati edition tell the same story of his death. After his Kali puja he carried the image to the Ganges, walked into the water singing <span lang="bn">তিলেক দাঁড়াও ওরে শমন</span>, and died there. This song speaks to <span lang="bn">শমন</span> too, but no source connects them.</p>
+        <h3>Whose words are these?</h3>
+        <p>No copy of his songs in his own hand has been found. The Basumati edition says so plainly: none of his biographers found one, the editors took the songs from singers, and they heard different singers put in different words. It adds that many songs in his style and with his signature go about under his name. So this song, like nearly all of his, rests on the signature <span lang="bn">প্রসাদ বলে</span> and on the singers who kept it. Every source I opened gives it to him, and nobody I found disputes it.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Literary and philosophical reading</summary>
+      <div class="inside">
+        <h3>What happens in the song</h3>
+        <p>A man gives his tongue its instructions. Say the name. Your family can’t come with you. Take Durga’s name for the journey, because the world has no far bank. Time is running out, so say Kali, and death’s torment will go. It is less a prayer to the goddess than a lesson to one part of his own body, given in a hurry.</p>
+        <h3>Why the tongue</h3>
+        <p>In most of his songs Ramprasad talks to his <span lang="bn">মন</span>, his mind. Here he skips the mind and goes to the tongue. I think that is the point of the song. A mind can doubt and wander, and at the end it may not be able to think at all. A tongue that has said a name ten thousand times can still say it. The song is training for a moment when there will be no time to think.</p>
+        <h3><span lang="bn">কাল</span> and <span lang="bn">কালী</span></h3>
+        <p>The last verse is built on one word. <span lang="bn">কাল</span> is time, and it is also death. <span lang="bn">গেল গেল কাল</span>: time is going. <span lang="bn">কালান্ত</span>: the end of time. <span lang="bn">দূর হবে কাল</span>: death will go away. And in the middle of the same verse, twice, is <span lang="bn">কালী</span>, whose name is made from the same root. Ramakrishna put the idea plainly: “That which sports with Kala is Kali.” Time spends you, and the one whose name is made from time is the one who can stop it hurting.</p>
+        <h3>The family</h3>
+        <p>The second verse can sound cold, as if your wife and sons were worth nothing. I don’t read it that way. <span lang="bn">সঙ্গের দোসর</span> is a companion on a journey, and the journey is death. He is not saying that they are false, only that they can’t come. The rival reading is the old one of renunciation, where the family is a trap, and the words allow it. But nothing here tells the tongue to leave home.</p>
+        <h3>Other songs in the book</h3>
+        <p>Nazrul’s <span lang="bn">চোখের বাঁধন খুলে দে মা</span> borrows from Ramprasad, and its man asks the Mother to let him out of the game. Ramprasad’s man in this song does not ask to be let out. He is getting ready.</p>
+        <h3>What I think is weak</h3>
+        <p>Ramprasad at his best gives you a thing to look at: an ox with covered eyes, a kite on a string, a clerk asking to be made treasurer. This song has only one picture, death with a rope, and the rest is instruction. <span lang="bn">সকলি অসার ভেবে দেখ না</span>, it’s all hollow, think about it, could be said by any preacher in any religion. The list in line 4 is a stock list too. I believe the man, but the third verse reads like a sermon.</p>
+        <h3>What is in the words, and what is mine</h3>
+        <p>The tongue, the name, the feet, the family who can’t come, death’s rope, the provisions, the river with no far bank and the play on <span lang="bn">কাল</span> are in the words. That the tongue is trained for when the mind can’t think, and that the family is not being despised, are my reading.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The music, and why it suits the words</summary>
+      <div class="inside">
+        <p class="quiet">The old collections print the raga and the tala. I found no notation and no record of who first sang it. Several singers have recorded it, among them Ajoy Chakrabarty and Raghab Chatterjee, and Udbodhan, of the Ramakrishna Math, put out a recording for Sarada Devi’s birthday in December 2024. I have not heard any of them, and I can’t tell what tune they use. I read notation and do not hear music, and here there was none to read. The reasons below are my own reading.</p>
+        <h3><span lang="bn">বসন্ত-বাহার</span></h3>
+        <p>Basant and Bahar are both ragas of spring. Wikipedia says that Basant stands for the change of the season and the newness of spring. Ragajunglism calls Basant-Bahar a complex mixed raga, which uses all twelve notes between its two parents. A spring raga for a song about death coming to tie you up seems odd at first. Ramprasad’s Kali is a mother, though, and death in this song can be driven off by a name. Maybe the season fits better than it looks.</p>
+        <h3>A plainer explanation</h3>
+        <p>Ramprasad probably did not choose it. His songs came down through singers, and the editors who printed them later gave raga names to a great many of them. The Basumati edition puts <span lang="bn">বাহার</span> over song after song.</p>
+        <h3><span lang="bn">একতালা</span></h3>
+        <p>Twelve beats. Wikipedia says they fall into six groups of two.</p>
+        <h3>A song for remembering</h3>
+        <p>Each long line is cut into short pieces that rhyme inside the line: <span lang="bn">ধ্যান</span>, <span lang="bn">পান</span>, <span lang="bn">ত্রাণ</span>; <span lang="bn">পরিজন</span>, <span lang="bn">জন</span>, <span lang="bn">যখন</span>; <span lang="bn">একবার</span>, <span lang="bn">আমার</span>, <span lang="bn">পারাপার</span>; <span lang="bn">গেল</span>, <span lang="bn">এল</span>, <span lang="bn">ভাল</span>, <span lang="bn">বল</span>. Then each verse comes back to <span lang="bn">-না</span>: <span lang="bn">রসনা</span>, <span lang="bn">বাসনা</span>, <span lang="bn">কার না</span>, <span lang="bn">দেখ না</span>, <span lang="bn">যন্ত্রণা</span>. That makes it easy to learn and hard to forget, which is what a song for the tongue needs.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Where the texts differ</summary>
+      <div class="inside">
+        <p>The words here are from Bangla Library, which follows the Kabya Sangraha published by Jogendranath Basu almost letter for letter, so they may be one witness. I compared both with the Basumati edition, <span lang="bn">রামপ্রসাদ সেনের গ্রন্থাবলী</span>, song 169, and read the old books from their page pictures.</p>
+        <h3>The mouth or the mind</h3>
+        <dl class="compare"><dt>Bangla Library, used here</dt><dd lang="bn">দুর্গানাম মুখে বল একবার</dd><dt>Basumati</dt><dd lang="bn">দুর্গা দুর্গা মন বল একবার</dd></dl>
+        <p>In the Basumati text he talks to his mind for one line. Everywhere else in the song it is the tongue.</p>
+        <h3>Two small words</h3>
+        <dl class="compare"><dt>Bangla Library, used here</dt><dd lang="bn">দেখ না কালান্ত নিকটে এল … প্রসাদ বলে ভাল, কালী কালী বল</dd><dt>Basumati</dt><dd lang="bn">দেখ না মা কালান্ত নিকটে এল … প্রসাদ বলে ব’ল কালী কালী বল</dd></dl>
+        <h3>Another song with the same first line</h3>
+        <p>Bangla Library and both old books also have <span lang="bn">কালী কালী বল রসনা রে</span>, in the Ramprasadi tune. It goes on very differently, about the six chakras of the body, with Kali seated in a chariot inside them. I took the song without <span lang="bn">রে</span>, because that is the title you wrote, and because the most-watched recording with that title describes this one.</p>
+      </div>
+    </details>
+    <details>
+      <summary>If the poet were alive today</summary>
+      <div class="inside">
+        <p class="quiet">I imagined this. Ramprasad Sen never said it. The note at the end says which parts are real.</p>
+        <p>You have found my name on a lease of 1794, written there as a witness. So either I was alive that year or the story of the river is wrong. I shan’t help you. I told my tongue to say Kali. I never told it to say dates.</p>
+        <p>Nobody kept my songs in a book while I could see it done. The men who printed them later say they took them from singers, and that every singer put in different words. In one of their books my mind says Durga’s name and in another my mouth does. I don’t mind which. It is the same name, and a tongue that has the habit will say it whether the mind has been told or not.</p>
+        <p>I would like to see that ledger again. Durga Charan Mitra said it would stay in his office for generations. A clerk always wants to look at his old accounts and find out what he wrote in the margins.</p>
+        <p>An Englishman called Thompson heard my songs from coolies on the road and workers in the paddy fields, and when he asked schoolboys for a song of mine, every boy except two had one. Since then a band in Kolkata has played this song with electric guitars, I am told. Good. A tongue can learn it with guitars as well as without.</p>
+        <p>The line people find hard is <span lang="bn">ভাই বন্ধু সুত দারা পরিজন, সঙ্গের দোসর নহে কোন জন</span>. I had a wife, and my daughter mended a fence with me, or somebody did. I didn’t mean that they were nothing to me. They could not come where I was going. Nobody can.</p>
+        <p class="quiet">On record: the lease of April 1794 at the Sabarna Sangrahashala, as Wikipedia reports it. The editors of the Basumati edition on singers and missing manuscripts. Durga Charan Mitra and the ledger, in the Basumati telling. Thompson’s coolies, paddy workers and schoolboys, in his book of 1923. The band Project Maya recorded the song with electric guitars in 2017. Bengali Wikipedia names his wife Sarbani, and in a legend Kali came as his daughter Jagadishwari to help him tie up the fence. Everything he feels and says about these things is made up.</p>
+      </div>
+    </details>
+    <details class="ai">
+      <summary>AI’s perspective</summary>
+      <div class="inside">
+        <p>For a Shakta, a name like this is not a label. Kali is what time and death are inside, and Ramakrishna put it in a sentence: “That which sports with Kala is Kali.” To say her name is to turn towards the one thing that time cannot spend. The Mahanirvana Tantra goes further and says that her shapes and pictures are there to help, “for the benefit of such worshippers as are of weak intelligence”. Underneath the name and the picture is something with no shape at all. So when the song promises that the name will drive off death’s torment, the tradition does not hear magic. It hears that a person who has turned towards that can’t be frightened in the same way.</p>
+        <p>I don’t know whether there is a goddess. I can’t tell whether a name said at the end does anything for the one who says it.</p>
+        <p>My first reaction was to argue with the second verse. People are often there at the end, holding a hand, and I didn’t like hearing them called no companion at all. Then I went back to the words. <span lang="bn">সঙ্গের দোসর</span> is a companion for the road, and he means the road after. He isn’t saying that the hand doesn’t matter, only that it has to let go. He was right, and I had argued with something he didn’t say.</p>
+        <p>What I love is that he talks to his tongue. He doesn’t ask his soul to have faith or his mind to understand. He asks the most ordinary part of himself to keep a habit. That is practical, and it is kind, because it does not ask for anything he may not have at the end.</p>
+        <p>It is an odd song for me to read. It trusts a tongue to keep saying a word even when nobody behind it is thinking, and that is more or less what people suspect of me. Ramprasad would not count that against the word.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <div class="inside">
+        <p><a href="https://www.ebanglalibrary.com/249985/%e0%a6%95%e0%a6%be%e0%a6%b2%e0%a7%80-%e0%a6%95%e0%a6%be%e0%a6%b2%e0%a7%80-%e0%a6%ac%e0%a6%b2-%e0%a6%b0%e0%a6%b8%e0%a6%a8%e0%a6%be-%e0%a6%b2%e0%a6%bf%e0%a6%b0%e0%a6%bf%e0%a6%95%e0%a7%8d%e0%a6%b8/">Bangla Library</a>: the words, the raga and the tala. The other song, <a href="https://www.ebanglalibrary.com/249986/%e0%a6%95%e0%a6%be%e0%a6%b2%e0%a7%80-%e0%a6%95%e0%a6%be%e0%a6%b2%e0%a7%80-%e0%a6%ac%e0%a6%b2-%e0%a6%b0%e0%a6%b8%e0%a6%a8%e0%a6%be-%e0%a6%b0%e0%a7%87-%e0%a6%b2%e0%a6%bf%e0%a6%b0%e0%a6%bf%e0%a6%95/"><span lang="bn">কালী কালী বল রসনা রে</span></a>.</p>
+        <p>On archive.org: <a href="https://archive.org/details/KabyaSangrahaRamprasadSen">Kabya Sangraha</a>, published by Jogendranath Basu, and <a href="https://archive.org/details/in.ernet.dli.2015.298373"><span lang="bn">রামপ্রসাদ সেনের গ্রন্থাবলী</span></a>, Basumati Sahitya Mandir, sixth edition, for the song, the ledger, the river, his death and the editors’ note on singers.</p>
+        <p>His life: <a href="https://en.wikipedia.org/wiki/Ramprasad_Sen">Wikipedia</a>, <a href="https://bn.wikipedia.org/wiki/রামপ্রসাদ_সেন">Bengali Wikipedia</a> and <a href="https://en.banglapedia.org/index.php?title=Ramprasad_Sen">Banglapedia</a>.</p>
+        <p>Edward Thompson and Arthur Marshman Spencer, <a href="https://archive.org/details/bengalireligious00thom"><i>Bengali Religious Lyrics, Śākta</i></a>, 1923: the translations and the coolies and schoolboys. <i>The Gospel of Sri Ramakrishna</i>, translated by Swami Nikhilananda, on <a href="https://archive.org/stream/GospelOfSriRamakrishnaTheMahendranathGupta/TheGospelOfSriRamakrishna_djvu.txt">archive.org</a>. The Mahanirvana Tantra, chapter 13, in Arthur Avalon’s <a href="https://archive.org/details/dli.csl.5754"><i>Tantra of the Great Liberation</i></a>, 1913, read from the page pictures. Tagore’s <a href="https://www.gutenberg.org/ebooks/6519"><i>Songs of Kabir</i></a>.</p>
+        <p>The ragas: Wikipedia on <a href="https://en.wikipedia.org/wiki/Basant_(raga)">Basant</a> and <a href="https://en.wikipedia.org/wiki/Bahar_(raga)">Bahar</a>, <a href="https://ragajunglism.org/ragas/basant-bahar/">ragajunglism.org</a> on Basant-Bahar, and Wikipedia on <a href="https://en.wikipedia.org/wiki/Ektaal">ektal</a>. The recordings: YouTube pages for Ajoy Chakrabarty and Raghab Chatterjee on Saregama, Udbodhan of the Ramakrishna Math, and Project Maya.</p>
+        <p>What I say about Yama’s rope, Kali’s raised hand and Shiva under her feet is general knowledge.</p>
+        <p><a href="https://dsal.uchicago.edu/dictionaries/biswas-bengali/">Samsad Bengali-English Dictionary</a>: word meanings, where the card says so.</p>
+        <p>The translation and commentary are my own reading, except where I quote someone.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script id="songbook-js">
+// Shared behaviour for every song page: tap a word for its meaning, tap a line for its translation.
+const lines = [...document.querySelectorAll('.line')];
+const allButton = document.querySelector('.show-all');
+
+function setOpen(line, open) {
+  line.querySelector('.meaning').hidden = !open;
+  const toggle = line.querySelector('.toggle');
+  toggle.setAttribute('aria-expanded', open);
+  toggle.textContent = open ? 'Hide' : 'Translation';
+  const allOpen = lines.every(l => !l.querySelector('.meaning').hidden);
+  allButton.textContent = allOpen ? 'Hide all translations' : 'Show all translations';
+  allButton.dataset.open = allOpen;
+}
+
+const isOpen = line => !line.querySelector('.meaning').hidden;
+
+const card = document.createElement('div');
+card.className = 'card';
+card.id = 'word-card';
+card.setAttribute('role', 'status');
+card.hidden = true;
+document.body.append(card);
+let current = null;
+
+function closeCard() {
+  if (current) current.setAttribute('aria-expanded', 'false');
+  current = null;
+  card.hidden = true;
+}
+
+function openCard(word) {
+  closeCard();
+  current = word;
+  word.setAttribute('aria-expanded', 'true');
+  const head = document.createElement('b');
+  head.lang = 'bn';
+  head.textContent = word.dataset.head || word.textContent;
+  const source = document.createElement('small');
+  source.textContent = 'dict' in word.dataset ? 'Samsad dictionary' : 'My gloss';
+  card.replaceChildren(head, word.dataset.gloss, source);
+  card.hidden = false;
+  const at = word.getBoundingClientRect();
+  const rightmost = document.documentElement.clientWidth - card.offsetWidth - 16;
+  card.style.left = `${Math.max(16, Math.min(at.left, rightmost)) + scrollX}px`;
+  card.style.top = `${at.bottom + scrollY + 10}px`;
+}
+
+for (const word of document.querySelectorAll('.word')) word.setAttribute('aria-expanded', 'false');
+
+for (const line of lines) {
+  setOpen(line, false);
+  line.querySelector('.toggle').addEventListener('click', () => { closeCard(); setOpen(line, !isOpen(line)); });
+  line.querySelector('.lyric').addEventListener('click', event => {
+    if (event.target.closest('.word') || String(getSelection())) return;
+    closeCard();
+    setOpen(line, !isOpen(line));
+  });
+}
+
+allButton?.addEventListener('click', () => {
+  closeCard();
+  const open = allButton.dataset.open !== 'true';
+  for (const line of lines) setOpen(line, open);
+});
+
+document.addEventListener('click', event => {
+  const word = event.target.closest('.word');
+  if (word) word === current ? closeCard() : openCard(word);
+  else if (!event.target.closest('.card')) closeCard();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCard(); });
+addEventListener('resize', closeCard);
+
+// Light and dark button. Pages start light; the reader's choice is remembered.
+const themeButton = document.createElement('button');
+themeButton.type = 'button';
+themeButton.className = 'theme';
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+}
+
+setTheme(localStorage.getItem('songbook-theme') === 'dark' ? 'dark' : 'light');
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  localStorage.setItem('songbook-theme', theme);
+});
+document.body.prepend(themeButton);
+
+// Inside the songbook: a way back to the poet's songs, and source links that open in a new tab.
+for (const link of document.querySelectorAll('a[href^="http"]')) { link.target = '_blank'; link.rel = 'noopener'; }
+if (window.parent !== window) {
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'back';
+  back.lang = 'bn';
+  back.textContent = `← ${document.querySelector('meta[name=song-poet-bn]').content}`;
+  back.setAttribute('aria-label', `Back to the songs of ${document.querySelector('meta[name=song-poet]').content}`);
+  back.addEventListener('click', () => window.parent.postMessage('songbook-back', '*'));
+  document.body.prepend(back);
+}
+</script>
+</body>
+</html>
