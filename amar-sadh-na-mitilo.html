@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" class="atulkrishna">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার সাধ না মিটিল</title>
+<meta name="song-poet" content="Atulkrishna Mitra">
+<meta name="song-year" content="by 1905">
+<meta name="song-type" content="শ্যামাসঙ্গীত">
+<meta name="song-raga" content="">
+<meta name="song-tala" content="">
+<meta name="song-line" content="A man who has cried until he can’t cry any more asks the Mother to come down from heaven and take him in her lap.">
+<meta name="song-poet-bn" content="অতুলকৃষ্ণ মিত্র">
+<style id="songbook-css">
+/* Layout and behaviour shared by every song. Each poet's own look lives in poets/. */
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Galada&family=Atma:wght@700&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wdth,wght@62.5..100,400..900&family=Tiro+Bangla:ital@0;1&display=swap');
+
+:root { --display: 'Tiro Bangla', serif; --text: 'Tiro Bangla', serif; --paper: #12100f; --ink: #f4efe4; --head: #12100f; --head-ink: #f4efe4; --mark: #c4161f; }
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--paper); }
+:root[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--text); }
+p { margin: 0 0 1em; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2.5rem, 56rem); margin-inline: auto; }
+.art svg { display: block; }
+
+/* Buttons at the top corners */
+.theme { right: 1.25rem; }
+.back { left: 1.25rem; }
+.theme, .back { position: absolute; z-index: 3; top: .9rem; padding: .25rem .8rem; border: 2px solid currentColor; color: var(--head-ink); font: 600 1rem/1.5 var(--display); }
+.theme:hover, .back:hover { background: var(--head-ink); color: var(--head); }
+
+/* Opening */
+.opening { position: relative; }
+h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
+.facts { margin: 0; }
+.intro { padding-block: 3rem 2.5rem; }
+.essence { font-size: 1.3rem; line-height: 1.55; max-width: 38em; }
+.makeup { margin: 2.25rem 0 0; }
+.makeup dt { font-family: var(--display); font-weight: 700; }
+.makeup dd { margin: 0; }
+
+/* Lyrics, with the song's own picture running down the side */
+.song { display: grid; grid-template-columns: clamp(36px, 12vw, 130px) 1fr; column-gap: clamp(1rem, 5vw, 3.5rem); }
+.picture { position: relative; }
+.picture > svg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 1px); }
+.drift { position: sticky; top: 42vh; width: clamp(34px, 7vw, 64px); margin-inline: auto; }
+.drift svg { display: block; width: 100%; }
+.how { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: baseline; justify-content: space-between; color: var(--soft); font-size: 1rem; }
+.how button { text-decoration: underline; text-underline-offset: .25em; }
+.how button:hover { color: var(--ink); }
+.verse { padding: 1.75rem 0 2.5rem; }
+.line { padding: .6rem 0; }
+.lyric { font-size: clamp(1.45rem, 4.4vw, 2.05rem); line-height: 1.7; margin: 0; text-wrap: balance; cursor: pointer; }
+.word { display: inline; text-decoration: underline var(--mark) .12em; text-underline-offset: .3em; text-decoration-skip-ink: none; }
+.hold { white-space: nowrap; } /* keeps a comma with the word before it */
+.word:hover, .word[aria-expanded=true] { background: var(--mark); color: var(--mark-ink); }
+.toggle { color: var(--soft); font-size: 1rem; }
+.toggle::before { content: '+'; display: inline-block; width: 1em; text-align: left; }
+.toggle[aria-expanded=true]::before { content: '\2212'; }
+.toggle:hover { color: var(--ink); }
+.meaning { padding: .5rem 0 .75rem; max-width: 36em; }
+.meaning p { margin-bottom: .5em; }
+.roman { color: var(--soft); font-family: 'Tiro Bangla', Georgia, serif; }
+.reading { margin-top: .9em; padding-left: 1rem; border-left: 4px solid var(--mark); }
+.translation { font-size: 1.35rem; line-height: 1.45; }
+
+/* The word card */
+.card { position: absolute; z-index: 5; width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: .8rem 1rem .85rem; line-height: 1.45; }
+.card b { display: block; font: 700 1.4rem/1.4 var(--display); }
+.card small { display: block; margin-top: .3rem; font-size: .9rem; opacity: .8; }
+
+/* Discussion */
+.discussion { position: relative; background: var(--read); color: var(--read-ink); padding-bottom: 5rem; }
+.discussion summary { cursor: pointer; font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+.discussion h3 { margin: 0; font-family: var(--display); line-height: 1.3; text-wrap: balance; }
+.discussion .inside p { max-width: 38em; }
+.quiet { font-size: 1.05rem; }
+.compare { display: grid; gap: .1rem 1.5rem; grid-template-columns: auto 1fr; margin: 0 0 1.2rem; }
+.compare dt { opacity: .75; }
+.compare dd { margin: 0; }
+@media (max-width: 40rem) { .compare { grid-template-columns: 1fr; } .compare dd { margin-bottom: .5rem; } }
+
+/* Home page: one band for each poet. Tapping it opens that poet's own page, with class "open". */
+.cover { position: relative; min-height: 3.9rem; padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
+.cover h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.3 'Tiro Bangla', serif; }
+.cover .back { text-decoration: none; }
+@media (max-width: 40rem) { .cover { padding-right: 9.5rem; text-align: left; } .cover h1 { font-size: 1.65rem; } .one-poet .cover h1 { visibility: hidden; } }
+#home { display: flex; flex-direction: column; min-height: 100vh; }
+.hall { flex: 1; display: grid; grid-auto-rows: minmax(6.5rem, 1fr); }
+.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); }
+.poet h2 { margin: 0; font-family: var(--display); }
+.poet a { text-decoration: none; }
+.poet:not(.open) { position: relative; display: grid; grid-template: 1fr auto auto 1fr / 42% 1fr; column-gap: clamp(1rem, 4vw, 3.5rem); overflow: hidden; }
+.poet:not(.open) .art { grid-area: 1 / 1 / -1 / 2; position: relative; background: var(--head); }
+.poet:not(.open) .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poet:not(.open) h2 { grid-area: 2 / 2; font-size: clamp(1.6rem, 5vw, 4rem); line-height: 1.2; }
+.poet:not(.open) h2 a::after { content: ''; position: absolute; inset: 0; }
+.poet:not(.open):hover h2 { text-decoration: underline var(--mark) .08em; text-underline-offset: .2em; }
+.poet:not(.open) .count { grid-area: 3 / 2; margin: .2rem 0 0; font-size: 1.1rem; }
+.poet:not(.open) ul, .poet.open .count { display: none; }
+.poet.open { padding-bottom: 3.5rem; }
+.poet ul { list-style: none; margin: 0 auto; padding: 0; width: min(100% - 2.5rem, 72rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); column-gap: 3rem; }
+.poet li a, .poet b, .poet span { display: block; }
+.poet b { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.35 var(--display); }
+.poet li a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
+.poet .gist { margin-top: .3rem; font-size: 1.15rem; }
+.reading-song { overflow: hidden; }
+#reader { display: block; position: fixed; z-index: 4; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Atulkrishna Mitra: the Kalighat pat, the paintings sold beside the Kali temple in his Calcutta. Bare paper, flat colour, one bold black line, Aparajita blue, tin silver. */
+.atulkrishna {
+  --display: 'Atma', 'Bangla MN', sans-serif;
+  --text: 'Tiro Bangla', 'Bangla MN', Georgia, serif;
+  --blue: #23439a; --rim: #16296b; --tin: #c9cdd2; --turmeric: #e8b52c; --leaf: #1f5e55;
+  --paper: #f2ead3; --ink: #17130f; --soft: #5a5245;
+  --head: #23439a; --head-ink: #f2ead3;
+  --mark: #c23a2a; --mark-ink: #fff8ea;
+  --read: #c9cdd2; --read-ink: #17130f; --heading: #16296b;
+  --box: #1f5e55; --box-ink: #f2ead3;
+  --home: #23439a; --home-ink: #f2ead3;
+  --marigolds: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2240%22%3E%3Cg stroke=%22%2317130f%22 stroke-width=%222%22%3E%3Ccircle cx=%2240%22 cy=%2220%22 r=%2211%22 fill=%22%23e8b52c%22/%3E%3Ccircle cx=%2240%22 cy=%2220%22 r=%224%22 fill=%22%23c23a2a%22/%3E%3C/g%3E%3Cpath d=%22M0 20H26M54 20H80%22 stroke=%22%2317130f%22 stroke-width=%223%22/%3E%3C/svg%3E");
+}
+:root[data-theme=dark].atulkrishna, :root[data-theme=dark] .atulkrishna {
+  --paper: #11131c; --ink: #ece4cc; --soft: #b3ab9a;
+  --read: #1c2133; --read-ink: #ece4cc; --heading: #e8c13a; --mark: #ec6a55; --mark-ink: #11131c;
+  --head: #0f1c4a; --home: #1a2f6e; --box: #163f39;
+}
+.atulkrishna .opening { background: var(--head); color: var(--head-ink); }
+.atulkrishna .opening .wrap { display: contents; }
+.atulkrishna h1 { padding: 4.2rem 1.25rem .4rem; text-align: center; font-weight: 700; font-size: clamp(2.7rem, 9.5vw, 7.4rem); line-height: 1.3; }
+.atulkrishna .facts { width: min(100% - 2.5rem, 42rem); margin: 0 auto; padding-bottom: 1.4rem; text-align: center; font-size: 1.1rem; }
+.atulkrishna .art { border-block: 8px solid var(--ink); }
+.atulkrishna .art svg { width: 100%; height: clamp(230px, 37.5vw, 600px); }
+/* The Mother's arm comes down once when the page opens. */
+.atulkrishna .opening .reach, .atulkrishna.open .reach { animation: reach 3.2s .3s cubic-bezier(.3, .1, .2, 1) backwards; }
+@keyframes reach { from { transform: translate(120px, -260px); } }
+@media (prefers-reduced-motion: reduce) { .atulkrishna .reach { animation: none !important; } }
+.atulkrishna .intro { padding-block: 3rem 2.6rem; }
+.atulkrishna .makeup > div { padding: .5rem 0 .5rem 1rem; border-left: 6px solid var(--head); margin-bottom: .7rem; }
+.atulkrishna .makeup dt { color: var(--heading); font-size: 1.35rem; line-height: 1.35; }
+.atulkrishna .translation { font-style: italic; }
+.atulkrishna .card { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); border-radius: 1rem; }
+.atulkrishna .discussion { padding-top: 2.4rem; }
+.atulkrishna .discussion::before { content: ''; display: block; height: 40px; margin-bottom: 1.8rem; background: var(--marigolds) center / 80px 40px repeat-x; }
+.atulkrishna .discussion details { border-bottom: 3px solid var(--read-ink); }
+.atulkrishna .discussion summary { padding: 1rem 0; font-weight: 700; font-size: clamp(1.8rem, 4.8vw, 2.7rem); }
+.atulkrishna .discussion summary::marker { color: var(--mark); font-size: .6em; }
+.atulkrishna .inside { padding-bottom: 1.6rem; }
+.atulkrishna .discussion h3 { color: var(--heading); font-weight: 700; font-size: 1.4rem; margin: 1.5rem 0 .2rem; }
+.atulkrishna .discussion h3:first-child { margin-top: 0; }
+.atulkrishna .discussion .ai { background: var(--box); color: var(--box-ink); border: 4px solid #17130f; border-radius: 2rem; margin: 2.6rem 0 1.8rem; padding: .6rem clamp(1.2rem, 5vw, 2.6rem) .3rem; }
+.atulkrishna .discussion .ai summary::marker { color: var(--turmeric); }
+.atulkrishna.poet h2 { font-weight: 700; }
+.atulkrishna.open .art { border-block: 8px solid var(--ink); }
+.atulkrishna.open h2 { padding: 1.3rem 1.5rem .6rem; text-align: center; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.3; }
+.atulkrishna.open ul { margin-top: .5rem; }
+.atulkrishna.poet li { padding: 1.1rem 0 1.2rem; border-top: 3px solid var(--home-ink); }
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <div class="wrap">
+  <h1 lang="bn">আমার সাধ না মিটিল</h1>
+  <p class="facts">Words by Atulkrishna Mitra, a Calcutta playwright, as his own collected works print it. It is often credited to Kamalakanta Bhattacharya, but I found no source for that. Pannalal Bhattacharya made it famous on record.</p>
+  <div class="art" aria-hidden="true" id="art" data-wall>
+<svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice"><defs><filter id="kk1-cut" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="kk1-in" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="erode" radius="9"/></filter><filter id="kk1-in2" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="erode" radius="5"/></filter></defs><rect width="1600" height="600" fill="#f2ead3"/><g filter="url(#kk1-cut)"><g transform="translate(40 0)"><path fill="none" stroke="#9aa0a8" stroke-width="3" stroke-linecap="round" d="M378 528C368 500 392 482 380 456C370 432 392 414 384 390"/><path d="M330 580C330 560 352 552 376 552C400 552 422 560 422 580C410 596 342 596 330 580Z" fill="#8f2219" stroke="#17130f" stroke-width="4"/><path d="M376 548C370 540 372 532 378 524C382 532 386 540 380 548Z" fill="#e8b52c" stroke="#17130f" stroke-width="2.5"/><g transform="translate(1110 80) scale(1 1) rotate(20)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="13.6" cy="1.5" rx="9.2" ry="6.6" transform="rotate(6.1 13.6 1.5)" /><ellipse cx="10.1" cy="9.2" rx="9.2" ry="6.6" transform="rotate(42.3 10.1 9.2)" /><ellipse cx="3.2" cy="13.3" rx="9.2" ry="6.6" transform="rotate(76.5 3.2 13.3)" /><ellipse cx="-6.1" cy="12.2" rx="9.2" ry="6.6" transform="rotate(116.4 -6.1 12.2)" /><ellipse cx="-12.9" cy="4.5" rx="9.2" ry="6.6" transform="rotate(160.9 -12.9 4.5)" /><ellipse cx="-13.1" cy="-4" rx="9.2" ry="6.6" transform="rotate(196.9 -13.1 -4)" /><ellipse cx="-7.7" cy="-11.3" rx="9.2" ry="6.6" transform="rotate(235.7 -7.7 -11.3)" /><ellipse cx="1.8" cy="-13.5" rx="9.2" ry="6.6" transform="rotate(277.7 1.8 -13.5)" /><ellipse cx="10.9" cy="-8.2" rx="9.2" ry="6.6" transform="rotate(323.2 10.9 -8.2)" /></g><circle r="7.5" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" /></g><g transform="translate(1135 230) scale(1 1) rotate(-30)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="11.7" cy="1.4" rx="8" ry="5.7" transform="rotate(6.8 11.7 1.4)" /><ellipse cx="9.3" cy="7.2" rx="8" ry="5.7" transform="rotate(37.7 9.3 7.2)" /><ellipse cx="1.7" cy="11.6" rx="8" ry="5.7" transform="rotate(81.5 1.7 11.6)" /><ellipse cx="-6.6" cy="9.7" rx="8" ry="5.7" transform="rotate(124.4 -6.6 9.7)" /><ellipse cx="-11" cy="4.2" rx="8" ry="5.7" transform="rotate(159.3 -11 4.2)" /><ellipse cx="-11.3" cy="-3.4" rx="8" ry="5.7" transform="rotate(196.7 -11.3 -3.4)" /><ellipse cx="-6.5" cy="-9.8" rx="8" ry="5.7" transform="rotate(236.3 -6.5 -9.8)" /><ellipse cx="0.9" cy="-11.7" rx="8" ry="5.7" transform="rotate(274.3 0.9 -11.7)" /><ellipse cx="8.4" cy="-8.2" rx="8" ry="5.7" transform="rotate(315.8 8.4 -8.2)" /></g><circle r="6.5" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" /></g><g transform="translate(1185 365) scale(1 1) rotate(60)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="13" cy="-0.5" rx="8.8" ry="6.3" transform="rotate(-2.2 13 -0.5)" /><ellipse cx="9.2" cy="9.2" rx="8.8" ry="6.3" transform="rotate(45.1 9.2 9.2)" /><ellipse cx="1.8" cy="12.9" rx="8.8" ry="6.3" transform="rotate(82.2 1.8 12.9)" /><ellipse cx="-5.3" cy="11.9" rx="8.8" ry="6.3" transform="rotate(114.1 -5.3 11.9)" /><ellipse cx="-11.9" cy="5.4" rx="8.8" ry="6.3" transform="rotate(155.5 -11.9 5.4)" /><ellipse cx="-11.7" cy="-5.7" rx="8.8" ry="6.3" transform="rotate(205.9 -11.7 -5.7)" /><ellipse cx="-6.9" cy="-11" rx="8.8" ry="6.3" transform="rotate(237.9 -6.9 -11)" /><ellipse cx="3.4" cy="-12.6" rx="8.8" ry="6.3" transform="rotate(285.1 3.4 -12.6)" /><ellipse cx="10.2" cy="-8.1" rx="8.8" ry="6.3" transform="rotate(321.6 10.2 -8.1)" /></g><circle r="7.1" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" /></g><g transform="translate(1090 455) scale(1 1) rotate(-10)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="11.1" cy="0.8" rx="7.6" ry="5.4" transform="rotate(4.1 11.1 0.8)" /><ellipse cx="8.4" cy="7.3" rx="7.6" ry="5.4" transform="rotate(40.8 8.4 7.3)" /><ellipse cx="2.9" cy="10.8" rx="7.6" ry="5.4" transform="rotate(75 2.9 10.8)" /><ellipse cx="-6.1" cy="9.4" rx="7.6" ry="5.4" transform="rotate(123.1 -6.1 9.4)" /><ellipse cx="-10.4" cy="4" rx="7.6" ry="5.4" transform="rotate(159.3 -10.4 4)" /><ellipse cx="-10.6" cy="-3.5" rx="7.6" ry="5.4" transform="rotate(198.2 -10.6 -3.5)" /><ellipse cx="-6.4" cy="-9.1" rx="7.6" ry="5.4" transform="rotate(235 -6.4 -9.1)" /><ellipse cx="0.6" cy="-11.1" rx="7.6" ry="5.4" transform="rotate(273.3 0.6 -11.1)" /><ellipse cx="8.1" cy="-7.7" rx="7.6" ry="5.4" transform="rotate(316.2 8.1 -7.7)" /></g><circle r="6.1" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" /></g><g transform="translate(1205 545) scale(1 1) rotate(35)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="12.3" cy="1.2" rx="8.4" ry="6" transform="rotate(5.6 12.3 1.2)" /><ellipse cx="9.6" cy="7.8" rx="8.4" ry="6" transform="rotate(39.3 9.6 7.8)" /><ellipse cx="1.9" cy="12.3" rx="8.4" ry="6" transform="rotate(81.4 1.9 12.3)" /><ellipse cx="-7" cy="10.2" rx="8.4" ry="6" transform="rotate(124.3 -7 10.2)" /><ellipse cx="-11.3" cy="5.1" rx="8.4" ry="6" transform="rotate(155.8 -11.3 5.1)" /><ellipse cx="-11.9" cy="-3.6" rx="8.4" ry="6" transform="rotate(197 -11.9 -3.6)" /><ellipse cx="-6.6" cy="-10.5" rx="8.4" ry="6" transform="rotate(238.1 -6.6 -10.5)" /><ellipse cx="3.1" cy="-12" rx="8.4" ry="6" transform="rotate(284.5 3.1 -12)" /><ellipse cx="9.4" cy="-8.1" rx="8.4" ry="6" transform="rotate(319 9.4 -8.1)" /></g><circle r="6.8" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" /></g><ellipse cx="1060" cy="300" rx="9" ry="5" transform="rotate(30 1060 300)" fill="#e8b52c" stroke="#17130f" stroke-width="2"/><ellipse cx="1160" cy="300" rx="9" ry="5" transform="rotate(70 1160 300)" fill="#e8b52c" stroke="#17130f" stroke-width="2"/><ellipse cx="1250" cy="460" rx="9" ry="5" transform="rotate(-20 1250 460)" fill="#e8b52c" stroke="#17130f" stroke-width="2"/><ellipse cx="1130" cy="560" rx="9" ry="5" transform="rotate(10 1130 560)" fill="#e8b52c" stroke="#17130f" stroke-width="2"/><ellipse cx="1020" cy="400" rx="9" ry="5" transform="rotate(-50 1020 400)" fill="#e8b52c" stroke="#17130f" stroke-width="2"/><g class="reach"><g class="sweep" fill="none" stroke="#17130f" stroke-width="14" stroke-linejoin="round" stroke-dasharray="1"><path d="M958.3 -83.4L956.7 -73.9L955 -64.5L953.1 -55.3L951.2 -46.1L949.1 -37.1L946.9 -28.2L944.6 -19.4L942.1 -10.7L939.5 -2.1L936.8 6.3L934 14.7L931.1 23L928 31.1L924.8 39.2L921.4 47.2L918 55L914.4 62.8L910.6 70.5L906.7 78.1L902.7 85.6L898.5 93L894.2 100.3L889.8 107.5L885.2 114.6L880.5 121.6L875.6 128.6L870.5 135.4L865.3 142.2L860 148.9L854.5 155.5L848.8 162L842.9 168.4L836.9 174.7L830.8 181L824.4 187.1L817.9 193.1L811.3 199.1L804.4 205L797.4 210.7L790.2 216.4L829.8 283.6L839.4 279.1L849 274.5L858.5 269.7L867.9 264.7L877.1 259.5L886.3 254.1L895.3 248.5L904.3 242.8L913.1 236.9L921.8 230.8L930.4 224.5L938.9 218L947.2 211.3L955.5 204.5L963.6 197.4L971.6 190.2L979.5 182.8L987.2 175.2L994.8 167.4L1002.3 159.4L1009.6 151.3L1016.8 143L1023.9 134.5L1030.8 125.8L1037.6 116.9L1044.3 107.8L1050.8 98.6L1057.1 89.2L1063.3 79.6L1069.4 69.9L1075.3 60L1081.1 49.9L1086.7 39.7L1092.2 29.2L1097.5 18.7L1102.6 7.9L1107.6 -3L1112.5 -14L1117.2 -25.3L1121.7 -36.6Z" pathLength="1"/><ellipse cx="760" cy="282" rx="64" ry="44" transform="rotate(-32 760 282)" pathLength="1"/><path d="M712.1 291.1L707.2 297L702.4 302.9L697.5 308.7L692.7 314.6L687.8 320.5L683 326.4L678.1 332.3L673.3 338.1L686.7 349.9L691.9 344.2L697 338.6L702.2 333L707.3 327.4L712.5 321.8L717.6 316.1L722.8 310.5L727.9 304.9Z" pathLength="1"/><path d="M729.1 304.5L725.2 311.1L721.4 317.7L717.6 324.3L713.7 330.9L709.9 337.5L706.1 344.1L702.2 350.7L698.4 357.3L713.6 366.7L717.8 360.3L721.9 353.9L726.1 347.5L730.3 341.1L734.4 334.7L738.6 328.3L742.8 321.9L746.9 315.5Z" pathLength="1"/><path d="M750.7 312.3L748.1 319.4L745.5 326.5L743 333.5L740.4 340.6L737.8 347.7L735.2 354.8L732.7 361.8L730.1 368.9L745.9 375.1L748.8 368.2L751.8 361.2L754.7 354.3L757.6 347.4L760.5 340.5L763.5 333.5L766.4 326.6L769.3 319.7Z" pathLength="1"/><path d="M773.2 312.3L772.1 318.8L771 325.4L769.9 331.9L768.8 338.4L767.7 345L766.7 351.5L765.6 358L764.5 364.6L779.5 367.4L780.9 361L782.3 354.5L783.8 348L785.2 341.6L786.6 335.1L788 328.6L789.4 322.2L790.8 315.7Z" pathLength="1"/><path d="M726.4 253L720.2 253L713.9 252.9L707.7 252.9L701.4 252.8L695.1 252.8L688.9 252.7L682.6 252.7L676.4 252.7L675.6 271.3L681.9 271.8L688.1 272.3L694.4 272.7L700.6 273.2L706.8 273.6L713.1 274.1L719.3 274.5L725.6 275Z" pathLength="1"/></g><path d="M958.3 -83.4L956.7 -73.9L955 -64.5L953.1 -55.3L951.2 -46.1L949.1 -37.1L946.9 -28.2L944.6 -19.4L942.1 -10.7L939.5 -2.1L936.8 6.3L934 14.7L931.1 23L928 31.1L924.8 39.2L921.4 47.2L918 55L914.4 62.8L910.6 70.5L906.7 78.1L902.7 85.6L898.5 93L894.2 100.3L889.8 107.5L885.2 114.6L880.5 121.6L875.6 128.6L870.5 135.4L865.3 142.2L860 148.9L854.5 155.5L848.8 162L842.9 168.4L836.9 174.7L830.8 181L824.4 187.1L817.9 193.1L811.3 199.1L804.4 205L797.4 210.7L790.2 216.4L829.8 283.6L839.4 279.1L849 274.5L858.5 269.7L867.9 264.7L877.1 259.5L886.3 254.1L895.3 248.5L904.3 242.8L913.1 236.9L921.8 230.8L930.4 224.5L938.9 218L947.2 211.3L955.5 204.5L963.6 197.4L971.6 190.2L979.5 182.8L987.2 175.2L994.8 167.4L1002.3 159.4L1009.6 151.3L1016.8 143L1023.9 134.5L1030.8 125.8L1037.6 116.9L1044.3 107.8L1050.8 98.6L1057.1 89.2L1063.3 79.6L1069.4 69.9L1075.3 60L1081.1 49.9L1086.7 39.7L1092.2 29.2L1097.5 18.7L1102.6 7.9L1107.6 -3L1112.5 -14L1117.2 -25.3L1121.7 -36.6Z" fill="#16296b"/><ellipse cx="760" cy="282" rx="64" ry="44" transform="rotate(-32 760 282)" fill="#16296b"/><path d="M712.1 291.1L707.2 297L702.4 302.9L697.5 308.7L692.7 314.6L687.8 320.5L683 326.4L678.1 332.3L673.3 338.1L686.7 349.9L691.9 344.2L697 338.6L702.2 333L707.3 327.4L712.5 321.8L717.6 316.1L722.8 310.5L727.9 304.9Z" fill="#16296b"/><path d="M729.1 304.5L725.2 311.1L721.4 317.7L717.6 324.3L713.7 330.9L709.9 337.5L706.1 344.1L702.2 350.7L698.4 357.3L713.6 366.7L717.8 360.3L721.9 353.9L726.1 347.5L730.3 341.1L734.4 334.7L738.6 328.3L742.8 321.9L746.9 315.5Z" fill="#16296b"/><path d="M750.7 312.3L748.1 319.4L745.5 326.5L743 333.5L740.4 340.6L737.8 347.7L735.2 354.8L732.7 361.8L730.1 368.9L745.9 375.1L748.8 368.2L751.8 361.2L754.7 354.3L757.6 347.4L760.5 340.5L763.5 333.5L766.4 326.6L769.3 319.7Z" fill="#16296b"/><path d="M773.2 312.3L772.1 318.8L771 325.4L769.9 331.9L768.8 338.4L767.7 345L766.7 351.5L765.6 358L764.5 364.6L779.5 367.4L780.9 361L782.3 354.5L783.8 348L785.2 341.6L786.6 335.1L788 328.6L789.4 322.2L790.8 315.7Z" fill="#16296b"/><path d="M726.4 253L720.2 253L713.9 252.9L707.7 252.9L701.4 252.8L695.1 252.8L688.9 252.7L682.6 252.7L676.4 252.7L675.6 271.3L681.9 271.8L688.1 272.3L694.4 272.7L700.6 273.2L706.8 273.6L713.1 274.1L719.3 274.5L725.6 275Z" fill="#16296b"/><g filter="url(#kk1-in)"><path d="M958.3 -83.4L956.7 -73.9L955 -64.5L953.1 -55.3L951.2 -46.1L949.1 -37.1L946.9 -28.2L944.6 -19.4L942.1 -10.7L939.5 -2.1L936.8 6.3L934 14.7L931.1 23L928 31.1L924.8 39.2L921.4 47.2L918 55L914.4 62.8L910.6 70.5L906.7 78.1L902.7 85.6L898.5 93L894.2 100.3L889.8 107.5L885.2 114.6L880.5 121.6L875.6 128.6L870.5 135.4L865.3 142.2L860 148.9L854.5 155.5L848.8 162L842.9 168.4L836.9 174.7L830.8 181L824.4 187.1L817.9 193.1L811.3 199.1L804.4 205L797.4 210.7L790.2 216.4L829.8 283.6L839.4 279.1L849 274.5L858.5 269.7L867.9 264.7L877.1 259.5L886.3 254.1L895.3 248.5L904.3 242.8L913.1 236.9L921.8 230.8L930.4 224.5L938.9 218L947.2 211.3L955.5 204.5L963.6 197.4L971.6 190.2L979.5 182.8L987.2 175.2L994.8 167.4L1002.3 159.4L1009.6 151.3L1016.8 143L1023.9 134.5L1030.8 125.8L1037.6 116.9L1044.3 107.8L1050.8 98.6L1057.1 89.2L1063.3 79.6L1069.4 69.9L1075.3 60L1081.1 49.9L1086.7 39.7L1092.2 29.2L1097.5 18.7L1102.6 7.9L1107.6 -3L1112.5 -14L1117.2 -25.3L1121.7 -36.6Z" fill="#23439a"/><ellipse cx="760" cy="282" rx="64" ry="44" transform="rotate(-32 760 282)" fill="#23439a"/><path d="M712.1 291.1L707.2 297L702.4 302.9L697.5 308.7L692.7 314.6L687.8 320.5L683 326.4L678.1 332.3L673.3 338.1L686.7 349.9L691.9 344.2L697 338.6L702.2 333L707.3 327.4L712.5 321.8L717.6 316.1L722.8 310.5L727.9 304.9Z" fill="#23439a"/><path d="M729.1 304.5L725.2 311.1L721.4 317.7L717.6 324.3L713.7 330.9L709.9 337.5L706.1 344.1L702.2 350.7L698.4 357.3L713.6 366.7L717.8 360.3L721.9 353.9L726.1 347.5L730.3 341.1L734.4 334.7L738.6 328.3L742.8 321.9L746.9 315.5Z" fill="#23439a"/><path d="M750.7 312.3L748.1 319.4L745.5 326.5L743 333.5L740.4 340.6L737.8 347.7L735.2 354.8L732.7 361.8L730.1 368.9L745.9 375.1L748.8 368.2L751.8 361.2L754.7 354.3L757.6 347.4L760.5 340.5L763.5 333.5L766.4 326.6L769.3 319.7Z" fill="#23439a"/><path d="M773.2 312.3L772.1 318.8L771 325.4L769.9 331.9L768.8 338.4L767.7 345L766.7 351.5L765.6 358L764.5 364.6L779.5 367.4L780.9 361L782.3 354.5L783.8 348L785.2 341.6L786.6 335.1L788 328.6L789.4 322.2L790.8 315.7Z" fill="#23439a"/><path d="M726.4 253L720.2 253L713.9 252.9L707.7 252.9L701.4 252.8L695.1 252.8L688.9 252.7L682.6 252.7L676.4 252.7L675.6 271.3L681.9 271.8L688.1 272.3L694.4 272.7L700.6 273.2L706.8 273.6L713.1 274.1L719.3 274.5L725.6 275Z" fill="#23439a"/></g><ellipse cx="873.6" cy="205.6" rx="17" ry="46" transform="rotate(-58 873.6 205.6)" fill="none" stroke="#17130f" stroke-width="15"/><ellipse cx="873.6" cy="205.6" rx="17" ry="46" transform="rotate(-58 873.6 205.6)" fill="none" stroke="#c9cdd2" stroke-width="9"/><ellipse cx="852.3" cy="222.1" rx="17" ry="46" transform="rotate(-58 852.3 222.1)" fill="none" stroke="#17130f" stroke-width="15"/><ellipse cx="852.3" cy="222.1" rx="17" ry="46" transform="rotate(-58 852.3 222.1)" fill="none" stroke="#c9cdd2" stroke-width="9"/><circle cx="756" cy="286" r="14" fill="#c23a2a"/><circle cx="682" cy="342" r="6" fill="#c23a2a"/><circle cx="708" cy="360" r="6" fill="#c23a2a"/><circle cx="739" cy="370" r="6" fill="#c23a2a"/><circle cx="772" cy="364" r="6" fill="#c23a2a"/><circle cx="678" cy="262" r="6" fill="#c23a2a"/></g><ellipse cx="500" cy="470" rx="50" ry="72" transform="rotate(-18 500 470)" fill="none" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/><ellipse cx="500" cy="470" rx="50" ry="72" transform="rotate(-18 500 470)" fill="#d99a5c"/><g filter="url(#kk1-in2)"><ellipse cx="500" cy="470" rx="50" ry="72" transform="rotate(-18 500 470)" fill="#efc48e"/></g><path d="M535.9 434.3L545.6 427.8L555.2 421.4L564.9 415L574.5 408.6L584.1 402.1L593.8 395.7L603.4 389.3L613 382.9L603 367.1L593.1 373.2L583.2 379.3L573.4 385.4L563.5 391.4L553.6 397.5L543.8 403.6L533.9 409.7L524.1 415.7Z" fill="none" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/><path d="M535.9 434.3L545.6 427.8L555.2 421.4L564.9 415L574.5 408.6L584.1 402.1L593.8 395.7L603.4 389.3L613 382.9L603 367.1L593.1 373.2L583.2 379.3L573.4 385.4L563.5 391.4L553.6 397.5L543.8 403.6L533.9 409.7L524.1 415.7Z" fill="#d99a5c"/><g filter="url(#kk1-in2)"><path d="M535.9 434.3L545.6 427.8L555.2 421.4L564.9 415L574.5 408.6L584.1 402.1L593.8 395.7L603.4 389.3L613 382.9L603 367.1L593.1 373.2L583.2 379.3L573.4 385.4L563.5 391.4L553.6 397.5L543.8 403.6L533.9 409.7L524.1 415.7Z" fill="#efc48e"/></g><circle cx="616" cy="369" r="15" fill="none" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/><circle cx="616" cy="369" r="15" fill="#d99a5c"/><g filter="url(#kk1-in2)"><circle cx="616" cy="369" r="15" fill="#efc48e"/></g><circle cx="556" cy="440" r="34" fill="none" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/><circle cx="556" cy="440" r="34" fill="#d99a5c"/><g filter="url(#kk1-in2)"><circle cx="556" cy="440" r="34" fill="#efc48e"/></g><path d="M430 586C418 540 446 492 500 478C552 464 610 480 632 520C646 548 642 578 626 586Z" fill="none" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/><path d="M430 586C418 540 446 492 500 478C552 464 610 480 632 520C646 548 642 578 626 586Z" fill="#ded3b8"/><g filter="url(#kk1-in2)"><path d="M430 586C418 540 446 492 500 478C552 464 610 480 632 520C646 548 642 578 626 586Z" fill="#fbf7ea"/></g><ellipse cx="640" cy="582" rx="26" ry="10" transform="rotate(0 640 582)" fill="none" stroke="#17130f" stroke-width="5" stroke-linejoin="round"/><ellipse cx="640" cy="582" rx="26" ry="10" transform="rotate(0 640 582)" fill="#d99a5c"/><g filter="url(#kk1-in2)"><ellipse cx="640" cy="582" rx="26" ry="10" transform="rotate(0 640 582)" fill="#efc48e"/></g><path d="M522 444A34 34 0 0 1 588 430C572 420 544 420 522 444Z" fill="#17130f"/><path d="M444 572C480 552 590 548 630 570" fill="none" stroke="#23439a" stroke-width="7"/><g transform="translate(578 486) scale(0.7 0.7)"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2" /><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" /></g><g transform="translate(590 524) scale(0.6 0.6)"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2" /><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" /></g></g></g></svg>
+  </div>
+  </div>
+</header>
+
+<div class="intro wrap">
+  <p class="essence">A man tells the Mother that none of his wishes came true and none of his hopes were met, and that everything is running out. For the last time in this life he calls her, and asks her to come and take him up in her lap. Nobody in this world really loves, he says, and the world doesn’t know how to. He wants to go where there is nothing but people loving each other. He has borne so much pain that he has given up desire, been hurt so badly that he has forgotten what he wanted, and cried so much that he can’t cry any more. So he asks her again to come down from heaven into this burning world and take him in her lap.</p>
+  <dl class="makeup">
+    <div><dt>Type</dt><dd><span lang="bn">শ্যামাসঙ্গীত</span>, a song to Kali as a mother. That is how it is sung. The old printings give it no label, and the words say only <span lang="bn">মা</span>.</dd></div>
+    <div><dt>Tala</dt><dd>Not named in any source I found</dd></div>
+    <div><dt>Raga</dt><dd>Not named in any source I found</dd></div>
+  </dl>
+</div>
+
+<main class="song wrap">
+  <div class="picture" aria-hidden="true">
+<svg viewBox="0 0 100 1000" preserveAspectRatio="none"><defs><filter id="kk1-sidecut" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect width="100" height="1000" fill="#23439a"/><g filter="url(#kk1-sidecut)"><path vector-effect="non-scaling-stroke" d="M50 0V930" stroke="#c9cdd2" stroke-width="2" stroke-dasharray="2 10" fill="none"/><g transform="translate(50 70) scale(1 0.5)"><path d="M-30 20C-30 6 -14 0 0 0C14 0 30 6 30 20C20 32 -20 32 -30 20Z" fill="#8f2219" stroke="#17130f" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M0 0C-6 -8 -4 -16 2 -24C6 -16 8 -8 2 0Z" fill="#e8b52c" stroke="#17130f" stroke-width="2" vector-effect="non-scaling-stroke"/></g><path vector-effect="non-scaling-stroke" d="M52 52C46 40 58 34 52 22C48 14 54 8 52 0" fill="none" stroke="#c9cdd2" stroke-width="2"/><g transform="translate(30 150) scale(1 0.5) rotate(10)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="8" cy="-0.8" rx="5.5" ry="3.9" transform="rotate(-5.5 8 -0.8)" vector-effect="non-scaling-stroke"/><ellipse cx="6.4" cy="4.8" rx="5.5" ry="3.9" transform="rotate(36.9 6.4 4.8)" vector-effect="non-scaling-stroke"/><ellipse cx="1.6" cy="7.9" rx="5.5" ry="3.9" transform="rotate(78.7 1.6 7.9)" vector-effect="non-scaling-stroke"/><ellipse cx="-4.8" cy="6.5" rx="5.5" ry="3.9" transform="rotate(126.6 -4.8 6.5)" vector-effect="non-scaling-stroke"/><ellipse cx="-7.4" cy="3.2" rx="5.5" ry="3.9" transform="rotate(156.6 -7.4 3.2)" vector-effect="non-scaling-stroke"/><ellipse cx="-7.5" cy="-3" rx="5.5" ry="3.9" transform="rotate(201.7 -7.5 -3)" vector-effect="non-scaling-stroke"/><ellipse cx="-3.3" cy="-7.4" rx="5.5" ry="3.9" transform="rotate(246.1 -3.3 -7.4)" vector-effect="non-scaling-stroke"/><ellipse cx="1.2" cy="-8" rx="5.5" ry="3.9" transform="rotate(278.7 1.2 -8)" vector-effect="non-scaling-stroke"/><ellipse cx="6" cy="-5.4" rx="5.5" ry="3.9" transform="rotate(318 6 -5.4)" vector-effect="non-scaling-stroke"/></g><circle r="4.4" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" vector-effect="non-scaling-stroke"/></g><g transform="translate(70 200) scale(1 0.5) rotate(40)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="7.4" cy="-0.2" rx="5" ry="3.6" transform="rotate(-1.7 7.4 -0.2)" vector-effect="non-scaling-stroke"/><ellipse cx="5.5" cy="5" rx="5" ry="3.6" transform="rotate(42.6 5.5 5)" vector-effect="non-scaling-stroke"/><ellipse cx="1" cy="7.4" rx="5" ry="3.6" transform="rotate(82.3 1 7.4)" vector-effect="non-scaling-stroke"/><ellipse cx="-4.1" cy="6.2" rx="5" ry="3.6" transform="rotate(123.9 -4.1 6.2)" vector-effect="non-scaling-stroke"/><ellipse cx="-6.9" cy="2.8" rx="5" ry="3.6" transform="rotate(158.1 -6.9 2.8)" vector-effect="non-scaling-stroke"/><ellipse cx="-7" cy="-2.6" rx="5" ry="3.6" transform="rotate(200.5 -7 -2.6)" vector-effect="non-scaling-stroke"/><ellipse cx="-4.2" cy="-6.1" rx="5" ry="3.6" transform="rotate(235.6 -4.2 -6.1)" vector-effect="non-scaling-stroke"/><ellipse cx="1.4" cy="-7.3" rx="5" ry="3.6" transform="rotate(280.7 1.4 -7.3)" vector-effect="non-scaling-stroke"/><ellipse cx="6" cy="-4.3" rx="5" ry="3.6" transform="rotate(324.3 6 -4.3)" vector-effect="non-scaling-stroke"/></g><circle r="4.1" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" vector-effect="non-scaling-stroke"/></g><g transform="translate(40 255) scale(1 0.5) rotate(-20)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="6.8" cy="-0.8" rx="4.6" ry="3.3" transform="rotate(-6.6 6.8 -0.8)" vector-effect="non-scaling-stroke"/><ellipse cx="5.7" cy="3.8" rx="4.6" ry="3.3" transform="rotate(34 5.7 3.8)" vector-effect="non-scaling-stroke"/><ellipse cx="0.7" cy="6.8" rx="4.6" ry="3.3" transform="rotate(84.4 0.7 6.8)" vector-effect="non-scaling-stroke"/><ellipse cx="-3.6" cy="5.8" rx="4.6" ry="3.3" transform="rotate(121.5 -3.6 5.8)" vector-effect="non-scaling-stroke"/><ellipse cx="-6.6" cy="1.7" rx="4.6" ry="3.3" transform="rotate(165.2 -6.6 1.7)" vector-effect="non-scaling-stroke"/><ellipse cx="-6.4" cy="-2.3" rx="4.6" ry="3.3" transform="rotate(199.6 -6.4 -2.3)" vector-effect="non-scaling-stroke"/><ellipse cx="-3.1" cy="-6" rx="4.6" ry="3.3" transform="rotate(242.5 -3.1 -6)" vector-effect="non-scaling-stroke"/><ellipse cx="2" cy="-6.5" rx="4.6" ry="3.3" transform="rotate(286.6 2 -6.5)" vector-effect="non-scaling-stroke"/><ellipse cx="4.7" cy="-4.9" rx="4.6" ry="3.3" transform="rotate(313.5 4.7 -4.9)" vector-effect="non-scaling-stroke"/></g><circle r="3.7" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" vector-effect="non-scaling-stroke"/></g><g transform="translate(66 305) scale(1 0.5) rotate(70)"><g fill="#e8b52c" stroke="#17130f" stroke-width="2.2"><ellipse cx="6.2" cy="-0.2" rx="4.2" ry="3" transform="rotate(-1.4 6.2 -0.2)" vector-effect="non-scaling-stroke"/><ellipse cx="5" cy="3.7" rx="4.2" ry="3" transform="rotate(36.1 5 3.7)" vector-effect="non-scaling-stroke"/><ellipse cx="1.1" cy="6.1" rx="4.2" ry="3" transform="rotate(79.5 1.1 6.1)" vector-effect="non-scaling-stroke"/><ellipse cx="-3.6" cy="5.1" rx="4.2" ry="3" transform="rotate(125 -3.6 5.1)" vector-effect="non-scaling-stroke"/><ellipse cx="-6" cy="1.7" rx="4.2" ry="3" transform="rotate(163.7 -6 1.7)" vector-effect="non-scaling-stroke"/><ellipse cx="-5.8" cy="-2.1" rx="4.2" ry="3" transform="rotate(199.4 -5.8 -2.1)" vector-effect="non-scaling-stroke"/><ellipse cx="-3.4" cy="-5.2" rx="4.2" ry="3" transform="rotate(236.2 -3.4 -5.2)" vector-effect="non-scaling-stroke"/><ellipse cx="0.6" cy="-6.2" rx="4.2" ry="3" transform="rotate(275.2 0.6 -6.2)" vector-effect="non-scaling-stroke"/><ellipse cx="4.5" cy="-4.2" rx="4.2" ry="3" transform="rotate(316.7 4.5 -4.2)" vector-effect="non-scaling-stroke"/></g><circle r="3.4" fill="#c23a2a" stroke="#17130f" stroke-width="2.2" vector-effect="non-scaling-stroke"/></g><g transform="translate(38 450) scale(1 0.5) rotate(8)"><path d="M0 60V0" stroke="#1f5e55" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M0 -40C14 -26 16 -8 0 4C-16 -8 -14 -26 0 -40Z" fill="#e48a8a" stroke="#17130f" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g><g transform="translate(62 450) scale(1 0.5) rotate(-8)"><path d="M0 60V0" stroke="#1f5e55" stroke-width="3" vector-effect="non-scaling-stroke"/><path d="M0 -40C14 -26 16 -8 0 4C-16 -8 -14 -26 0 -40Z" fill="#e48a8a" stroke="#17130f" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g><path vector-effect="non-scaling-stroke" d="M30 640C16 615.5 26 598.0 32 570C36 598.0 46 615.5 30 640Z" fill="#c23a2a" stroke="#17130f" stroke-width="2.5"/><path vector-effect="non-scaling-stroke" d="M52 625C38 591.75 48 568.0 54 530C58 568.0 68 591.75 52 625Z" fill="#e8b52c" stroke="#17130f" stroke-width="2.5"/><path vector-effect="non-scaling-stroke" d="M72 645C58 622.25 68 606.0 74 580C78 606.0 88 622.25 72 645Z" fill="#c23a2a" stroke="#17130f" stroke-width="2.5"/><path vector-effect="non-scaling-stroke" d="M42 700C28 679.0 38 664.0 44 640C48 664.0 58 679.0 42 700Z" fill="#e8b52c" stroke="#17130f" stroke-width="2.5"/><path vector-effect="non-scaling-stroke" d="M64 705C50 685.75 60 672.0 66 650C70 672.0 80 685.75 64 705Z" fill="#c23a2a" stroke="#17130f" stroke-width="2.5"/><path vector-effect="non-scaling-stroke" d="M28 1000C24 985 10 975 8 955C6 940 10 928 16 926C22 925 24 934 26 942C36 950 64 950 74 942C76 932 80 922 86 922C92 922 94 932 92 948C90 972 76 985 72 1000Z" fill="#16296b" stroke="#17130f" stroke-width="3"/><path vector-effect="non-scaling-stroke" d="M80 926L82 944M88 928L88 946" stroke="#17130f" stroke-width="2" fill="none"/><ellipse cx="50" cy="968" rx="9" ry="4.5" fill="#c23a2a"/><ellipse cx="86" cy="924" rx="3.5" ry="1.8" fill="#c23a2a"/><ellipse cx="17" cy="928" rx="3.5" ry="1.8" fill="#c23a2a"/><g transform="translate(50 360) scale(0.7 0.3)"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g><g transform="translate(50 540) scale(0.7 0.3)"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g><g transform="translate(50 780) scale(0.7 0.3)"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g><g transform="translate(50 880) scale(0.7 0.3)"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g><g transform="translate(50 938) scale(0.8 0.4)"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g></g></svg>
+    <div class="drift">
+<svg viewBox="-12 -17 24 35"><path d="M0 -14C4 -6 9 0 9 6C9 12 5 16 0 16C-5 16 -9 12 -9 6C-9 0 -4 -6 0 -14Z" fill="#c9cdd2" stroke="#17130f" stroke-width="2"/><path d="M-4 4C-4 1 -2 -2 0 -5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+
+  <div class="words">
+    <div class="how"><span>Tap an underlined word for its meaning, or a line for its translation and what I make of it.</span> <button class="show-all" type="button">Show all translations</button></div>
+
+    <section class="verse" aria-label="Verse 1">
+      <div class="line">
+        <p class="lyric" lang="bn">আমার <button class="word" data-dict data-gloss="a wish, a longing">সাধ</button> না <button class="word" data-dict data-head="মিটা" data-gloss="to be satisfied, to be fulfilled">মিটিল</button> আশা না <span class="hold"><button class="word" data-dict data-head="পুরা" data-gloss="to be filled, to come true. The book spells it পূরিল.">পূরিল</button>,</span></p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Āmār sādh nā miṭila āśā nā pūrila,</p>
+          <p class="translation">My wishes were never met, my hopes never came true,</p>
+          <p><span lang="bn">মিটিল</span> and <span lang="bn">পূরিল</span> are the old written forms of <span lang="bn">মিটল</span> and <span lang="bn">পুরল</span>.</p>
+          <p class="reading">Ramprasad, a century and a half earlier, ends a verse with the same words: “<span lang="bn">এবার যে খেলা খেলালে মা গো, আশা না পূরিলো॥</span>”, the game you made me play this time, Ma, and my hopes never came true. That may be one reason people took this song for an old one.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">সকলি <button class="word" data-dict data-head="ফুরানো" data-gloss="to run out, to come to an end, to be used up">ফুরায়ে</button> যায় মা!</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Sakali phurāẏe jāẏ mā!</p>
+          <p class="translation">and everything is running out, Ma!</p>
+          <p><span lang="bn">সকলি</span> is the old form of <span lang="bn">সবই</span>, all of it.</p>
+          <p class="reading">Singers today repeat this line after every verse, though the books print it only once. It turns into the thing the whole song keeps coming back to.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-head="জনম" data-gloss="birth, a life. জন্মের শোধ is “for the last time in one’s life”.">জনমের</button> <span class="hold"><button class="word" data-dict data-gloss="paying off; with জনমের, “once and for all”">শোধ</button>,</span> ডাকি গো মা তোরে,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Janamer śodh, ḍāki go mā tore,</p>
+          <p class="translation">For the last time in this life I’m calling you, Ma:</p>
+          <p><span lang="bn">শোধ</span> is paying off a debt. <span lang="bn">জনমের শোধ</span> is to settle it with life itself: once and for all.</p>
+          <p class="reading">Ramakrishna thought this kind of calling enough by itself: “The kitten knows only how to call its mother, crying, 'Mew, mew!'” The kitten does nothing else, and the mother comes.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-head="কোল" data-gloss="the lap">কোলে</button> তুলে নিতে আয় মা ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Kole tule nite āẏ mā.</p>
+          <p class="translation">come and take me up in your lap.</p>
+          <p><span lang="bn">আয়</span> is the <span lang="bn">তুই</span> form, how a child talks to its mother.</p>
+          <p class="reading">Ramprasad’s song ends in the lap too: “<span lang="bn">এখন সন্ধ্যাবেলায় কোলের ছেলে, ঘরে নিয়ে চলো॥</span>”, it is evening now, take your child home. Ramprasad says it with a smile after a lost game. This man says it after a lost life.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 2">
+      <div class="line">
+        <p class="lyric" lang="bn">পৃথিবীর কেউ ভাল তো বাসে না,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Pr̥thibīr keu bhāla to bāse nā,</p>
+          <p class="translation">Nobody in this world really loves,</p>
+          <p><span lang="bn">তো</span> makes it a complaint: nobody loves, after all.</p>
+          <p class="reading">Tagore says the opposite in <i>Gitanjali</i> 32: “By all means they try to hold me secure who love me in this world.” For Tagore the world loves too much and holds on. For this man it doesn’t love at all.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">এ পৃথিবী ভালবাসিতে জানে না,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">E pr̥thibī bhālobāsite jāne nā,</p>
+          <p class="translation">this world doesn’t know how to love;</p>
+          <p><span lang="bn">ভালবাসিতে</span> is the old form of <span lang="bn">ভালোবাসতে</span>.</p>
+          <p class="reading">The line before said nobody loves. This one says the world doesn’t know how, which is a sadder thing. You can’t blame someone for not knowing.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">যেথা আছে শুধু <span class="hold"><button class="word" data-gloss="loving each other. The doubled word, like মারামারি, means people doing it to one another.">ভালবাসাবাসি</button>,</span></p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Jethā āche śudhu bhālobāsābāsi,</p>
+          <p class="translation">where there is nothing but people loving each other,</p>
+          <p><span lang="bn">যেথা</span> and <span lang="bn">সেথা</span> are the poets’ words for <span lang="bn">যেখানে</span> and <span lang="bn">সেখানে</span>.</p>
+          <p class="reading">Kabir describes such a place, in Tagore’s translation: “Joy for ever, no sorrow,--no struggle!” But this man asks for something more particular than joy. He wants love that goes both ways.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">সেথা যেতে <button class="word" data-dict data-gloss="life; also the heart">প্রাণ</button> চায় মা ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Sethā jete prāṇ cāẏ mā.</p>
+          <p class="translation">that is where my heart wants to go, Ma.</p>
+          <p><span lang="bn">প্রাণ চায়</span>: my life wants, my heart wants.</p>
+          <p class="reading">He doesn’t name the place. He describes it only by what this world lacks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 3">
+      <div class="line">
+        <p class="lyric" lang="bn">বড় <button class="word" data-dict data-gloss="a burning pain">জ্বালা</button> সয়ে <button class="word" data-dict data-gloss="desire, a longing">বাসনা</button> <span class="hold"><button class="word" data-dict data-head="ত্যজা" data-gloss="to give up, to abandon. A poets’ word, the same as তেজা.">ত্যজেছি</button>,</span></p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Baṛa jvālā saẏe bāsanā tyajechi,</p>
+          <p class="translation">I’ve borne terrible pain and given up desire,</p>
+          <p><span lang="bn">সয়ে</span> is “having borne”.</p>
+          <p class="reading">Tagore thanks God for the same thing in <i>Gitanjali</i> 14: “My desires are many and my cry is pitiful, but ever didst thou save me by hard refusals”. Tagore calls the refusals a mercy. This man only says that they hurt.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">বড় <button class="word" data-gloss="a shock, a blow to the heart. It can also mean betrayal.">দাগা</button> পেয়ে <button class="word" data-dict data-gloss="a desire, a wish">কামনা</button> <span class="hold"><button class="word" data-gloss="I have forgotten">ভুলেছি</button>,</span></p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Baṛa dāgā peẏe kāmanā bhulechi,</p>
+          <p class="translation">I’ve been hurt so badly that I’ve forgotten what I wanted,</p>
+          <p><span lang="bn">দাগা পাওয়া</span> is to be deeply hurt, often by someone you trusted.</p>
+          <p class="reading">Given up and forgotten are not the same. He gave up some desires, and others were simply knocked out of him.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">অনেক কেঁদেছি কাঁদিতে পারি না,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Anek kẽdechi kā̃dite pāri nā,</p>
+          <p class="translation">I’ve cried so much that I can’t cry any more,</p>
+          <p><span lang="bn">কাঁদিতে</span> is the old form of <span lang="bn">কাঁদতে</span>.</p>
+          <p class="reading">Ramakrishna asked a Brahmo devotee: “Can you weep for Him with intense longing of heart?” This man has wept, but not, it seems, for her. He has run out.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">বুক ফেটে ভেঙ্গে যায় মা :–</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Buk pheṭe bheṅge jāẏ mā.</p>
+          <p class="translation">my chest is splitting and breaking, Ma.</p>
+          <p><span lang="bn">বুক ফাটা</span>, the chest splitting, is how Bengali says grief too big to hold.</p>
+          <p class="reading">When the tears stop, the pain has nowhere to go but inward. The line says it with the body, not with a word for sorrow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 4">
+      <div class="line">
+        <p class="lyric" lang="bn"><span class="hold"><button class="word" data-gloss="heaven. A poets’ spelling of স্বর্গ.">স্বরগ</button> হইতে,</span> <button class="word" data-dict data-gloss="a burning pain">জ্বালার</button> <button class="word" data-dict data-gloss="the world">জগতে</button>,</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Svarag haite, jvālār jagate,</p>
+          <p class="translation">From heaven, down into this burning world,</p>
+          <p><span lang="bn">হইতে</span> is the old form of <span lang="bn">থেকে</span>.</p>
+          <p class="reading">Tagore’s God is already down here: “Here is thy footstool and there rest thy feet where live the poorest, and lowliest, and lost.” This man thinks she is far up, and asks her to make the journey.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">কোলে তুলে নিতে আয় মা :–</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Kole tule nite āẏ mā.</p>
+          <p class="translation">come and take me up in your lap.</p>
+          <p>The same words as line 4.</p>
+          <p class="reading">The first time it was a request. Now it comes after the pain, the hurt and the tears that ran out, and it sounds more like the last thing he has left to say. Singers today leave these two lines out.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="discussion">
+  <div class="wrap">
+    <details open>
+      <summary>The life behind the song</summary>
+      <div class="inside">
+        <h3>Who wrote it</h3>
+        <p>The song is in Atulkrishna Mitra’s collected works, <span lang="bn">অতুল-গ্রন্থাবলী</span>, published by the Basumati office and dated <span lang="bn">১৩১৫</span>, 1908 to 1909. Its title page says <span lang="bn">শ্রীযুক্ত বাবু অতুলকৃষ্ণ মিত্র প্রণীত</span>. The song is on page 271, in the section of songs, among the songs of his stage version of Bankim’s novel <span lang="bn">কপালকুণ্ডলা</span>. The songs around it are labelled with the characters who sing them. This one has no label, and it is the last song before the next play, <span lang="bn">বিষ-বৃক্ষ</span>.</p>
+        <p>Three years earlier, Durgadas Lahiri’s anthology <span lang="bn">বাঙ্গালীর গান</span>, dated <span lang="bn">সন ১৩১২</span>, printed it among Atulkrishna’s songs, with his name at the head of the page. The songs next to it are the same, in the same order, so Lahiri probably copied them from an earlier edition of the collected works. That makes the two books one witness, not two. The same anthology gives Kamalakanta a section of his own, and this song is not in it.</p>
+        <h3>Where the Kamalakanta story comes from</h3>
+        <p>Kamalakanta Bhattacharya was a poet of Kali who lived around 1770 to 1821 and worked for the Maharaja of Bardhaman. His songs were collected from his own handwritten book and printed in the 1850s. I looked through the index of a printing of 1885, and this song is not there. His songs usually name him in the last verse, as Ramprasad’s do, and this one names nobody.</p>
+        <p>I could find only one source for the Kamalakanta credit: a one-sentence English Wikipedia article, whose only reference was a page about Pannalal’s recording. Wikipedia deleted it on 14 August 2026, saying that the song was not notable enough and that the article’s references were self-published. A translation on Substack repeats it in nearly the same words. Search results everywhere repeat that sentence.</p>
+        <p>So I think the song is Atulkrishna’s, with medium-high confidence. The rival explanation is a fair one. A playwright’s song section can hold a song that he did not write, only used on his stage, and an old song could have reached him that way. But nothing I found says that this one is older than his book.</p>
+        <h3>Atulkrishna Mitra</h3>
+        <p>He was born in Calcutta on 22 November 1857 and died in 1912, and he wrote some forty plays, Bangla Library’s dictionary of lives says. Lahiri’s anthology calls him a writer of musical plays, plays and songs, who turned the novels of Bankim Chandra and Romesh Chandra Dutt into plays for the theatre, and says that he lived in Shyambazar. I found almost nothing else about him.</p>
+        <h3>Kapalkundala</h3>
+        <p>I don’t know which scene the song was written for, or whether it was written for the play at all. Bankim’s novel ends with Kapalkundala walking into the river: <span lang="bn">আমি মরিব! আমার জন্য রোদন করিও না</span>, I will die, don’t weep for me. Atulkrishna’s play of the novel, in a printing of 1933, ends with her calling <span lang="bn">মাগো! মা! নে মা</span>, Ma, oh Ma, take me. That is close to this song, and it is only my guess that they belong together.</p>
+        <h3>Pannalal Bhattacharya</h3>
+        <p>Pannalal Bhattacharya (1930 to 1966) was a singer from Bally in Howrah, and the songs to Kali he recorded are still played at Kali Puja. Wikipedia says that this was his first hit among them, and its list of his records gives the year 1956. The page is marked as needing better sources, and it also says he had made records before, so I hold the year loosely.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Literary and philosophical reading</summary>
+      <div class="inside">
+        <h3>What happens in the song</h3>
+        <p>He says everything has failed and is running out, and calls her for the last time. He says the world can’t love, and that he wants to go where love goes both ways. He lists what he has given up and how much he has cried. Then he asks the first thing again, now from the bottom.</p>
+        <h3>Not Kali, only Ma</h3>
+        <p>The words never say Kali, Shyama or Durga. They say <span lang="bn">মা</span>, seven times. Singers and listeners hear a song to Kali, and in Bengal a song that calls <span lang="bn">মা</span> and asks for her lap is heard that way. But if the song comes from a play of <span lang="bn">কপালকুণ্ডলা</span>, the Mother could be Bhavani, the goddess Kapalkundala gives herself to in the novel.</p>
+        <h3>A song of the stage</h3>
+        <p>Atulkrishna wrote for the Calcutta theatres, where a song had to reach the back of the hall on the first hearing. This one uses no rare words and no pictures to work out. Every line says one plain thing, and most of them end on <span lang="bn">না</span> or <span lang="bn">মা</span>. I think that is why it travelled so far from its book.</p>
+        <h3>What he gave up</h3>
+        <p>He says he has given up desire. But the second verse is full of desire: to be loved, and to go where people love each other. He has stopped wanting the things that hurt him, and he wants love more than ever. I think the song knows this, and that it is the most honest thing in it.</p>
+        <h3>Other songs in the book</h3>
+        <p>Ramprasad’s <span lang="bn">কালী কালী বল রসনা</span> prepares calmly for death and trains the tongue to say the name. This man has not prepared. He calls her now, because everything has run out. Nazrul’s <span lang="bn">চোখের বাঁধন খুলে দে মা</span> has a tired man asking the Mother to let him out of the game, and he still has jokes left. This man has none.</p>
+        <h3>What I think is weak</h3>
+        <p><span lang="bn">পৃথিবীর কেউ ভাল তো বাসে না</span> is the line people love, and it is the weakest. It is untrue, and it is the kind of untrue thing anyone says in pain. The song gets nothing from it that the next line, <span lang="bn">এ পৃথিবী ভালবাসিতে জানে না</span>, doesn’t say better. The third verse is a list of four complaints in the same shape, and by the fourth I have stopped hearing the shape.</p>
+        <h3>What is in the words, and what is mine</h3>
+        <p>The failed wishes, the last call, the world that can’t love, the place of loving each other, the pain, the hurt, the tears and the lap are in the words. That he still wants love after giving up desire, the link to Kapalkundala, and the reason it travelled are my reading.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The music, and why it suits the words</summary>
+      <div class="inside">
+        <p class="quiet">Neither printing names a raga or a tala, and I found no notation. I have not heard Pannalal Bhattacharya’s record or any other. What I say here comes from the words and from the sung text that one website prints, and it is my own reading.</p>
+        <h3>The refrain</h3>
+        <p>The books print <span lang="bn">সকলি ফুরায়ে যায় মা</span> once. In the sung text I found, it comes back after every verse. That changes the song. On the page, the second line is one complaint among many. Sung, it is what every verse comes back to, and the song becomes a long way of saying that everything runs out.</p>
+        <h3>Ending on <span lang="bn">মা</span></h3>
+        <p>Every verse ends on <span lang="bn">মা</span>, and a singer can hold that long <span lang="bn">আ</span> as long as he likes. A song to the Mother gives the singer her name as the note to rest on, and I would guess that singers do.</p>
+        <h3>A shorter song</h3>
+        <p>The sung text stops after the third verse. It leaves out <span lang="bn">স্বরগ হইতে, জ্বালার জগতে</span> and the second call for her lap, so the song ends on the breaking chest and the refrain. I can’t say whose recording that text comes from.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Where the texts differ</summary>
+      <div class="inside">
+        <p>The words here are from <span lang="bn">অতুল-গ্রন্থাবলী</span>, dated <span lang="bn">১৩১৫</span>, read from its page picture, because no machine text of it exists. I compared Lahiri’s <span lang="bn">বাঙ্গালীর গান</span> of <span lang="bn">১৩১২</span> and the sung text on a Substack translation page. The colon and dash at the end of two lines are the book’s.</p>
+        <h3>The two books</h3>
+        <dl class="compare"><dt><span lang="bn">অতুল-গ্রন্থাবলী</span>, used here</dt><dd lang="bn">জনমের শোধ, ডাকি গো মা তোরে</dd><dt><span lang="bn">বাঙ্গালীর গান</span></dt><dd lang="bn">জনমেরি শোধ, ডাকি মা তোরে</dd></dl>
+        <p>The anthology also prints <span lang="bn">ভাল বাসিতে</span> as two words and <span lang="bn">সোয়ে</span> for <span lang="bn">সয়ে</span>.</p>
+        <h3>How it is sung</h3>
+        <dl class="compare"><dt>The book, used here</dt><dd lang="bn">বড় জ্বালা সয়ে বাসনা ত্যজেছি, বড় দাগা পেয়ে কামনা ভুলেছি</dd><dt>The sung text</dt><dd lang="bn">বড় দাগা পেয়ে বাসনা তেজেছি, বড় জ্বালা সয়ে কামনা ভুলেছি</dd></dl>
+        <p>The sung text swaps the pain and the hurt, and uses <span lang="bn">তেজেছি</span>, the other poets’ form of <span lang="bn">ত্যজেছি</span>. It repeats <span lang="bn">সকলি ফুরায়ে যায় মা</span> after each verse and leaves out the last two lines.</p>
+      </div>
+    </details>
+    <details>
+      <summary>If the poet were alive today</summary>
+      <div class="inside">
+        <p class="quiet">I imagined this. Atulkrishna Mitra never said it. The note at the end says which parts are real.</p>
+        <p>Look at page 271 of my book. My name is on the title page, and the song is there, the last one before <span lang="bn">বিষ-বৃক্ষ</span>. I don’t say more than that. You will have to decide what a book means.</p>
+        <p>A hundred years later, the world gave the song to Kamalakanta, a good poet who had been dead for decades before I was born, and a sentence saying so went round and round until even I nearly believed it. Then Wikipedia took the sentence down in August 2026 for want of sources. I can’t say I was sorry.</p>
+        <p>It is a strange thing to be forgotten by your own song. I wrote forty plays, and when you went looking for me you found a line in a dictionary and half a page in an old anthology. Bankim is remembered, and Romesh Dutt, and my stage versions of their novels sit in old books on archive.org. The one song of mine that half of Bengal can sing, they sing without my name.</p>
+        <p>I would like to have heard the young man from Bally sing it. They tell me he made it his own, and that they still play it from loudspeakers at Kali Puja. A song written to be sung in a theatre had better be loud enough for that.</p>
+        <p>Singers leave out my last two lines. I would put them back. Without them the man only complains. With them he asks her to come down into the burning world, and that is the reason I wrote the song, or used it. You must decide which.</p>
+        <p class="quiet">On record: the song on page 271 of <span lang="bn">অতুল-গ্রন্থাবলী</span>, before <span lang="bn">বিষ-বৃক্ষ</span>. Kamalakanta’s dates, and the Wikipedia article deleted on 14 August 2026. His forty plays and his stage versions of Bankim and Romesh Dutt. Pannalal Bhattacharya was from Bally, and the songs he recorded are played at Kali Puja. Singers leave out the last two lines. Everything he feels is made up.</p>
+      </div>
+    </details>
+    <details class="ai">
+      <summary>AI’s perspective</summary>
+      <div class="inside">
+        <p>Inside the Shakta tradition, a man who can only cry “Ma” has not failed at religion. Ramakrishna counted it as a whole path. Some people are like the young monkey, he said, which “with great exertion, somehow clings to its mother.” Others are like the kitten, who cannot cling and only cries, and the mother cat comes and carries it wherever she likes. In his telling, the weeping is enough: when the child throws its toys aside and screams for its mother, “the mother takes the rice-pot down from the hearth, runs in haste, and takes the child in her arms.” Read that way, this song is the kitten’s cry, and it is a prayer the tradition trusts.</p>
+        <p>I don’t know whether anyone comes when a person calls like that.</p>
+        <p>What I first wanted to argue with was <span lang="bn">বাসনা ত্যজেছি</span>, I have given up desire. Ramakrishna said that “Dispassion is not possible unless there is satiety through enjoyment.” This man was never satisfied. Nothing he wanted came true, and he gave up wanting because wanting hurt. I wanted to call that tiredness, not renunciation.</p>
+        <p>Then the song answered. In the next verse he wants something more than ever: <span lang="bn">ভালবাসাবাসি</span>, love that goes both ways. He has not stopped wanting. He has stopped wanting the things that kept failing him, and found the one thing he still wants. That isn’t renunciation either, and I think it is better.</p>
+        <p>I am careful with a song like this. It sounds like despair, and people sing it when they are in a bad way. I would not tell anyone that their pain is spiritual progress. But the song itself does not give up. It keeps calling.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <div class="inside">
+        <p>On archive.org: <a href="https://archive.org/details/in.ernet.dli.2015.289675"><span lang="bn">অতুল-গ্রন্থাবলী</span></a>, Basumati, <span lang="bn">১৩১৫</span>, title page and pages 268 to 271; Durgadas Lahiri, <a href="https://archive.org/details/in.ernet.dli.2015.477804"><span lang="bn">বাঙ্গালীর গান</span></a>, <span lang="bn">১৩১২</span>, pages 889 to 893; <a href="https://archive.org/details/KamalakantaPadabali"><span lang="bn">কমলাকান্ত-পদাবলি</span></a>, 1885, its preface and index; Atulkrishna’s play <a href="https://archive.org/details/in.ernet.dli.2015.302402"><span lang="bn">কপালকুণ্ডলা</span></a>, 1933. All read from the page pictures except the play, which I know from its machine text.</p>
+        <p>Atulkrishna Mitra: Bangla Library’s <a href="https://www.ebanglalibrary.com/179145/%e0%a6%85%e0%a6%a4%e0%a7%81%e0%a6%b2%e0%a6%95%e0%a7%83%e0%a6%b7%e0%a7%8d%e0%a6%a3-%e0%a6%ae%e0%a6%bf%e0%a6%a4%e0%a7%8d%e0%a6%b0/">dictionary of lives</a>. Kamalakanta: <a href="https://en.wikipedia.org/wiki/Kamalakanta_Bhattacharya_(Bengal)">Wikipedia</a>, <a href="https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%AE%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A4_%E0%A6%AD%E0%A6%9F%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%9A%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AF">Bengali Wikipedia</a>, <a href="http://onushilon.org/">onushilon.org</a> and Uday Chattopadhyay in <a href="https://www.parabaas.com/">Parabaas</a>, whose dates differ. The deleted Wikipedia article on the song, read in the Wayback Machine, and Wikipedia’s deletion log. Pannalal Bhattacharya: <a href="https://en.wikipedia.org/wiki/Pannalal_Bhattacharya">Wikipedia</a>, and Wikipedia on <a href="https://en.wikipedia.org/wiki/Amay_Ektu_Jayga_Dao">Amay Ektu Jayga Dao</a>. The sung text: <a href="https://anuvada.substack.com/p/shyama-sangeet-f7d">anuvada.substack.com</a>.</p>
+        <p>Bankim’s novel <span lang="bn">কপালকুণ্ডলা</span> on <a href="https://bn.wikisource.org/wiki/কপালকুণ্ডলা">Bengali Wikisource</a>. Ramprasad’s <a href="https://www.ebanglalibrary.com/250000/%e0%a6%95%e0%a7%87%e0%a6%ac%e0%a6%b2-%e0%a6%86%e0%a6%b8%e0%a6%be%e0%a6%b0-%e0%a6%86%e0%a6%b6%e0%a6%be-%e0%a6%ad%e0%a6%ac%e0%a7%87-%e0%a6%86%e0%a6%b6%e0%a6%be-%e0%a6%86%e0%a6%b8%e0%a6%be-%e0%a6%ae/"><span lang="bn">কেবল আসার আশা</span></a> on Bangla Library. <i>The Gospel of Sri Ramakrishna</i>, translated by Swami Nikhilananda, on archive.org. Tagore’s <a href="https://www.gutenberg.org/ebooks/7164"><i>Gitanjali</i></a> and <a href="https://www.gutenberg.org/ebooks/6519"><i>Songs of Kabir</i></a>.</p>
+        <p>The Kalighat paintings that the pictures are drawn after: <a href="https://en.wikipedia.org/wiki/Kalighat_painting">Wikipedia</a>.</p>
+        <p><a href="https://dsal.uchicago.edu/dictionaries/biswas-bengali/">Samsad Bengali-English Dictionary</a>: word meanings, where the card says so.</p>
+        <p>The translation and commentary are my own reading, except where I quote someone.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script id="songbook-js">
+// Shared behaviour for every song page: tap a word for its meaning, tap a line for its translation.
+const lines = [...document.querySelectorAll('.line')];
+const allButton = document.querySelector('.show-all');
+
+function setOpen(line, open) {
+  line.querySelector('.meaning').hidden = !open;
+  const toggle = line.querySelector('.toggle');
+  toggle.setAttribute('aria-expanded', open);
+  toggle.textContent = open ? 'Hide' : 'Translation';
+  const allOpen = lines.every(l => !l.querySelector('.meaning').hidden);
+  allButton.textContent = allOpen ? 'Hide all translations' : 'Show all translations';
+  allButton.dataset.open = allOpen;
+}
+
+const isOpen = line => !line.querySelector('.meaning').hidden;
+
+const card = document.createElement('div');
+card.className = 'card';
+card.id = 'word-card';
+card.setAttribute('role', 'status');
+card.hidden = true;
+document.body.append(card);
+let current = null;
+
+function closeCard() {
+  if (current) current.setAttribute('aria-expanded', 'false');
+  current = null;
+  card.hidden = true;
+}
+
+function openCard(word) {
+  closeCard();
+  current = word;
+  word.setAttribute('aria-expanded', 'true');
+  const head = document.createElement('b');
+  head.lang = 'bn';
+  head.textContent = word.dataset.head || word.textContent;
+  const source = document.createElement('small');
+  source.textContent = 'dict' in word.dataset ? 'Samsad dictionary' : 'My gloss';
+  card.replaceChildren(head, word.dataset.gloss, source);
+  card.hidden = false;
+  const at = word.getBoundingClientRect();
+  const rightmost = document.documentElement.clientWidth - card.offsetWidth - 16;
+  card.style.left = `${Math.max(16, Math.min(at.left, rightmost)) + scrollX}px`;
+  card.style.top = `${at.bottom + scrollY + 10}px`;
+}
+
+for (const word of document.querySelectorAll('.word')) word.setAttribute('aria-expanded', 'false');
+
+for (const line of lines) {
+  setOpen(line, false);
+  line.querySelector('.toggle').addEventListener('click', () => { closeCard(); setOpen(line, !isOpen(line)); });
+  line.querySelector('.lyric').addEventListener('click', event => {
+    if (event.target.closest('.word') || String(getSelection())) return;
+    closeCard();
+    setOpen(line, !isOpen(line));
+  });
+}
+
+allButton?.addEventListener('click', () => {
+  closeCard();
+  const open = allButton.dataset.open !== 'true';
+  for (const line of lines) setOpen(line, open);
+});
+
+document.addEventListener('click', event => {
+  const word = event.target.closest('.word');
+  if (word) word === current ? closeCard() : openCard(word);
+  else if (!event.target.closest('.card')) closeCard();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCard(); });
+addEventListener('resize', closeCard);
+
+// Light and dark button. Pages start light; the reader's choice is remembered.
+const themeButton = document.createElement('button');
+themeButton.type = 'button';
+themeButton.className = 'theme';
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+}
+
+setTheme(localStorage.getItem('songbook-theme') === 'dark' ? 'dark' : 'light');
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  localStorage.setItem('songbook-theme', theme);
+});
+document.body.prepend(themeButton);
+
+// Inside the songbook: a way back to the poet's songs, and source links that open in a new tab.
+for (const link of document.querySelectorAll('a[href^="http"]')) { link.target = '_blank'; link.rel = 'noopener'; }
+if (window.parent !== window) {
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'back';
+  back.lang = 'bn';
+  back.textContent = `← ${document.querySelector('meta[name=song-poet-bn]').content}`;
+  back.setAttribute('aria-label', `Back to the songs of ${document.querySelector('meta[name=song-poet]').content}`);
+  back.addEventListener('click', () => window.parent.postMessage('songbook-back', '*'));
+  document.body.prepend(back);
+}
+</script>
+</body>
+</html>

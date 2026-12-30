@@ -19,7 +19,7 @@ POET_CSS = {p.stem: p.read_text(encoding="utf-8") for p in sorted((FOLDER / "poe
 JS = (FOLDER / "songbook.js").read_text(encoding="utf-8")
 # The home page lists the poets in this order. A new poet needs a line here.
 # Ramprasad's year is disputed: about 1718 to 1723.
-BORN = {"ramprasad": 1720, "tagore": 1861, "dwijendralal": 1863, "nazrul": 1899}
+BORN = {"ramprasad": 1720, "atulkrishna": 1857, "tagore": 1861, "dwijendralal": 1863, "nazrul": 1899}
 
 HOME = """<!DOCTYPE html>
 <html lang="en">
