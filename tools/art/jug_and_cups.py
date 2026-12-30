@@ -43,6 +43,8 @@ while q>.4:
         a,b=R.uniform(.07,.2),R.uniform(.012,.05); m+=[a,b]; tot+=a+b
     rings+=f'<ellipse rx="{f(262*q)}" ry="{f(78*q)}" stroke-width="{f(R.uniform(1.4,3))}" stroke-dasharray="{" ".join(f(v*c) for v in m)}"/>'; q-=R.uniform(.05,.07)
 o.append(f'<g transform="translate(330 462)"><ellipse cy="12" rx="266" ry="82" fill="{K}"/><ellipse rx="262" ry="78" fill="{K}" stroke="{W}" stroke-width="5"/><g fill="none" stroke="{W}">{rings}</g><path fill="{RED}" stroke="{W}" stroke-width="4" d="M-112 -4C-104 -34 -52 -40 0 -38C62 -40 112 -28 116 2C112 34 52 40 -4 38C-60 38 -114 28 -112 -4Z"/><g fill="none" stroke="{W}" stroke-width="3"><ellipse cx="-4" rx="66" ry="19" stroke-dasharray="90 22 60 14"/><ellipse cx="-4" rx="34" ry="10" stroke-dasharray="40 12"/></g></g>')
+# ripples, seen only while the page opens (see poets/nazrul.css)
+o.append('<g transform="translate(330 462)">'+''.join(f'<ellipse class="ripple" style="--after:{a}s" rx="250" ry="74" fill="none" stroke="{RED}" stroke-width="11"/>' for a in (.2,.9,1.6,2.3))+'</g>')
 # falling wine
 o.append(f'<path fill="{RED}" stroke="{K}" stroke-width="5" d="M352 128C342 150 334 184 330 236C324 310 318 390 306 462C318 470 340 470 350 462C352 384 354 306 358 240C361 200 366 168 372 140Z"/><path fill="none" stroke="{W}" stroke-width="4" stroke-linecap="round" d="M352 172C344 220 341 268 338 312M335 344L332 402"/>')
 for x,y,r in ((286,424,9),(268,398,6),(372,416,10),(392,388,6),(300,386,5),(414,424,7)): o.append(f'<path fill="{RED}" stroke="{K}" stroke-width="2.5" d="M{x} {y-r*1.7:.1f}C{x+r*1.2:.1f} {y-r*.2:.1f} {x+r} {y+r} {x} {y+r}C{x-r} {y+r} {x-r*1.2:.1f} {y-r*.2:.1f} {x} {y-r*1.7:.1f}Z"/>')

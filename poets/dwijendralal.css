@@ -20,6 +20,10 @@
 .dwijendralal h1 { padding: 4.1rem 1.25rem .5rem; text-align: center; font-weight: 900; font-stretch: 62.5%; font-size: clamp(2.9rem, 11vw, 8.4rem); line-height: 1.25; }
 .dwijendralal .facts { width: min(100% - 2.5rem, 40rem); margin: 0 auto; padding-bottom: 1.6rem; text-align: center; font-size: 1.15rem; }
 .dwijendralal .art svg { width: 100%; max-width: 1440px; height: clamp(250px, 43.75vw, 630px); margin-inline: auto; }
+/* The curtain opens once. */
+.dwijendralal .opening .shut, .dwijendralal.open .shut { animation: curtain 3.4s .25s cubic-bezier(.55, 0, .25, 1) backwards; will-change: transform; }
+@keyframes curtain { from { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .dwijendralal .shut { animation: none !important; } }
 .dwijendralal .intro { padding-block: 3.2rem 3rem; }
 .dwijendralal .essence { margin-inline: auto; }
 .dwijendralal .makeup { border: 3px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; padding: 1.3rem 1.25rem 1.4rem; text-align: center; }

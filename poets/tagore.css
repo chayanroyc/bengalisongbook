@@ -19,6 +19,10 @@
 .tagore .opening { background: var(--head); color: var(--head-ink); padding-bottom: 64px; }
 .tagore .opening::after, .tagore .discussion::before, .tagore .discussion::after { content: ''; position: absolute; inset-inline: 0; height: 64px; background: var(--head) var(--alpana) center / 112px 64px repeat-x; }
 .tagore .opening::after { bottom: 0; }
+/* The border under the title is painted once, from left to right. */
+.tagore .opening::after, .tagore.open h2::after { animation: paint 3.2s .3s cubic-bezier(.4, .1, .5, 1) backwards; }
+@keyframes paint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .tagore .opening::after, .tagore.open h2::after { animation: none; } }
 .tagore .opening .wrap { display: grid; grid-template-columns: 1fr minmax(0, 25rem); column-gap: 3rem; align-items: center; width: min(100% - 2.5rem, 66rem); padding-top: 4rem; }
 .tagore h1 { grid-column: 1; align-self: end; font-weight: 700; font-size: clamp(2.9rem, 6.6vw, 5.4rem); line-height: 1.2; }
 .tagore .facts { grid-column: 1; align-self: start; margin-top: 1.2rem; max-width: 26em; font-size: 1.15rem; }
@@ -50,6 +54,7 @@
 .tagore.poet:not(.open) .art { width: auto; margin: 0; }
 .tagore.poet:not(.open) .art svg { inset: 6% 0; height: 88%; }
 .tagore.open .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
-.tagore.open h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.open h2 { position: relative; margin: .8rem 0 0; padding: 0 1.5rem 74px; text-align: center; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.open h2::after { content: ''; position: absolute; inset: auto 0 0; height: 64px; background: var(--alpana) center / 112px 64px repeat-x; }
 .tagore.open ul { margin-top: .4rem; }
 .tagore.poet li { padding: 1.2rem 0 1.3rem; border-bottom: 3px solid var(--home-ink); }

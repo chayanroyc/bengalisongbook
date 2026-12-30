@@ -22,9 +22,14 @@
 .nazrul .art { order: 2; background: var(--head); }
 .nazrul .art svg { width: 100%; height: clamp(230px, 46vh, 460px); }
 .nazrul .facts { order: 3; margin: .5rem 1.25rem 0; padding: .55rem 0; border-block: 6px double var(--line); text-align: center; font: 600 1.1rem/1.5 var(--display); }
-.nazrul .record { transform-origin: 1190px 650px; animation: turn 4s cubic-bezier(.15, .6, .25, 1) both; }
+.nazrul .record { transform-origin: 1190px 650px; }
+.nazrul .opening .record, .nazrul.open .record { animation: turn 4s cubic-bezier(.15, .6, .25, 1) both; }
+/* The record is a pool of wine in one song. Its ripples spread and are gone at rest. */
+.nazrul .ripple { opacity: 0; }
+.nazrul .opening .ripple { animation: ripple 2.2s var(--after, 0s) ease-out backwards; }
+@keyframes ripple { from { opacity: 1; transform: scale(.12); } 70% { opacity: 1; } to { opacity: 0; transform: scale(1); } }
 @keyframes turn { from { transform: rotate(-160deg); } }
-@media (prefers-reduced-motion: reduce) { .nazrul .record { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nazrul .opening .record, .nazrul.open .record, .nazrul .opening .ripple { animation: none; } }
 .nazrul .essence { font-weight: 500; }
 .nazrul .makeup { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); border-block: 2px solid var(--line); }
 .nazrul .makeup dt { font-size: 1.35rem; }

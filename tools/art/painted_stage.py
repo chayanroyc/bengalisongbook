@@ -98,7 +98,10 @@ def drape(side):
         t=k/6; top=20+350*t; w=5+5*((k*5)%3); col=FOLD if k%2 else DEEP
         g+=f'<path stroke="{col}" stroke-width="{w+4}" d="'+p(['M',(top,20),'C',(top*.98,160),(60+top*.62,300),(52+128*t,396)])+f'"/><path stroke="{col}" stroke-width="{w+2}" d="'+p(['M',(50+136*t,462),'C',(34+178*t,540),(16+212*t,600),(10+222*t,660)])+'"/>'
     return g+f'</g><path fill="{STRAW}" stroke="{PLUM}" stroke-width="4" d="'+p(['M',(-20,392),'C',(60,424),(150,420),(204,388),'L',(222,452),'C',(150,480),(60,480),(-20,452),'Z'])+'"/><path fill="none" stroke="'+ROSE+'" stroke-width="6" stroke-dasharray="14 12" d="'+p(['M',(-10,424),'C',(60,452),(150,450),(208,420)])+'"/>'
-o+= [drape(-1),drape(1)]
+# the closed curtain: each half gathers towards its side when the page opens, and at rest it has no width (see poets/dwijendralal.css)
+shut=f'<path fill="{GREEN}" d="M0 0H806V652H0Z"/><g fill="none" stroke-linecap="round">'+''.join(f'<path stroke="{FOLD if k%2 else DEEP}" stroke-width="{12+6*(k%3)}" d="M{28+k*50} 20C{20+k*50} 220 {38+k*50} 430 {28+k*50} 620"/>' for k in range(16))+f'</g><path fill="none" stroke="{STRAW}" stroke-width="16" stroke-dasharray="6 5" d="M0 644H806"/><path stroke="{PLUM}" stroke-width="5" d="M804 0V652"/>'
+drapes='</g>'+''.join(f'<g filter="url(#dl1-cut)">{drape(side)}</g>' for side in (-1,1))+f'<g class="shut" transform="scale(0 1)">{shut}</g><g transform="translate(1600 0) scale(-1 1)"><g class="shut" transform="scale(0 1)">{shut}</g></g><g filter="url(#dl1-cut)">'
+o.append(drapes)
 n=8; w=1600/n
 for i in range(n):
     x=i*w; d=f'M{f(x-6)} -10H{f(x+w+6)}V40C{f(x+w*.8)} 112 {f(x+w*.2)} 112 {f(x-6)} 40Z'

@@ -49,6 +49,8 @@ try {
     await wait(1800);
   };
   const song = "document.getElementById('reader').contentDocument";
+  // Every page gets one short opening movement that stops by itself. Finish it afterwards, so that pictures show the page at rest.
+  const moving = where => run(`(() => { const all = ${where}.getAnimations(); const ends = all.map(a => a.effect.getComputedTiming().endTime); all.forEach(a => a.finish()); return all.length > 0 && ends.every(e => e <= 5000); })()`);
 
   await send('Page.enable');
   await send('Runtime.enable');
@@ -57,11 +59,13 @@ try {
   check(`${size}: home does not scroll sideways`, await run('document.documentElement.scrollWidth <= innerWidth'));
   const poets = await run("[...document.querySelectorAll('.poet')].map(p => p.dataset.poet)");
   check(`${size}: home shows every poet and no songs`, await run("[...document.querySelectorAll('.poet')].every(p => p.offsetHeight > 0) && [...document.querySelectorAll('.poet li')].every(l => l.offsetHeight === 0)"));
+  check(`${size}: nothing moves on the home page`, await run('document.getAnimations().length === 0'));
   check(`${size}: every picture fits inside its band`, await run("[...document.querySelectorAll('.poet')].every(p => p.querySelector('.art').getBoundingClientRect().bottom <= p.getBoundingClientRect().bottom + 1)"));
   check(`${size}: the bands reach the bottom of the screen`, await run("document.querySelector('.hall').getBoundingClientRect().bottom >= innerHeight - 1"));
   for (const poet of poets) {
     await run(`document.querySelector('.poet.${poet} h2 a').click()`);
     await wait(300);
+    check(`${size} ${poet}: the page opens with one short movement`, await moving('document'));
     await picture(`${size}-poet-${poet}`);
     check(`${size} ${poet}: opens a page with only this poet's songs`, await run(`location.hash === '#${poet}' && [...document.querySelectorAll('.poet')].every(p => (p.offsetHeight > 0) === (p.dataset.poet === '${poet}')) && [...document.querySelectorAll('.poet.${poet} li')].every(l => l.offsetHeight > 0)`));
     check(`${size} ${poet}: does not scroll sideways`, await run('document.documentElement.scrollWidth <= innerWidth'));
@@ -77,6 +81,7 @@ try {
     await run(`document.querySelectorAll('.poet li a')[${i}].click()`);
     await wait(900);
     const id = await run('location.hash.slice(1)');
+    check(`${size} ${id}: the page opens with one short movement`, await moving(song));
     await picture(`${size}-${id}-top`);
     check(`${size} ${id}: nothing from the home page shows on top of the song`, await run("(() => { const home = document.getElementById('home'); home.inert = false; const on = [[40, 30], [innerWidth / 2, 30], [innerWidth - 60, 30]].every(([x, y]) => document.elementFromPoint(x, y).id === 'reader'); home.inert = true; return on; })()")); // elementFromPoint skips inert elements
     check(`${size} ${id}: every word card stays on the screen`, await run(`(() => { const d = ${song}; return [...d.querySelectorAll('.word')].every(w => { if (w.getAttribute('aria-expanded') !== 'true') w.click(); const r = d.querySelector('.card').getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= d.defaultView.innerWidth; }); })()`));
@@ -103,6 +108,14 @@ try {
   await wait(900);
   check(`${size}: dark mode is remembered inside a song`, await run(`${song}.documentElement.dataset.theme === 'dark'`));
   await picture(`${size}-dark`);
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  const still = [];
+  for (let i = 0; i < count; i++) {
+    await run(`location.hash = document.querySelectorAll('.poet li a')[${i}].hash`);
+    await wait(500);
+    still.push(await run(`document.getAnimations().length + ${song}.getAnimations().length === 0`));
+  }
+  check(`${size}: nothing moves for readers who turned motion off`, still.length === count && still.every(Boolean));
   check(`${size}: no page errors ${errors.join('; ')}`, errors.length === 0);
   socket.close();
 } finally {
