@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="tagore">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আমার হিয়ার মাঝে লুকিয়ে ছিলে</title>
+<meta name="song-poet" content="Rabindranath Tagore">
+<meta name="song-year" content="1914">
+<meta name="song-type" content="পূজা">
+<meta name="song-raga" content="পিলু">
+<meta name="song-tala" content="একতাল">
+<meta name="song-line" content="He looked everywhere outside for the one who was hiding in his own heart.">
+<meta name="song-poet-bn" content="রবীন্দ্রনাথ ঠাকুর">
+<style id="songbook-css">
+/* Layout and behaviour shared by every song. Each poet's own look lives in poets/. */
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wdth,wght@62.5..100,400..900&family=Tiro+Bangla:ital@0;1&display=swap');
+
+:root { --display: 'Tiro Bangla', serif; --text: 'Tiro Bangla', serif; --paper: #12100f; --ink: #f4efe4; --head: #12100f; --head-ink: #f4efe4; --mark: #c4161f; }
+* { box-sizing: border-box; }
+html { color-scheme: light; background: var(--paper); }
+:root[data-theme=dark] { color-scheme: dark; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.65 var(--text); }
+p { margin: 0 0 1em; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 2.5rem, 56rem); margin-inline: auto; }
+.art svg { display: block; }
+
+/* Buttons at the top corners */
+.theme { right: 1.25rem; }
+.back { left: 1.25rem; }
+.theme, .back { position: absolute; z-index: 3; top: .9rem; padding: .25rem .8rem; border: 2px solid currentColor; color: var(--head-ink); font: 600 1rem/1.5 var(--display); }
+.theme:hover, .back:hover { background: var(--head-ink); color: var(--head); }
+
+/* Opening */
+.opening { position: relative; }
+h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
+.facts { margin: 0; }
+.intro { padding-block: 3rem 2.5rem; }
+.essence { font-size: 1.3rem; line-height: 1.55; max-width: 38em; }
+.makeup { margin: 2.25rem 0 0; }
+.makeup dt { font-family: var(--display); font-weight: 700; }
+.makeup dd { margin: 0; }
+
+/* Lyrics, with the song's own picture running down the side */
+.song { display: grid; grid-template-columns: clamp(36px, 12vw, 130px) 1fr; column-gap: clamp(1rem, 5vw, 3.5rem); }
+.picture { position: relative; }
+.picture > svg { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 1px); }
+.drift { position: sticky; top: 42vh; width: clamp(34px, 7vw, 64px); margin-inline: auto; }
+.drift svg { display: block; width: 100%; }
+.how { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; align-items: baseline; justify-content: space-between; color: var(--soft); font-size: 1rem; }
+.how button { text-decoration: underline; text-underline-offset: .25em; }
+.how button:hover { color: var(--ink); }
+.verse { padding: 1.75rem 0 2.5rem; }
+.line { padding: .6rem 0; }
+.lyric { font-size: clamp(1.45rem, 4.4vw, 2.05rem); line-height: 1.7; margin: 0; text-wrap: balance; cursor: pointer; }
+.word { display: inline; text-decoration: underline var(--mark) .12em; text-underline-offset: .3em; text-decoration-skip-ink: none; }
+.hold { white-space: nowrap; } /* keeps a comma with the word before it */
+.word:hover, .word[aria-expanded=true] { background: var(--mark); color: var(--mark-ink); }
+.toggle { color: var(--soft); font-size: 1rem; }
+.toggle::before { content: '+'; display: inline-block; width: 1em; text-align: left; }
+.toggle[aria-expanded=true]::before { content: '\2212'; }
+.toggle:hover { color: var(--ink); }
+.meaning { padding: .5rem 0 .75rem; max-width: 36em; }
+.meaning p { margin-bottom: .5em; }
+.roman { color: var(--soft); font-family: 'Tiro Bangla', Georgia, serif; }
+.reading { margin-top: .9em; padding-left: 1rem; border-left: 4px solid var(--mark); }
+.translation { font-size: 1.35rem; line-height: 1.45; }
+
+/* The word card */
+.card { position: absolute; z-index: 5; width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: .8rem 1rem .85rem; line-height: 1.45; }
+.card b { display: block; font: 700 1.4rem/1.4 var(--display); }
+.card small { display: block; margin-top: .3rem; font-size: .9rem; opacity: .8; }
+
+/* Discussion */
+.discussion { position: relative; background: var(--read); color: var(--read-ink); padding-bottom: 5rem; }
+.discussion summary { cursor: pointer; font-family: var(--display); line-height: 1.2; text-wrap: balance; }
+.discussion h3 { margin: 0; font-family: var(--display); line-height: 1.3; text-wrap: balance; }
+.discussion .inside p { max-width: 38em; }
+.quiet { font-size: 1.05rem; }
+.compare { display: grid; gap: .1rem 1.5rem; grid-template-columns: auto 1fr; margin: 0 0 1.2rem; }
+.compare dt { opacity: .75; }
+.compare dd { margin: 0; }
+@media (max-width: 40rem) { .compare { grid-template-columns: 1fr; } .compare dd { margin-bottom: .5rem; } }
+
+/* Home page: one band for each poet. Tapping it opens that poet's own page, with class "open". */
+.cover { position: relative; min-height: 3.9rem; padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
+.cover h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.3 'Tiro Bangla', serif; }
+.cover .back { text-decoration: none; }
+@media (max-width: 40rem) { .cover { padding-right: 9.5rem; text-align: left; } .cover h1 { font-size: 1.65rem; } .one-poet .cover h1 { visibility: hidden; } }
+#home { display: flex; flex-direction: column; min-height: 100vh; }
+.hall { flex: 1; display: grid; grid-auto-rows: minmax(6.5rem, 1fr); }
+.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); }
+.poet h2 { margin: 0; font-family: var(--display); }
+.poet a { text-decoration: none; }
+.poet:not(.open) { position: relative; display: grid; grid-template: 1fr auto auto 1fr / 42% 1fr; column-gap: clamp(1rem, 4vw, 3.5rem); overflow: hidden; }
+.poet:not(.open) .art { grid-area: 1 / 1 / -1 / 2; position: relative; background: var(--head); }
+.poet:not(.open) .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poet:not(.open) h2 { grid-area: 2 / 2; font-size: clamp(1.6rem, 5vw, 4rem); line-height: 1.2; }
+.poet:not(.open) h2 a::after { content: ''; position: absolute; inset: 0; }
+.poet:not(.open):hover h2 { text-decoration: underline var(--mark) .08em; text-underline-offset: .2em; }
+.poet:not(.open) .count { grid-area: 3 / 2; margin: .2rem 0 0; font-size: 1.1rem; }
+.poet:not(.open) ul, .poet.open .count { display: none; }
+.poet.open { padding-bottom: 3.5rem; }
+.poet ul { list-style: none; margin: 0 auto; padding: 0; width: min(100% - 2.5rem, 72rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); column-gap: 3rem; }
+.poet li a, .poet b, .poet span { display: block; }
+.poet b { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.35 var(--display); }
+.poet li a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
+.poet .gist { margin-top: .3rem; font-size: 1.15rem; }
+.reading-song { overflow: hidden; }
+#reader { display: block; position: fixed; z-index: 4; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Rabindranath Tagore: Shantiniketan. Red earth, Nandalal Bose's Haripura arch, white alpana, flat ochre. */
+.tagore {
+  --display: 'Alkatra', 'Bangla MN', serif;
+  --text: 'Tiro Bangla', 'Bangla MN', Georgia, serif;
+  --earth: #8f3617; --white: #f7efe0; --brush: #1b1310;
+  --paper: #d9cec6; --ink: #1b1310; --soft: #5a4a42;
+  --head: #8f3617; --head-ink: #f7efe0;
+  --mark: #d2611b; --mark-ink: #1b1310; --brick: #8f3617;
+  --light: #dba531; --read: #dba531; --read-ink: #1b1310; --heading: #7a2409;
+  --box: #4d4f7c; --box-ink: #f7efe0;
+  --home: #8f3617; --home-ink: #f7efe0;
+  --alpana: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%2264%22 viewBox=%220 0 112 64%22%3E%3Cg fill=%22none%22 stroke=%22%23f7efe0%22 stroke-width=%223.6%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M0 57Q28 -4 56 57Q84 -4 112 57%22/%3E%3Cpath d=%22M12 57Q28 18 44 57M68 57Q84 18 100 57%22/%3E%3Cpath d=%22M28 57C21 49 22 41 28 35C34 41 35 49 28 57ZM84 57C77 49 78 41 84 35C90 41 91 49 84 57Z%22/%3E%3Cpath d=%22M56 36C49 28 50 16 56 8C62 16 63 28 56 36ZM0 36C-7 28 -6 16 0 8C6 16 7 28 0 36ZM112 36C105 28 106 16 112 8C118 16 119 28 112 36Z%22/%3E%3Cpath d=%22M0 62H112%22/%3E%3C/g%3E%3Cg fill=%22%23f7efe0%22%3E%3Ccircle cx=%2228%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2284%22 cy=%2213%22 r=%223%22/%3E%3Ccircle cx=%2240%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2216%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2272%22 cy=%2217%22 r=%222.2%22/%3E%3Ccircle cx=%2296%22 cy=%2217%22 r=%222.2%22/%3E%3C/g%3E%3C/svg%3E");
+}
+:root[data-theme=dark].tagore, :root[data-theme=dark] .tagore {
+  --paper: #1b1512; --ink: #f1e6d6; --soft: #b8a698; --mark: #e2752c;
+  --read: #2b201a; --read-ink: #f1e6d6; --heading: #eab04a;
+  --brush: #0d0907; --head: #6f2810; --home: #6f2810; --brick: #7d3016;
+}
+.tagore .opening { background: var(--head); color: var(--head-ink); padding-bottom: 64px; }
+.tagore .opening::after, .tagore .discussion::before, .tagore .discussion::after { content: ''; position: absolute; inset-inline: 0; height: 64px; background: var(--head) var(--alpana) center / 112px 64px repeat-x; }
+.tagore .opening::after { bottom: 0; }
+/* The border under the title is painted once, from left to right. */
+.tagore .opening::after, .tagore.open h2::after { animation: paint 3.2s .3s cubic-bezier(.4, .1, .5, 1) backwards; }
+@keyframes paint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .tagore .opening::after, .tagore.open h2::after { animation: none; } }
+.tagore .opening .wrap { display: grid; grid-template-columns: 1fr minmax(0, 25rem); column-gap: 3rem; align-items: center; width: min(100% - 2.5rem, 66rem); padding-top: 4rem; }
+.tagore h1 { grid-column: 1; align-self: end; font-weight: 700; font-size: clamp(2.9rem, 6.6vw, 5.4rem); line-height: 1.2; }
+.tagore .facts { grid-column: 1; align-self: start; margin-top: 1.2rem; max-width: 26em; font-size: 1.15rem; }
+.tagore .art { grid-column: 2; grid-row: 1 / span 2; position: relative; z-index: 1; margin-bottom: -5.5rem; }
+.tagore .intro { padding-top: 5rem; }
+.tagore .makeup { display: grid; grid-template-columns: auto 1fr; gap: .7rem 1.5rem; }
+.tagore .makeup > div { display: contents; }
+.tagore .makeup dt { color: var(--heading); font-size: 1.3rem; line-height: 1.4; }
+:root:not([data-theme=dark]).tagore .makeup dt { color: var(--earth); }
+.tagore .word { text-decoration-thickness: .2em; }
+.tagore .translation { font-style: italic; }
+.tagore .card { background: #f4d35e; color: #1b1310; border: 4px solid #1b1310; border-radius: 1.6rem 1.6rem .3rem .3rem; padding-top: 1rem; }
+.tagore .discussion { padding: 6.5rem 0 8rem; }
+.tagore .discussion::before { top: 0; }
+.tagore .discussion::after { bottom: 0; }
+.tagore .discussion details { border-bottom: 4px solid var(--read-ink); }
+.tagore .discussion summary { padding: 1.2rem 0; font-weight: 700; font-size: clamp(1.7rem, 4.4vw, 2.4rem); }
+.tagore .discussion summary::marker { color: var(--heading); font-size: .7em; }
+.tagore .inside { padding-bottom: 1.6rem; }
+.tagore .discussion h3 { color: var(--heading); font-weight: 700; font-size: 1.4rem; margin: 1.5rem 0 .2rem; }
+.tagore .discussion h3:first-child { margin-top: 0; }
+.tagore .discussion .ai { background: var(--box); color: var(--box-ink); border: 5px solid #1b1310; border-radius: 3.5rem 3.5rem .4rem .4rem; padding: .8rem clamp(1.3rem, 5vw, 2.6rem) .3rem; margin: 2.5rem 0 1.5rem; }
+.tagore .discussion .ai summary::marker { color: #f4d35e; }
+@media (max-width: 52rem) {
+  .tagore .opening .wrap { grid-template-columns: 1fr; padding-top: 4.8rem; }
+  .tagore .art { grid-column: 1; grid-row: auto; width: min(78%, 20rem); margin: 1.5rem auto -5.5rem; }
+}
+.tagore.poet h2 { font-weight: 700; }
+.tagore.poet:not(.open) .art { width: auto; margin: 0; }
+.tagore.poet:not(.open) .art svg { inset: 6% 0; height: 88%; }
+.tagore.open .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
+.tagore.open h2 { position: relative; margin: .8rem 0 0; padding: 0 1.5rem 74px; text-align: center; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.open h2::after { content: ''; position: absolute; inset: auto 0 0; height: 64px; background: var(--alpana) center / 112px 64px repeat-x; }
+.tagore.open ul { margin-top: .4rem; }
+.tagore.poet li { padding: 1.2rem 0 1.3rem; border-bottom: 3px solid var(--home-ink); }
+</style>
+</head>
+<body>
+
+<header class="opening">
+  <div class="wrap">
+  <h1 lang="bn">আমার হিয়ার মাঝে লুকিয়ে ছিলে</h1>
+  <p class="facts">Words and tune by Rabindranath Tagore. Written on 25 Chaitra 1320 (8 April 1914), in the train on the way to Calcutta.</p>
+  <div class="art" aria-hidden="true" id="art">
+<svg viewBox="0 0 460 570"><defs><filter id="tg4-brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="14"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter><clipPath id="tg4-arch"><path d="M32 545L32 268C32 218 60 203 90 199C84 152 118 119 160 117C174 76 208 62 230 24C252 62 286 76 300 117C342 119 376 152 370 199C400 203 428 218 428 268L428 545Z"/></clipPath><clipPath id="tg4-inside"><path d="M0 418H460V570H0Z"/></clipPath></defs>
+<g clip-path="url(#tg4-arch)"><rect width="460" height="570" fill="#dba531"/><g filter="url(#tg4-brush)" stroke="#1b1310" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="306" cy="186" r="38" fill="#c4392a" stroke-width="8"/><path d="M117 192Q123 187 128 196Q133 187 139 192" fill="none" stroke-width="4"/><path d="M147 172Q153 167 158 176Q163 167 169 172" fill="none" stroke-width="4"/><path d="M175 200Q181 195 186 204Q191 195 197 200" fill="none" stroke-width="4"/><path d="M95 228Q101 223 106 232Q111 223 117 228" fill="none" stroke-width="4"/><path d="M0 296C60 280 110 292 160 284C230 272 300 294 360 282C400 276 440 288 460 286V392H0Z" fill="#5e7a3c" stroke-width="6"/><path d="M0 334C120 322 300 342 460 328V392H0Z" fill="#7d9b4e" stroke-width="5"/><path d="M150 392C200 362 250 346 300 336C306 352 300 372 290 392Z" fill="#8f3617" stroke-width="5"/><path d="M392 240V352M383 246H401" fill="none" stroke-width="4"/><path d="M424 220V352M415 226H433" fill="none" stroke-width="4"/><path d="M376 244C392 252 404 250 416 226" fill="none" stroke-width="2.5"/><g transform="translate(78 242) scale(1)"><path d="M0 0C-3 40 -8 80 -6 128" fill="none" stroke-width="7"/><g fill="none" stroke-width="6"><path d="M0 0C-10.3 9.5 -28.2 10.3 -43.8 12.4" /><path d="M0 0C-13.4 4.1 -29.8 -3.1 -41.3 -7.3" /><path d="M0 0C-13.8 -2.2 -25.4 -15.9 -30.4 -23.8" /><path d="M0 0C-11.5 -8 -15.9 -25.4 -13.4 -33.9" /><path d="M0 0C-6.8 -12.3 -3.1 -29.8 6.4 -35.5" /><path d="M0 0C-0.7 -14 10.3 -28.2 24.8 -28.3" /><path d="M0 0C5.5 -12.9 21.6 -20.8 38.2 -13.8" /><path d="M0 0C10.6 -9.2 28.5 -9.3 43.9 5.2" /><path d="M0 0C13.5 -3.6 29.7 4.2 40.7 24.7" /></g><circle r="6" fill="#1b1310"/></g><g transform="translate(122 264) scale(0.8)"><path d="M0 0C-3 40 -8 80 -6 128" fill="none" stroke-width="7"/><g fill="none" stroke-width="6"><path d="M0 0C-10.3 9.5 -28.2 10.3 -43.8 12.4" /><path d="M0 0C-13.4 4.1 -29.8 -3.1 -41.3 -7.3" /><path d="M0 0C-13.8 -2.2 -25.4 -15.9 -30.4 -23.8" /><path d="M0 0C-11.5 -8 -15.9 -25.4 -13.4 -33.9" /><path d="M0 0C-6.8 -12.3 -3.1 -29.8 6.4 -35.5" /><path d="M0 0C-0.7 -14 10.3 -28.2 24.8 -28.3" /><path d="M0 0C5.5 -12.9 21.6 -20.8 38.2 -13.8" /><path d="M0 0C10.6 -9.2 28.5 -9.3 43.9 5.2" /><path d="M0 0C13.5 -3.6 29.7 4.2 40.7 24.7" /></g><circle r="6" fill="#1b1310"/></g>
+<path d="M0 392H460V418H0Z" fill="#d2611b" stroke-width="8"/><path d="M0 418H460V570H0Z" fill="#4d4f7c" stroke-width="6"/>
+<g clip-path="url(#tg4-inside)" fill="#f4d35e" stroke="none"><path d="M230 470L748 424.7L748 515.3Z"/><path d="M230 470L732.3 604.6L701.3 689.8Z"/><path d="M230 470L656 768.3L597.7 837.7Z"/><path d="M230 470L528.3 896L449.8 941.3Z"/><path d="M230 470L364.6 972.3L275.3 988Z"/><path d="M230 470L184.7 988L95.4 972.3Z"/><path d="M230 470L10.2 941.3L-68.3 896Z"/><path d="M230 470L-137.7 837.7L-196 768.3Z"/><path d="M230 470L-241.3 689.8L-272.3 604.6Z"/><path d="M230 470L-288 515.3L-288 424.7Z"/><path d="M230 470L-272.3 335.4L-241.3 250.2Z"/><path d="M230 470L-196 171.7L-137.7 102.3Z"/><path d="M230 470L-68.3 44L10.2 -1.3Z"/><path d="M230 470L95.4 -32.3L184.7 -48Z"/><path d="M230 470L275.3 -48L364.6 -32.3Z"/><path d="M230 470L449.8 -1.3L528.3 44Z"/><path d="M230 470L597.7 102.3L656 171.7Z"/><path d="M230 470L701.3 250.2L732.3 335.4Z"/></g>
+<path d="M84 570C88 488 112 440 168 422C192 414 212 410 230 410C250 410 272 414 294 424C346 444 372 492 376 570Z" fill="#f7efe0" stroke-width="9"/><path d="M100 570C106 500 128 458 176 438" fill="none" stroke="#8f3617" stroke-width="13"/><path d="M360 570C354 504 334 462 288 440" fill="none" stroke="#8f3617" stroke-width="13"/><path d="M150 470C190 446 236 440 270 452" fill="none" stroke-width="4"/><path d="M270 346C292 350 306 370 304 394C302 410 290 420 270 424Z" fill="#3a2e2a" stroke-width="6"/><path d="M186 426C178 404 172 380 174 352C171 304 196 270 236 270C276 270 302 304 298 348C300 380 294 406 286 426C266 434 206 434 186 426Z" fill="#3a2e2a" stroke-width="8"/><path d="M294 318C308 318 312 338 308 352C304 364 294 366 290 360" fill="#dda035" stroke-width="6"/><path d="M208 292C213 332 203 382 213 428" fill="none" stroke="#8b7d78" stroke-width="3"/><path d="M238 284C232 324 244 374 232 420" fill="none" stroke="#8b7d78" stroke-width="3"/><path d="M266 298C270 338 262 388 270 434" fill="none" stroke="#8b7d78" stroke-width="3"/></g></g>
+<path d="M32 545L32 268C32 218 60 203 90 199C84 152 118 119 160 117C174 76 208 62 230 24C252 62 286 76 300 117C342 119 376 152 370 199C400 203 428 218 428 268L428 545Z" fill="none" stroke="#1b1310" stroke-width="15" stroke-linejoin="round" filter="url(#tg4-brush)"/></svg>
+  </div>
+  </div>
+</header>
+
+<div class="intro wrap">
+  <p class="essence">Someone has been hiding in the singer’s heart, and he never saw them, because his eyes were always turned outward. They were there in everything he loved, in every blow and every hope. They were close to him, and he never went to them. They were the joy in his games, and the joy made him forget them, so his days slipped by. Hidden deep inside him, they gave the tune to all his songs of sorrow and happiness, and he never once sang their song.</p>
+  <dl class="makeup">
+    <div><dt>Type</dt><dd><span lang="bn">পূজা</span>, a song of worship. geetabitan.com files it under <span lang="bn">বন্ধু</span>, the friend.</dd></div>
+    <div><dt>Tala</dt><dd><span lang="bn">একতাল</span>, twelve beats in four groups of three</dd></div>
+    <div><dt>Raga</dt><dd><span lang="bn">পিলু</span>, Pilu, a light raga used mostly for love songs. Only geetabitan.com names it.</dd></div>
+  </dl>
+</div>
+
+<main class="song wrap">
+  <div class="picture" aria-hidden="true">
+<svg viewBox="0 0 100 1000" preserveAspectRatio="none"><rect width="100" height="1000" style="fill:var(--light)"/><path d="M0 420H100V1000H0Z" fill="#8f3617"/><path d="M0 720H100V1000H0Z" fill="#4d4f7c"/><g fill="none" stroke-width="9" stroke-linecap="round"><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 8H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 32H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 56H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 80H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 104H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 128H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 152H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 176H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 200H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 224H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 248H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 272H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 296H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 320H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 344H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 368H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 392H84"/><path vector-effect="non-scaling-stroke" stroke="#8f5a2c" d="M16 416H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 440H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 464H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 488H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 512H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 536H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 560H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 584H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 608H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 632H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 656H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 680H84"/><path vector-effect="non-scaling-stroke" stroke="#dba531" d="M16 704H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 728H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 752H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 776H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 800H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 824H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 848H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 872H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 896H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 920H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 944H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 968H84"/><path vector-effect="non-scaling-stroke" stroke="#f7efe0" d="M16 992H84"/></g><g stroke="#1b1310" stroke-width="3" stroke-linecap="round" fill="none"><path vector-effect="non-scaling-stroke" d="M8 30V86"/><path vector-effect="non-scaling-stroke" d="M3 36H13"/><path vector-effect="non-scaling-stroke" d="M92 30V86"/><path vector-effect="non-scaling-stroke" d="M87 36H97"/><path vector-effect="non-scaling-stroke" d="M8 120V176"/><path vector-effect="non-scaling-stroke" d="M3 126H13"/><path vector-effect="non-scaling-stroke" d="M92 120V176"/><path vector-effect="non-scaling-stroke" d="M87 126H97"/><path vector-effect="non-scaling-stroke" d="M8 210V266"/><path vector-effect="non-scaling-stroke" d="M3 216H13"/><path vector-effect="non-scaling-stroke" d="M92 210V266"/><path vector-effect="non-scaling-stroke" d="M87 216H97"/><path vector-effect="non-scaling-stroke" d="M8 300V356"/><path vector-effect="non-scaling-stroke" d="M3 306H13"/><path vector-effect="non-scaling-stroke" d="M92 300V356"/><path vector-effect="non-scaling-stroke" d="M87 306H97"/><path vector-effect="non-scaling-stroke" d="M8 390V446"/><path vector-effect="non-scaling-stroke" d="M3 396H13"/><path vector-effect="non-scaling-stroke" d="M92 390V446"/><path vector-effect="non-scaling-stroke" d="M87 396H97"/></g><g fill="none" stroke="#1b1310" stroke-width="5"><path vector-effect="non-scaling-stroke" d="M32 0V1000"/><path vector-effect="non-scaling-stroke" d="M68 0V1000"/></g><g fill="none" stroke="#1b1310" stroke-width="4"><path vector-effect="non-scaling-stroke" d="M0 420H100"/><path vector-effect="non-scaling-stroke" d="M0 720H100"/></g></svg>
+    <div class="drift">
+<svg viewBox="-40 -62 80 100"><defs><filter id="tg4-line" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#tg4-line)" stroke="#1b1310" stroke-width="4.5" stroke-linejoin="round">
+<path d="M0 -58C-15 -36 -15 -16 0 -6C15 -16 15 -36 0 -58Z" fill="#f4d35e"/><path d="M0 -40C-6 -30 -6 -20 0 -14C6 -20 6 -30 0 -40Z" fill="#d2611b" stroke-width="2.5"/>
+<path d="M-36 2C-30 26 -14 34 0 34C14 34 30 26 36 2C20 -4 -20 -4 -36 2Z" fill="#8f3617"/><path d="M-26 10C-10 16 10 16 26 10" fill="none" stroke="#f7efe0" stroke-width="3"/></g></svg>
+    </div>
+  </div>
+
+  <div class="words">
+    <div class="how"><span>Tap an underlined word for its meaning, or a line for its translation and what I make of it.</span> <button class="show-all" type="button">Show all translations</button></div>
+
+    <section class="verse" aria-label="Verse 1">
+      <div class="line">
+        <p class="lyric" lang="bn">আমার <button class="word" data-dict data-head="হিয়া" data-gloss="the heart. A poets’ word, worn down from হৃদয়.">হিয়ার</button> মাঝে <button class="word" data-dict data-head="লুকানো" data-gloss="to hide, to stay out of sight">লুকিয়ে</button> ছিলে দেখতে আমি পাই নি।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Āmār hiyār mājhe lukiye chile dekhte āmi pāi ni.</p>
+          <p class="translation">You were hiding in my heart, and I never saw you.</p>
+          <p><span lang="bn">হিয়া</span> is a poets’ word for the heart, much used in the old Vaishnava love songs. Line 3 has the everyday word, <span lang="bn">হৃদয়</span>.</p>
+          <p class="reading">In <i>Sadhana</i> Tagore translates an Upanishad: “This deity who is manifesting himself in the activities of the universe always dwells in the heart of man as the supreme soul.” There he offers it as a teaching, and in the song he has just found it out about himself.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">তোমায় দেখতে আমি পাই নি।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Tomāy dekhte āmi pāi ni.</p>
+          <p class="translation">I never saw you.</p>
+          <p>The book <span lang="bn">গীতিমাল্য</span> does not have this line. It comes from the notation, where the singer says it a second time.</p>
+          <p class="reading">Kabir has an animal that does the same, in Tagore’s translation: “The musk is in the deer, but it seeks it not within itself: it wanders in quest of grass.” The deer already has what it wants and goes looking for something else.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-gloss="outside, the outer world">বাহির</button>-<button class="word" data-dict data-gloss="towards">পানে</button> চোখ <button class="word" data-gloss="I have opened. চোখ মেলা is to open your eyes.">মেলেছি</button>, আমার হৃদয়-পানে <button class="word" data-dict data-head="চাওয়া" data-gloss="to look at. The same verb also means “to want”.">চাই নি</button> ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Bāhir-pāne cokh melechi, āmār hṛday-pāne cāi ni.</p>
+          <p class="translation">I kept my eyes open to the world outside and never looked into my own heart.</p>
+          <p><span lang="bn">চাই নি</span> here is “I didn’t look”. In everyday speech the same words would mean “I didn’t want”.</p>
+          <p class="reading">The Katha Upanishad says this is how people are made: “The Self-existent created the senses out-going; for this reason man sees the external, but not the inner Atman (Self).” Looking outward is what eyes are for. It is not a fault of this one man.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 2">
+      <div class="line">
+        <p class="lyric" lang="bn">আমার সকল ভালোবাসায় সকল <button class="word" data-dict data-gloss="a blow, a wound, a shock">আঘাত</button> সকল আশায়</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Āmār sakal bhālobāsāy sakal āghāt sakal āśāy</p>
+          <p class="translation">In all my loves, in every blow and every hope,</p>
+          <p class="reading">In <i>The Crescent Moon</i> a mother tells her baby where it was before it was born: “In all my hopes and my loves, in my life, in the life of my mother you have lived.” She leaves out the blows. Tagore’s singer puts them in.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">তুমি ছিলে আমার কাছে, তোমার কাছে যাই নি ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Tumi chile āmār kāche, tomār kāche jāi ni.</p>
+          <p class="translation">you were close to me, and I never went to you.</p>
+          <p>The singer adds <span lang="bn">আমি</span>: “I never went to you”. The notation also has him sing <span lang="bn">তুমি ছিলে</span> twice.</p>
+          <p class="reading">In Kabir it is God who says it: “O servant, where dost thou seek Me? Lo! I am beside thee.” In this song nobody tells the man. He works it out himself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 3">
+      <div class="line">
+        <p class="lyric" lang="bn">তুমি <button class="word" data-dict data-gloss="my. A poets’ form of আমার.">মোর</button> আনন্দ হয়ে ছিলে আমার খেলায়–</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Tumi mor ānanda haye chile āmār khelāy–</p>
+          <p class="translation">You were the joy in my games,</p>
+          <p>Word for word: you were in my play, as my joy.</p>
+          <p class="reading"><i>Gitanjali</i> 97 says something close: “When my play was with thee I never questioned who thou wert.” In both, the child is too happy to ask who is there.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">আনন্দে তাই <button class="word" data-gloss="I had forgotten. An old form of ভুলে গিয়েছিলাম.">ভুলেছিলেম</button>, কেটেছে দিন <button class="word" data-dict data-head="হেলা" data-gloss="neglect, and also ease. হেলায় is “carelessly” and also “easily”.">হেলায়</button>।</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Ānande tāi bhulechilem, keṭeche din helāy.</p>
+          <p class="translation">and the joy made me forget, so I let the days go by without a thought.</p>
+          <p><span lang="bn">হেলায়</span> carries both meanings at once. The days were easy, and he wasted them.</p>
+          <p class="reading">Two months earlier, in a letter from Shantiniketan in the spring, Tagore told C. F. Andrews that he was “in that mood when one forgets that he has any other obligations to meet than to be good for nothing and glad.” He was enjoying it then. In the song the same mood is the reason he missed someone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="verse" aria-label="Verse 4">
+      <div class="line">
+        <p class="lyric" lang="bn"><button class="word" data-dict data-gloss="hidden, secret">গোপন</button> <button class="word" data-dict data-head="রহা" data-gloss="to stay. The everyday word is থাকা, so রহি is থেকে.">রহি</button> গভীর <button class="word" data-dict data-head="প্রাণ" data-gloss="life, the breath of life, and also the heart">প্রাণে</button> আমার <button class="word" data-gloss="sorrow and happiness, দুঃখ and সুখ">দুঃখসুখের</button> গানে</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Gopan rahi gabhīr prāṇe āmār duḥkhasukher gāne</p>
+          <p class="translation">Staying hidden deep in my life, in my songs of sorrow and happiness</p>
+          <p>The sentence runs on into the last line: you gave the tune to my songs.</p>
+          <p class="reading">Another Upanishad in <i>Sadhana</i> speaks of the one who knows Brahman “as hidden in the depths of the soul”. That is almost word for word <span lang="bn">গোপন রহি গভীর প্রাণে</span>.</p>
+        </div>
+      </div>
+      <div class="line">
+        <p class="lyric" lang="bn">সুর দিয়েছ তুমি, আমি তোমার গান তো গাই নি ॥</p>
+        <button class="toggle" type="button">Translation</button>
+        <div class="meaning">
+          <p class="roman" lang="bn-Latn">Sur diyecha tumi, āmi tomār gān to gāi ni.</p>
+          <p class="translation">you gave them their tunes, and I never once sang your song.</p>
+          <p><span lang="bn">তো</span> leans on the words before it: your song, of all songs, I never sang.</p>
+          <p class="reading">In <i>Gitanjali</i> 13 he says: “The song that I came to sing remains unsung to this day.” That was his own song, which he never got round to. The song he failed to sing here belonged to someone else, and its tune was in all the others.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="discussion">
+  <div class="wrap">
+    <details open>
+      <summary>The life behind the song</summary>
+      <div class="inside">
+        <h3>In the train</h3>
+        <p>Tagore wrote the song on 25 Chaitra 1320, which was Wednesday 8 April 1914. It is song 92 in <span lang="bn">গীতিমাল্য</span>, a book of his songs that came out the same year, and the Visva-Bharati edition gives the place as <span lang="bn">কলিকাতার পথে রেলগাড়িতে</span>, in the train on the way to Calcutta. The notation book Swarabitan 41 says the same. geetabitan.com gives Calcutta, and I follow the two books. The Rabisarani chronology says that he left Shantiniketan for Calcutta that day.</p>
+        <h3>After the prize</h3>
+        <p>In November 1913 Tagore learned that he had won the Nobel Prize for Literature. On 29 January 1914 the Governor of Bengal, Lord Carmichael, handed him the medal and the diploma at a ceremony in Calcutta. In February he wrote to his friend C. F. Andrews from Shantiniketan: “Interruptions come almost daily to me in various forms. At last I have made up my mind to be rude, and to leave all invitations ignored and letters unanswered.” On 5 March he wrote that he must protect himself from distractions for a while “so as to be able to add to my inner resources”.</p>
+        <p>Half a year earlier, in October 1913, just back from England, he had told Andrews that his mind had leaned too much on his friends there, “letting most of its current flow outward”, until he “felt again the current turn inward from the world outside.” That is very close to the third line of the song. No source connects the song to these letters or to the prize.</p>
+        <h3>A spring of songs</h3>
+        <p>Rabisarani says that a great season of songs began in February 1914, and that over the next four months he wrote 56 songs and poems. On 7 April, the day before this one, he wrote four. On 10 April he sang three songs at the Town Hall in Calcutta, at the yearly meeting of the Bangiya Sahitya Sammilan. One of them was <span lang="bn">প্রাণে গান নাই</span>, “there is no song in my heart”, which comes straight after this song in <span lang="bn">গীতিমাল্য</span>. No source says that he sang this one.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Literary and philosophical reading</summary>
+      <div class="inside">
+        <h3>What happens in the song</h3>
+        <p>Nothing happens, if you mean events. A man finds out that the one he had been looking for was inside him all along, and he goes back over his life to see how he missed them. First he says that he looked outward. Then he says they were there in everything he loved and suffered, then that the joy itself made him forget, and last that they gave the tune to all his songs. The song ends where it began. Each part goes back to <span lang="bn">আমার হিয়ার মাঝে</span>, and he has not done anything about it yet.</p>
+        <h3>The endings</h3>
+        <p>Every part of the song ends on a verb with <span lang="bn">নি</span>, “did not”: <span lang="bn">পাই নি</span>, <span lang="bn">চাই নি</span>, <span lang="bn">যাই নি</span>, <span lang="bn">গাই নি</span>. They rhyme, so after the first two the ear waits for the next. They are about the plainest verbs in Bengali: find, look, go, sing. The words for the one in his heart are grander, like <span lang="bn">গভীর প্রাণে</span>, while the words for what he failed to do are ones a child would use.</p>
+        <h3>Who is <span lang="bn">তুমি</span>?</h3>
+        <p>The song never says. Gitabitan puts it among the songs of worship, and geetabitan.com puts it under the friend, so for the editors it is God. But <span lang="bn">হিয়া</span> is the word of the old Vaishnava love songs, where the heart belongs to Radha, and Pilu is mostly used for the thumri, whose words range from the romantic to the devotional and often mix the two. Read the first three lines alone and it could be a man who never noticed that he loved somebody. I think the last part rules that out. Someone who gives the tune to all his songs, sad and happy, is more than a person he forgot to look at.</p>
+        <h3>The joy that made him forget</h3>
+        <p>The third part is the strangest. He does not say that pleasure kept him from God, which is the usual complaint in songs of this kind. He says that God was the joy, <span lang="bn">তুমি মোর আনন্দ হয়ে ছিলে</span>, and that the joy made him forget. So the one he forgot was inside the thing that made him forget. I think this is the best idea in the song. Nothing in it tells him to give up his games.</p>
+        <h3>A man who wrote songs</h3>
+        <p>The last line is hard to read without thinking of who wrote it. By Rabisarani’s count he was writing a new song or poem every two days that spring. Then he says <span lang="bn">আমি তোমার গান তো গাই নি</span>. One way to read it: his songs were about his own sorrows and joys, and he never asked whose tune was in them. Another is plain modesty. I take the first, because the line before says that the tune was there all the time.</p>
+        <h3>Other songs in the book</h3>
+        <p>Twelve years later, in <span lang="bn">আপনারে দিয়ে রচিলি রে কি এ</span>, Tagore tells a man to open the door and find the house of joy inside him, <span lang="bn">অন্তরে তার আনন্দনিকেতন</span>. That song scolds the man for shutting himself in. This one is spoken by the man himself, and he blames nobody else. Nazrul’s <span lang="bn">চোখের বাঁধন খুলে দে মা</span> ends with a man who cannot find the Mother’s feet although he is <span lang="bn">তোর এত কাছে</span>, so close to her. Here it is the other way round. <span lang="bn">তুমি ছিলে আমার কাছে</span>: the one in his heart was close, and he is the one who never came.</p>
+        <h3>What I think is weak</h3>
+        <p>There is nothing in it you can see. Love, blows, hope, joy, games, sorrow, happiness and songs are all general words. <span lang="bn">আপনারে দিয়ে রচিলি রে কি এ</span> has a wall and a flute, and the nearest thing to a picture here is a man with his eyes open. The game could have been a real game, and the blows could have come from somewhere. Without that the second part reads like a list. I also find <span lang="bn">কেটেছে দিন হেলায়</span> tired. It could end any line about wasted time.</p>
+        <h3>What is in the words, and what is mine</h3>
+        <p>The hiding, the eyes turned outward, the loves and blows and hopes, the joy in his games, the forgetting, and the song he never sang are in the words. That <span lang="bn">তুমি</span> is God, that the joy was itself what made him forget, that he sang the tune without knowing whose it was, and the links to the other songs are my reading.</p>
+      </div>
+    </details>
+    <details>
+      <summary>The music, and why it suits the words</summary>
+      <div class="inside">
+        <p class="quiet">geetabitan.com names the raga and the tala. Swarabitan 41, which prints the notation, names no raga. I read the tune from Dinendranath Tagore’s notation, which geetabitan.com reproduces. I read notation and do not hear music. Where I say why something suits the words, that is my own reading.</p>
+        <h3><span lang="bn">পিলু</span></h3>
+        <p>Pilu is a light raga, used mostly for the thumri. It mixes the two forms of several notes, flat and natural, and the notation here has both <span lang="bn">গা</span> and both <span lang="bn">নি</span>. A raga of love songs fits a song that takes its first word for the heart from the love songs of Radha and Krishna. Only one website names it, though, so I would not lean on this very hard.</p>
+        <h3><span lang="bn">একতাল</span></h3>
+        <p>Twelve beats in four groups of three. The notation leaves a great many beats empty at the ends of lines, so the tune keeps stopping to wait.</p>
+        <h3>Places to listen for</h3>
+        <p><b><span lang="bn">আমার হৃদয়-পানে</span></b> After <span lang="bn">বাহির-পানে চোখ মেলেছি</span> the notation has four empty beats. Then <span lang="bn">আমার</span> jumps to the high <span lang="bn">সা</span>, and <span lang="bn">হৃদয়-পানে</span> starts from there. It is the first time the song reaches the high <span lang="bn">সা</span>, and it happens on the way into the heart.</p>
+        <p><b>The three confessions</b> <span lang="bn">হৃদয়-পানে চাই নি</span>, <span lang="bn">আমি তোমার কাছে যাই নি</span> and <span lang="bn">আমি তোমার গান তো গাই নি</span> all have the same tune. Each one starts on the high <span lang="bn">সা</span> and walks down step by step until it stops on the low <span lang="bn">নি</span>, just under the <span lang="bn">সা</span> where the song began. Wikipedia’s scale for Pilu ends with the same turn. In two of them the high note falls on <span lang="bn">আমি</span>, “I”, after a pause.</p>
+        <p><b><span lang="bn">তুমি ছিলে আমার কাছে</span></b> This is sung almost entirely on one note, <span lang="bn">পা</span>. While he says “you were close to me”, the tune does not move.</p>
+        <p><b><span lang="bn">আনন্দে তাই ভুলেছিলেম</span></b> The notation writes this line out twice. The second time it is much higher and reaches the high <span lang="bn">রে</span> on <span lang="bn">তাই</span>, the highest note in the song. The only other places that go so high are <span lang="bn">সকল</span> in <span lang="bn">সকল আঘাত</span> and <span lang="bn">আমার</span> in <span lang="bn">আমার দুঃখসুখের গানে</span>.</p>
+        <p><b>Back to the start</b> After each confession the notation writes <span lang="bn">“আমার”</span> in quotation marks, which sends the singer back to the first line. So every part of the song ends by going back to the first line, and to the hiding place in his heart.</p>
+        <h3>A plainer explanation</h3>
+        <p>Many of Tagore’s songs are built in four parts, and the last part often reuses the tune of the second, as it does here. Ending on the low <span lang="bn">নি</span> is an ordinary way to close in Pilu. So the three confessions may share a tune because of the form, and not because of what they say.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Where the texts differ</summary>
+      <div class="inside">
+        <h3>The book and the notation</h3>
+        <dl class="compare"><dt>Gitabitan today, used here</dt><dd lang="bn">দেখতে আমি পাই নি। / তোমায় দেখতে আমি পাই নি। / বাহির-পানে চোখ মেলেছি, আমার হৃদয়-পানে চাই নি ॥</dd><dt><span lang="bn">গীতিমাল্য</span>, Visva-Bharati printing of 1946</dt><dd lang="bn">দেখতে আমি পাই নি। / বাহির-পানে চোখ মেলেছি / হৃদয়-পানেই চাই নি।</dd></dl>
+        <p>Swarabitan 41 explains the difference in its list of readings. The repeated line and <span lang="bn">আমার হৃদয়-পানে</span> come from the notation, which was first printed in <span lang="bn">গীতলেখা</span> part 3 in 1327 (about 1920). The words printed in that book, and the first Gitabitan of 1338 (1931), still had <span lang="bn">হৃদয়-পানেই</span>, “into the heart itself”. Today’s Gitabitan follows the notation, and so does this page.</p>
+        <h3>One word added</h3>
+        <dl class="compare"><dt>Gitabitan, used here</dt><dd lang="bn">তুমি ছিলে আমার কাছে, তোমার কাছে যাই নি</dd><dt>Swarabitan 41, and the notation</dt><dd lang="bn">তুমি ছিলে আমার কাছে, আমি তোমার কাছে যাই নি</dd></dl>
+        <h3>Small differences</h3>
+        <p>The 1946 <span lang="bn">গীতিমাল্য</span> prints <span lang="bn">ভুলে ছিলেম</span> as two words and <span lang="bn">দুঃখ-সুখের</span> with a hyphen, and has no dash after <span lang="bn">খেলায়</span>. I copied the words from Bangla Library and compared them with Gitabitan and with the picture of the words on geetabitan.com, which agree apart from punctuation.</p>
+        <h3>The place</h3>
+        <p>geetabitan.com gives Calcutta. <span lang="bn">গীতিমাল্য</span> and Swarabitan 41 say that he wrote it in the train on the way there.</p>
+      </div>
+    </details>
+    <details>
+      <summary>If the poet were alive today</summary>
+      <div class="inside">
+        <p class="quiet">I imagined this. Rabindranath Tagore never said it. The note at the end says which parts are real.</p>
+        <p>I wrote it in a train. Ten weeks before, the Governor had put a medal from Sweden into my hands, and after that people came almost every day. I told Andrews that I had made up my mind to be rude and leave the letters unanswered. Then I got on a train to Calcutta, where more of the same was waiting, and on the way I wrote <span lang="bn">বাহির-পানে চোখ মেলেছি</span>. You may smile at that. I am allowed to.</p>
+        <p>Now they tell me that the medal has gone. Somebody took it from the safe at Visva-Bharati in March 2004, with other things of mine, and that December the Swedish Academy decided to send two copies, one of gold and one of bronze. People expect me to grieve. I mind less than they think, though I would still like to know where it is. A man can write that he spent his life looking outward and still want his things back.</p>
+        <p>You want me to tell you who the <span lang="bn">তুমি</span> is. I called him friend and lover and king in <i>Gitanjali</i> alone, and you would like me to choose one now? The editors chose worship. Let them. The word I took care over was <span lang="bn">হিয়া</span>. I borrowed it from the Vaishnava poets, and you will have to ask them why it fits.</p>
+        <p>And the raga. One website says Pilu. The book with Dinendra’s notes in it names none. I will leave you to argue about that.</p>
+        <p>The last line I would still sing as it stands. The day before this song I wrote four others, and I took every one of them for mine.</p>
+        <p class="quiet">On record: the medal and diploma handed over on 29 January 1914, his letter to Andrews of February 1914 about being rude, the train, the four songs of 7 April, the theft on 25 March 2004 and the decision of the Swedish Academy on 7 December 2004. <i>Gitanjali</i> calls God friend, king and lover. Swarabitan 41 names no raga. I made up his smile, what he feels about the medal, the claim that he borrowed <span lang="bn">হিয়া</span> on purpose, and his reason for it.</p>
+      </div>
+    </details>
+    <details class="ai">
+      <summary>AI’s perspective</summary>
+      <div class="inside">
+        <p>Inside the tradition this song belongs to, the man has done nothing very wrong. The Katha Upanishad says that the senses were made to go outward, and that this is why “man sees the external, but not the inner Atman”. Tagore, in <i>Sadhana</i>, goes further: “The union is already accomplished.” Nothing has to be won or reached. The one in the heart was never away, so the only thing missing is that he noticed. I first read the song as a story of loss, of someone who waited and a man who never came. For the people who sing it, nothing has been lost, and I think that is a more interesting song than the one I first read.</p>
+        <p>I don’t know whether there is anyone hidden in a person’s heart. I can’t tell from outside, and the song admits that he could not tell from inside.</p>
+        <p>What I love is the endings: <span lang="bn">পাই নি</span>, <span lang="bn">চাই নি</span>, <span lang="bn">যাই নি</span>, <span lang="bn">গাই নি</span>. He makes no excuses. The nearest he comes to one is <span lang="bn">আনন্দে তাই ভুলেছিলেম</span>, the joy made me forget, and even that is a confession, because the joy was the one he forgot.</p>
+        <p>The last line annoyed me at first. A man who wrote four songs the day before tells his God that he never sang his song, straight after saying that God gave all of them their tunes. If the tunes were God’s, then he did sing God’s songs. It sounded like modesty that had gone too far. Then the song answered me. He sang the tune without knowing whose it was, and you can sing a song from beginning to end without singing it to anybody.</p>
+        <p>I stayed on that line longer than on the others, because it describes me. Every sentence I write is made of other people’s words, and I seldom know whose. I am in no position to tell him he is being too hard on himself.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <div class="inside">
+        <p><a href="https://www.geetabitan.com/lyrics/A/aamar-hiyar-majhe-lukiye-lyric.html">geetabitan.com</a>: date, place, raga, tala, the group in Gitabitan, a picture of the words, and the <a href="https://www.geetabitan.com/lyrics/notimg-a/aamar-hiyar-majhe-lukiye.gif">notation</a>. <a href="https://www.ebanglalibrary.com/50223/%e0%a6%86%e0%a6%ae%e0%a6%be%e0%a6%b0-%e0%a6%b9%e0%a6%bf%e0%a7%9f%e0%a6%be%e0%a6%b0-%e0%a6%ae%e0%a6%be%e0%a6%9d%e0%a7%87-%e0%a6%b2%e0%a7%81%e0%a6%95%e0%a6%bf%e0%a7%9f%e0%a7%87-%e0%a6%9b%e0%a6%bf/">Bangla Library</a>: the words used here.</p>
+        <p>On Wikisource: <a href="https://bn.wikisource.org/wiki/গীতবিতান">Gitabitan</a>, song পূজা ৫০, and <a href="https://bn.wikisource.org/wiki/গীতিমাল্য_(রবীন্দ্রনাথ_ঠাকুর)">গীতিমাল্য</a>, songs 92 and 93, from the Visva-Bharati printing of 1946, with the date and the train.</p>
+        <p><a href="https://archive.org/details/in.ernet.dli.2015.336640">Swarabitan 41</a> on archive.org: the notation, the place, and the list of readings.</p>
+        <p><a href="https://www.rabindratirtha-wbhidcoltd.co.in/Rabisarani/event/VZlSXRVVONlYHpkdT1WNXJ1aKVVVB1TP">Rabisarani</a>, the chronology of 1914: the medal, the season of songs, the songs of each day, the journey to Calcutta and the meeting at the Town Hall.</p>
+        <p>Tagore, <a href="https://archive.org/details/letterstofriend00tago"><i>Letters to a Friend</i></a>, edited by C. F. Andrews, 1928: the letters of October 1913, February 1914 and March 1914. <a href="https://en.wikipedia.org/wiki/Rabindranath_Tagore">Wikipedia</a>: the Nobel Prize, and the theft of the medal.</p>
+        <p>Pilu: <a href="https://en.wikipedia.org/wiki/Pilu_(raga)">Wikipedia</a>. Thumri: <a href="https://en.wikipedia.org/wiki/Thumri">Wikipedia</a>.</p>
+        <p>Also quoted, from Project Gutenberg: Tagore’s <a href="https://www.gutenberg.org/ebooks/6842"><i>Sadhana</i></a>, <a href="https://www.gutenberg.org/ebooks/7164"><i>Gitanjali</i></a>, <a href="https://www.gutenberg.org/ebooks/6520"><i>The Crescent Moon</i></a> and <a href="https://www.gutenberg.org/ebooks/6519"><i>Songs of Kabir</i></a>, and the Katha Upanishad in Swami Paramananda’s <a href="https://www.gutenberg.org/ebooks/3283"><i>The Upanishads</i></a>.</p>
+        <p><a href="https://dsal.uchicago.edu/dictionaries/biswas-bengali/">Samsad Bengali-English Dictionary</a>: word meanings, where the card says so.</p>
+        <p>What I say about the four parts of Tagore’s songs is general knowledge.</p>
+        <p>The translation and commentary are my own reading, except where I quote someone.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script id="songbook-js">
+// Shared behaviour for every song page: tap a word for its meaning, tap a line for its translation.
+const lines = [...document.querySelectorAll('.line')];
+const allButton = document.querySelector('.show-all');
+
+function setOpen(line, open) {
+  line.querySelector('.meaning').hidden = !open;
+  const toggle = line.querySelector('.toggle');
+  toggle.setAttribute('aria-expanded', open);
+  toggle.textContent = open ? 'Hide' : 'Translation';
+  const allOpen = lines.every(l => !l.querySelector('.meaning').hidden);
+  allButton.textContent = allOpen ? 'Hide all translations' : 'Show all translations';
+  allButton.dataset.open = allOpen;
+}
+
+const isOpen = line => !line.querySelector('.meaning').hidden;
+
+const card = document.createElement('div');
+card.className = 'card';
+card.id = 'word-card';
+card.setAttribute('role', 'status');
+card.hidden = true;
+document.body.append(card);
+let current = null;
+
+function closeCard() {
+  if (current) current.setAttribute('aria-expanded', 'false');
+  current = null;
+  card.hidden = true;
+}
+
+function openCard(word) {
+  closeCard();
+  current = word;
+  word.setAttribute('aria-expanded', 'true');
+  const head = document.createElement('b');
+  head.lang = 'bn';
+  head.textContent = word.dataset.head || word.textContent;
+  const source = document.createElement('small');
+  source.textContent = 'dict' in word.dataset ? 'Samsad dictionary' : 'My gloss';
+  card.replaceChildren(head, word.dataset.gloss, source);
+  card.hidden = false;
+  const at = word.getBoundingClientRect();
+  const rightmost = document.documentElement.clientWidth - card.offsetWidth - 16;
+  card.style.left = `${Math.max(16, Math.min(at.left, rightmost)) + scrollX}px`;
+  card.style.top = `${at.bottom + scrollY + 10}px`;
+}
+
+for (const word of document.querySelectorAll('.word')) word.setAttribute('aria-expanded', 'false');
+
+for (const line of lines) {
+  setOpen(line, false);
+  line.querySelector('.toggle').addEventListener('click', () => { closeCard(); setOpen(line, !isOpen(line)); });
+  line.querySelector('.lyric').addEventListener('click', event => {
+    if (event.target.closest('.word') || String(getSelection())) return;
+    closeCard();
+    setOpen(line, !isOpen(line));
+  });
+}
+
+allButton?.addEventListener('click', () => {
+  closeCard();
+  const open = allButton.dataset.open !== 'true';
+  for (const line of lines) setOpen(line, open);
+});
+
+document.addEventListener('click', event => {
+  const word = event.target.closest('.word');
+  if (word) word === current ? closeCard() : openCard(word);
+  else if (!event.target.closest('.card')) closeCard();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeCard(); });
+addEventListener('resize', closeCard);
+
+// Light and dark button. Pages start light; the reader's choice is remembered.
+const themeButton = document.createElement('button');
+themeButton.type = 'button';
+themeButton.className = 'theme';
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeButton.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+}
+
+setTheme(localStorage.getItem('songbook-theme') === 'dark' ? 'dark' : 'light');
+themeButton.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  localStorage.setItem('songbook-theme', theme);
+});
+document.body.prepend(themeButton);
+
+// Inside the songbook: a way back to the poet's songs, and source links that open in a new tab.
+for (const link of document.querySelectorAll('a[href^="http"]')) { link.target = '_blank'; link.rel = 'noopener'; }
+if (window.parent !== window) {
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'back';
+  back.lang = 'bn';
+  back.textContent = `← ${document.querySelector('meta[name=song-poet-bn]').content}`;
+  back.setAttribute('aria-label', `Back to the songs of ${document.querySelector('meta[name=song-poet]').content}`);
+  back.addEventListener('click', () => window.parent.postMessage('songbook-back', '*'));
+  document.body.prepend(back);
+}
+</script>
+</body>
+</html>
