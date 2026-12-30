@@ -14,7 +14,8 @@ from html.parser import HTMLParser
 
 META = ("poet", "poet-bn", "year", "type", "raga", "tala", "line")
 SECTIONS = ("The life behind the song", "Literary and philosophical reading",
-            "The music, and why it suits the words", "AI’s perspective", "Sources")
+            "The music, and why it suits the words", "If the poet were alive today",
+            "AI’s perspective", "Sources")
 VOID = {"meta", "link", "br"}
 
 
