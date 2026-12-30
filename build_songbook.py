@@ -3,8 +3,9 @@
 Run from anywhere:  python3 build_songbook.py
 1. Copies songbook.css, the poet's own css from poets/, and songbook.js into each song page,
    so each page also works alone. The poet is the class on the page's <html> tag.
-2. Writes songbook.html: one wall per poet, with every song page stored inside the file.
-   The picture on a poet's wall comes from the song whose art block is marked data-wall.
+2. Writes songbook.html: a home page with one band per poet, a page of songs for each poet,
+   and every song page stored inside the file. A poet's picture comes from the song whose
+   art block is marked data-wall.
 """
 import html
 import json
@@ -16,6 +17,8 @@ OUTPUT = FOLDER / "songbook.html"
 CSS = (FOLDER / "songbook.css").read_text(encoding="utf-8")
 POET_CSS = {p.stem: p.read_text(encoding="utf-8") for p in sorted((FOLDER / "poets").glob("*.css"))}
 JS = (FOLDER / "songbook.js").read_text(encoding="utf-8")
+# The home page lists the poets in this order. A new poet needs a line here.
+BORN = {"tagore": 1861, "dwijendralal": 1863, "nazrul": 1899}
 
 HOME = """<!DOCTYPE html>
 <html lang="en">
@@ -28,9 +31,9 @@ HOME = """<!DOCTYPE html>
 </head>
 <body>
 <div id="home">
-  <header class="cover"><h1 lang="bn">চয়নের গানের খাতা</h1></header>
+  <header class="cover"><a class="back" href="#" hidden>← All poets</a><h1 lang="bn">চয়নের গানের খাতা</h1></header>
   <main class="hall">
-{walls}
+{poets}
   </main>
 </div>
 <iframe id="reader" title="Song" hidden></iframe>
@@ -40,22 +43,36 @@ HOME = """<!DOCTYPE html>
 <script>
 const pages = JSON.parse(document.getElementById('pages').textContent);
 const home = document.getElementById('home');
-const reader = document.getElementById('reader');
+const poets = [...document.querySelectorAll('.poet')];
+const allPoets = document.querySelector('.cover .back');
 const homeTitle = document.title;
+let reader = document.getElementById('reader');
 
+// The address after # is empty (all poets), a poet, or a song. A song opens on top of its poet's page.
 function show() {{
-  const page = pages[location.hash.slice(1)];
-  home.hidden = Boolean(page);
-  themeButton.hidden = Boolean(page);
-  reader.hidden = !page;
-  document.title = page ? page.title : homeTitle;
-  if (page) reader.srcdoc = page.html;
-  else setTheme(localStorage.getItem('songbook-theme') === 'dark' ? 'dark' : 'light');
+  const name = location.hash.slice(1);
+  const page = pages[name];
+  const poet = poets.find(p => p.dataset.poet === (page ? page.poet : name));
+  const moved = poet !== poets.find(p => p.classList.contains('open'));
+  for (const p of poets) {{ p.classList.toggle('open', p === poet); p.hidden = Boolean(poet) && p !== poet; }}
+  home.classList.toggle('one-poet', Boolean(poet));
+  allPoets.hidden = !poet;
+  if (moved) scrollTo(0, 0);
+  home.inert = themeButton.hidden = Boolean(page);
+  document.body.classList.toggle('reading-song', Boolean(page));
+  document.title = page ? page.title : poet ? poet.querySelector('h2').textContent : homeTitle;
+  // A new frame each time, so that a song does not add a second step to the browser's back button.
+  const frame = reader.cloneNode();
+  frame.hidden = !page;
+  if (page) frame.srcdoc = page.html;
+  else {{ frame.removeAttribute('srcdoc'); setTheme(localStorage.getItem('songbook-theme') === 'dark' ? 'dark' : 'light'); }}
+  reader.replaceWith(frame);
+  reader = frame;
 }}
 
 addEventListener('hashchange', show);
 addEventListener('message', event => {{
-  if (event.source === reader.contentWindow && event.data === 'songbook-home') location.hash = '';
+  if (event.source === reader.contentWindow && event.data === 'songbook-back') location.hash = pages[location.hash.slice(1)].poet;
 }});
 show();
 </script>
@@ -63,9 +80,10 @@ show();
 </html>
 """
 
-WALL = """  <section class="poet {poet}">
+POET = """  <section class="poet {poet}" data-poet="{poet}">
     <div class="art" aria-hidden="true">{art}</div>
-    <h2 lang="bn">{name}</h2>
+    <h2 lang="bn"><a href="#{poet}">{name}</a></h2>
+    <p class="count">{count}</p>
     <ul>
 {items}
     </ul>
@@ -92,7 +110,7 @@ def detail(page, name):
 
 
 songs = []
-walls = {}
+poets = {}
 for path in sorted(FOLDER.glob("*.html")):
     if path == OUTPUT:
         continue
@@ -104,20 +122,23 @@ for path in sorted(FOLDER.glob("*.html")):
     title = html.unescape(re.search(r"<title>(.*?)</title>", page)[1])
     facts = [detail(page, n) for n in ("year", "type", "raga", "tala")]
     song = {
-        "id": path.stem, "title": title, "html": page,
+        "id": path.stem, "poet": poet, "title": title, "html": page,
         "line": detail(page, "line"), "by": " · ".join(f for f in facts if f),
     }
     songs.append(song)
-    wall = walls.setdefault(poet, {"poet": poet, "name": detail(page, "poet-bn"), "songs": []})
+    wall = poets.setdefault(poet, {"poet": poet, "name": detail(page, "poet-bn"), "songs": []})
     art = re.search(r'id="art" data-wall>\n(.*?)\n  </div>', page, flags=re.S)
     if art:
         wall["art"] = art[1]
     wall["songs"].append(ITEM.format(**song))
 
-pages = json.dumps({s["id"]: {"title": s["title"], "html": s["html"]} for s in songs}, ensure_ascii=False)
+pages = json.dumps({s["id"]: {k: s[k] for k in ("poet", "title", "html")} for s in songs}, ensure_ascii=False)
 OUTPUT.write_text(HOME.format(
     css=CSS + "".join(POET_CSS.values()), js=JS,
-    walls="\n".join(WALL.format(items="\n".join(w["songs"]), **w) for _, w in sorted(walls.items())),
+    poets="\n".join(
+        POET.format(items="\n".join(w["songs"]), count=f"{len(w['songs'])} song{'s' * (len(w['songs']) > 1)}",
+                    **{k: w[k] for k in ("poet", "name", "art")})
+        for w in sorted(poets.values(), key=lambda w: BORN[w["poet"]])),
     pages=pages.replace("<", "\\u003c"),
 ), encoding="utf-8")
 print(f"{OUTPUT.name}: {len(songs)} songs")

@@ -13,7 +13,7 @@
 <meta name="song-poet-bn" content="রবীন্দ্রনাথ ঠাকুর">
 <style id="songbook-css">
 /* Layout and behaviour shared by every song. Each poet's own look lives in poets/. */
-@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wght@400..800&family=Tiro+Bangla:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alkatra:wght@400..700&family=Anek+Bangla:wdth,wght@75..125,300..800&family=Noto+Serif+Bengali:wdth,wght@62.5..100,400..900&family=Tiro+Bangla:ital@0;1&display=swap');
 
 :root { --display: 'Tiro Bangla', serif; --text: 'Tiro Bangla', serif; --paper: #12100f; --ink: #f4efe4; --head: #12100f; --head-ink: #f4efe4; --mark: #c4161f; }
 * { box-sizing: border-box; }
@@ -57,6 +57,7 @@ h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
 .line { padding: .6rem 0; }
 .lyric { font-size: clamp(1.45rem, 4.4vw, 2.05rem); line-height: 1.7; margin: 0; text-wrap: balance; cursor: pointer; }
 .word { display: inline; text-decoration: underline var(--mark) .12em; text-underline-offset: .3em; text-decoration-skip-ink: none; }
+.hold { white-space: nowrap; } /* keeps a comma with the word before it */
 .word:hover, .word[aria-expanded=true] { background: var(--mark); color: var(--mark-ink); }
 .toggle { color: var(--soft); font-size: 1rem; }
 .toggle::before { content: '+'; display: inline-block; width: 1em; text-align: left; }
@@ -84,20 +85,32 @@ h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
 .compare dd { margin: 0; }
 @media (max-width: 40rem) { .compare { grid-template-columns: 1fr; } .compare dd { margin-bottom: .5rem; } }
 
-/* Home page: one wall for each poet */
-.cover { padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
+/* Home page: one band for each poet. Tapping it opens that poet's own page, with class "open". */
+.cover { position: relative; min-height: 3.9rem; padding: 1rem 1.25rem; background: #12100f; color: #f4efe4; text-align: center; }
 .cover h1 { font: 700 clamp(2rem, 5vw, 3.2rem)/1.3 'Tiro Bangla', serif; }
-@media (max-width: 40rem) { .cover { padding-right: 9.5rem; text-align: left; } .cover h1 { font-size: 1.65rem; } }
-.hall { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); min-height: calc(100vh - 6rem); }
-.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); padding-bottom: 3.5rem; }
+.cover .back { text-decoration: none; }
+@media (max-width: 40rem) { .cover { padding-right: 9.5rem; text-align: left; } .cover h1 { font-size: 1.65rem; } .one-poet .cover h1 { visibility: hidden; } }
+#home { display: flex; flex-direction: column; min-height: 100vh; }
+.hall { flex: 1; display: grid; grid-auto-rows: minmax(6.5rem, 1fr); }
+.poet { background: var(--home); color: var(--home-ink); font-family: var(--text); }
 .poet h2 { margin: 0; font-family: var(--display); }
-.poet ul { list-style: none; margin: 0; padding: 0; }
-.poet a { display: block; text-decoration: none; }
-.poet b, .poet span { display: block; }
+.poet a { text-decoration: none; }
+.poet:not(.open) { position: relative; display: grid; grid-template: 1fr auto auto 1fr / 42% 1fr; column-gap: clamp(1rem, 4vw, 3.5rem); overflow: hidden; }
+.poet:not(.open) .art { grid-area: 1 / 1 / -1 / 2; position: relative; background: var(--head); }
+.poet:not(.open) .art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.poet:not(.open) h2 { grid-area: 2 / 2; font-size: clamp(1.6rem, 5vw, 4rem); line-height: 1.2; }
+.poet:not(.open) h2 a::after { content: ''; position: absolute; inset: 0; }
+.poet:not(.open):hover h2 { text-decoration: underline var(--mark) .08em; text-underline-offset: .2em; }
+.poet:not(.open) .count { grid-area: 3 / 2; margin: .2rem 0 0; font-size: 1.1rem; }
+.poet:not(.open) ul, .poet.open .count { display: none; }
+.poet.open { padding-bottom: 3.5rem; }
+.poet ul { list-style: none; margin: 0 auto; padding: 0; width: min(100% - 2.5rem, 72rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); column-gap: 3rem; }
+.poet li a, .poet b, .poet span { display: block; }
 .poet b { font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.35 var(--display); }
-.poet a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
+.poet li a:hover b { text-decoration: underline var(--mark) .1em; text-underline-offset: .22em; }
 .poet .gist { margin-top: .3rem; font-size: 1.15rem; }
-#reader { display: block; position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+.reading-song { overflow: hidden; }
+#reader { display: block; position: fixed; z-index: 4; inset: 0; width: 100%; height: 100%; border: 0; }
 /* Rabindranath Tagore: Shantiniketan. Red earth, Nandalal Bose's Haripura arch, white alpana, flat ochre. */
 .tagore {
   --display: 'Alkatra', 'Bangla MN', serif;
@@ -146,10 +159,12 @@ h1 { font-family: var(--display); margin: 0; text-wrap: balance; }
   .tagore .opening .wrap { grid-template-columns: 1fr; padding-top: 4.8rem; }
   .tagore .art { grid-column: 1; grid-row: auto; width: min(78%, 20rem); margin: 1.5rem auto -5.5rem; }
 }
-.tagore.poet { position: relative; }
-.tagore.poet .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
-.tagore.poet h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-weight: 700; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
-.tagore.poet ul { margin: .4rem 1.5rem 0; }
+.tagore.poet h2 { font-weight: 700; }
+.tagore.poet:not(.open) .art { width: auto; margin: 0; }
+.tagore.poet:not(.open) .art svg { inset: 6% 0; height: 88%; }
+.tagore.open .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
+.tagore.open h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.open ul { margin-top: .4rem; }
 .tagore.poet li { padding: 1.2rem 0 1.3rem; border-bottom: 3px solid var(--home-ink); }
 </style>
 </head>
@@ -530,14 +545,16 @@ themeButton.addEventListener('click', () => {
 });
 document.body.prepend(themeButton);
 
-// Inside the songbook: a way back to the list, and source links that open in a new tab.
+// Inside the songbook: a way back to the poet's songs, and source links that open in a new tab.
 for (const link of document.querySelectorAll('a[href^="http"]')) { link.target = '_blank'; link.rel = 'noopener'; }
 if (window.parent !== window) {
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'back';
-  back.textContent = 'All songs';
-  back.addEventListener('click', () => window.parent.postMessage('songbook-home', '*'));
+  back.lang = 'bn';
+  back.textContent = `← ${document.querySelector('meta[name=song-poet-bn]').content}`;
+  back.setAttribute('aria-label', `Back to the songs of ${document.querySelector('meta[name=song-poet]').content}`);
+  back.addEventListener('click', () => window.parent.postMessage('songbook-back', '*'));
   document.body.prepend(back);
 }
 </script>

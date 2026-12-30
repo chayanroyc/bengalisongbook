@@ -46,8 +46,10 @@
   .tagore .opening .wrap { grid-template-columns: 1fr; padding-top: 4.8rem; }
   .tagore .art { grid-column: 1; grid-row: auto; width: min(78%, 20rem); margin: 1.5rem auto -5.5rem; }
 }
-.tagore.poet { position: relative; }
-.tagore.poet .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
-.tagore.poet h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-weight: 700; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
-.tagore.poet ul { margin: .4rem 1.5rem 0; }
+.tagore.poet h2 { font-weight: 700; }
+.tagore.poet:not(.open) .art { width: auto; margin: 0; }
+.tagore.poet:not(.open) .art svg { inset: 6% 0; height: 88%; }
+.tagore.open .art { width: 260px; margin: 0 auto; padding-top: 1.4rem; }
+.tagore.open h2 { margin: .8rem 0 0; padding: 0 1.5rem 74px; background: var(--alpana) center bottom / 112px 64px repeat-x; text-align: center; font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.25; }
+.tagore.open ul { margin-top: .4rem; }
 .tagore.poet li { padding: 1.2rem 0 1.3rem; border-bottom: 3px solid var(--home-ink); }

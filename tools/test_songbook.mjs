@@ -55,12 +55,30 @@ try {
   await open();
   await picture(`${size}-home`);
   check(`${size}: home does not scroll sideways`, await run('document.documentElement.scrollWidth <= innerWidth'));
+  const poets = await run("[...document.querySelectorAll('.poet')].map(p => p.dataset.poet)");
+  check(`${size}: home shows every poet and no songs`, await run("[...document.querySelectorAll('.poet')].every(p => p.offsetHeight > 0) && [...document.querySelectorAll('.poet li')].every(l => l.offsetHeight === 0)"));
+  check(`${size}: every picture fits inside its band`, await run("[...document.querySelectorAll('.poet')].every(p => p.querySelector('.art').getBoundingClientRect().bottom <= p.getBoundingClientRect().bottom + 1)"));
+  check(`${size}: the bands reach the bottom of the screen`, await run("document.querySelector('.hall').getBoundingClientRect().bottom >= innerHeight - 1"));
+  for (const poet of poets) {
+    await run(`document.querySelector('.poet.${poet} h2 a').click()`);
+    await wait(300);
+    await picture(`${size}-poet-${poet}`);
+    check(`${size} ${poet}: opens a page with only this poet's songs`, await run(`location.hash === '#${poet}' && [...document.querySelectorAll('.poet')].every(p => (p.offsetHeight > 0) === (p.dataset.poet === '${poet}')) && [...document.querySelectorAll('.poet.${poet} li')].every(l => l.offsetHeight > 0)`));
+    check(`${size} ${poet}: does not scroll sideways`, await run('document.documentElement.scrollWidth <= innerWidth'));
+    await run("document.querySelector('.cover .back').click()");
+    await wait(200);
+    check(`${size} ${poet}: All poets goes home`, await run("[...document.querySelectorAll('.poet')].every(p => p.offsetHeight > 0)"));
+  }
   const count = await run("document.querySelectorAll('.poet li').length");
   for (let i = 0; i < count; i++) {
-    await run(`document.querySelectorAll('.poet a')[${i}].click()`);
+    const poet = await run(`document.querySelectorAll('.poet li')[${i}].closest('.poet').dataset.poet`);
+    await run(`document.querySelector('.poet.${poet} h2 a').click()`);
+    await wait(200);
+    await run(`document.querySelectorAll('.poet li a')[${i}].click()`);
     await wait(900);
     const id = await run('location.hash.slice(1)');
     await picture(`${size}-${id}-top`);
+    check(`${size} ${id}: nothing from the home page shows on top of the song`, await run("(() => { const home = document.getElementById('home'); home.inert = false; const on = [[40, 30], [innerWidth / 2, 30], [innerWidth - 60, 30]].every(([x, y]) => document.elementFromPoint(x, y).id === 'reader'); home.inert = true; return on; })()")); // elementFromPoint skips inert elements
     check(`${size} ${id}: every word card stays on the screen`, await run(`(() => { const d = ${song}; return [...d.querySelectorAll('.word')].every(w => { if (w.getAttribute('aria-expanded') !== 'true') w.click(); const r = d.querySelector('.card').getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= d.defaultView.innerWidth; }); })()`));
     await run(`${song}.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); ${song}.querySelector('.lyric').click()`);
     check(`${size} ${id}: tapping a line opens it`, await run(`!${song}.querySelector('.meaning').hidden`));
@@ -70,12 +88,18 @@ try {
     check(`${size} ${id}: all lines open, no sideways scroll`, await run(`[...${song}.querySelectorAll('.meaning')].every(m => !m.hidden) && ${song}.documentElement.scrollWidth <= ${song}.defaultView.innerWidth`));
     await run(`${song}.querySelector('.back').click()`);
     await wait(400);
-    check(`${size} ${id}: All songs goes home`, await run("!document.getElementById('home').hidden"));
+    check(`${size} ${id}: the button goes back to the poet's page`, await run(`location.hash === '#${poet}' && document.getElementById('reader').hidden && document.querySelector('.poet.${poet}').classList.contains('open')`));
+    await run('history.back()');
+    await wait(500);
+    check(`${size} ${id}: the browser's back button returns to the song`, await run(`location.hash === '#${id}' && !document.getElementById('reader').hidden`));
+    await run('history.back()');
+    await wait(500);
+    check(`${size} ${id}: and one more step to the poet's page`, await run(`location.hash === '#${poet}' && document.getElementById('reader').hidden`));
   }
   await run("document.querySelector('.theme').click()");
   check(`${size}: dark mode switches on`, await run("document.documentElement.dataset.theme === 'dark'"));
   await open();
-  await run("document.querySelector('.poet a').click()");
+  await run("document.querySelector('.poet li a').click()");
   await wait(900);
   check(`${size}: dark mode is remembered inside a song`, await run(`${song}.documentElement.dataset.theme === 'dark'`));
   await picture(`${size}-dark`);

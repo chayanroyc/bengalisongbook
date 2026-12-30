@@ -49,7 +49,8 @@
 }
 .nazrul .discussion .ai { border: 0; background: var(--box); color: var(--box-ink); padding: .6rem 1.5rem; outline: 2px solid var(--box-ink); outline-offset: -8px; }
 .nazrul .discussion .ai .inside { border-color: var(--box-ink); }
-.nazrul.poet .art svg { height: 330px; }
-.nazrul.poet h2 { background: var(--head); color: var(--head-ink); padding: 1.4rem 1.5rem .2rem; font-weight: 800; font-stretch: 80%; font-size: clamp(2.6rem, 5.6vw, 5rem); line-height: 1.1; }
-.nazrul.poet ul { margin: .5rem 1.5rem 0; border-top: 6px double var(--line); }
+.nazrul.poet h2 { font-weight: 800; font-stretch: 80%; }
+.nazrul.open .art svg { height: clamp(230px, 46vh, 460px); }
+.nazrul.open h2 { background: var(--head); color: var(--head-ink); padding: 1.4rem 1.5rem .5rem; text-align: center; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.1; }
+.nazrul.open ul { margin-top: .5rem; border-top: 6px double var(--line); }
 .nazrul.poet li { border-bottom: 2px solid var(--line); padding: 1.2rem 0 1.3rem; }

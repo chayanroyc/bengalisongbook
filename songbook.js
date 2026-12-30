@@ -89,13 +89,15 @@ themeButton.addEventListener('click', () => {
 });
 document.body.prepend(themeButton);
 
-// Inside the songbook: a way back to the list, and source links that open in a new tab.
+// Inside the songbook: a way back to the poet's songs, and source links that open in a new tab.
 for (const link of document.querySelectorAll('a[href^="http"]')) { link.target = '_blank'; link.rel = 'noopener'; }
 if (window.parent !== window) {
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'back';
-  back.textContent = 'All songs';
-  back.addEventListener('click', () => window.parent.postMessage('songbook-home', '*'));
+  back.lang = 'bn';
+  back.textContent = `← ${document.querySelector('meta[name=song-poet-bn]').content}`;
+  back.setAttribute('aria-label', `Back to the songs of ${document.querySelector('meta[name=song-poet]').content}`);
+  back.addEventListener('click', () => window.parent.postMessage('songbook-back', '*'));
   document.body.prepend(back);
 }
